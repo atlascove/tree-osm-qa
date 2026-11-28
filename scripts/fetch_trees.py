@@ -4144,10 +4144,14 @@ def to_feature(el, fast=True):
     p["issues"] = "|" + "|".join(iss) + "|" if iss else "|"
     # confronto con il tronco tipico della specie (index.html, finestra «Tronco a confronto» e tasto C): solo con
     # altezza e circonferenza mappate (anche dal diametro; per i ceppi slenderness è None) e una specie con
-    # height_circ_ratio, senza ripiegare sul rapporto di _default. Gli stessi campi dei check too_slender*
-    r, r0 = slenderness(t), (species_limit(t) or {}).get("height_circ_ratio")
+    # height_circ_ratio, senza ripiegare sul rapporto di _default. Gli stessi campi dei check too_slender*.
+    # sp_cratio: crown_circ_ratio della specie, per la chioma dell'albero tipico nel disegno dettagliato
+    lim = species_limit(t) or {}
+    r, r0 = slenderness(t), lim.get("height_circ_ratio")
     if r is not None and r0:
         p.update(hc_ratio=round(r, 3), hc_circ=round(circ_value(t)[0], 2), sp_ratio=r0)
+        if lim.get("crown_circ_ratio"):
+            p["sp_cratio"] = lim["crown_circ_ratio"]
     p.update(props)
     p.update(hint_props(t, el["id"], [el["lon"], el["lat"]]))     # consigli della scheda (non errori)
     if NO_MASAF_HINT & set(iss):     # circonferenza o rapporto già segnalati: niente consiglio sulla soglia MASAF

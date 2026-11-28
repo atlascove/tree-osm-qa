@@ -869,6 +869,8 @@ const I18N = {
       st: { on: "Disegno dettagliato", off: "Disegno schematico",
         note: sp => `Disegno dettagliato: modello di ${sp} generato con SeedThree e portato alle misure mappate; non riproduce la forma dell'albero vero.`,
         noCrown: "Il diametro della chioma non è mappato: la chioma è quella tipica del modello.",
+        typCrown: (w, rc) => `L'albero tipico ha anche la chioma tipica per il suo tronco: diametro ${w} (diametro della chioma/circonferenza = ${rc}, mediana dei dati OSM per la specie).`,
+        typCrownModel: "L'albero tipico ha la chioma tipica del modello.",
         mixed: "Gli alberi delle specie senza modello, o con misure che il modello non sa rappresentare, restano schematici.",
         refsNote: "Il tronco ha la circonferenza mappata a 1,3 m da terra e la corteccia della specie; l'altezza comprende la chioma.",
         cut: "Il cerchio color legno è la circonferenza mappata, a 1,3 m da terra; intorno, la corteccia del modello sotto quell'altezza (l'allargamento alla base).",
@@ -1554,6 +1556,8 @@ const I18N = {
       st: { on: "Detailed drawing", off: "Schematic drawing",
         note: sp => `Detailed drawing: a model of ${sp} generated with SeedThree and brought to the mapped measurements; it does not reproduce the shape of the real tree.`,
         noCrown: "The crown diameter is not mapped: the crown is the typical one of the model.",
+        typCrown: (w, rc) => `The typical tree also has the typical crown for its trunk: diameter ${w} (crown diameter/circumference = ${rc}, median of OSM data for the species).`,
+        typCrownModel: "The typical tree has the typical crown of the model.",
         mixed: "Trees of species without a model, or with measurements the model cannot represent, stay schematic.",
         refsNote: "The trunk has the circumference mapped at 1.3 m above the ground and the bark of the species; the height includes the crown.",
         cut: "The wood-coloured circle is the mapped circumference, at 1.3 m above the ground; around it, the bark of the model below that height (the flare at the base).",
@@ -6257,8 +6261,10 @@ function compareData(i, p) {
     if (v > 0) { c = Math.PI * v / 1000; fd = 1; }
   }
   if (!(h > 0 && c > 0 && (r0 > 0 || !i))) return null;
-  // k, w: specie e diametro della chioma per il disegno dettagliato (SeedThree)
-  return { h, c, r0, sp: bySpecies && r0 ? p.species : "", s: p.species || "", fd, k: stKey(p), w: lenM(p.diameter_crown) || 0, ...(i ? {} : { n: 1 }) };
+  // k, w: specie e diametro della chioma per il disegno dettagliato (SeedThree); rc: rapporto chioma/circonferenza
+  // della specie (sp_cratio, fetch_trees.py), per la chioma dell'albero tipico
+  const rc = bySpecies && r0 ? Number(p.sp_cratio) || 0 : 0;
+  return { h, c, r0, sp: bySpecies && r0 ? p.species : "", s: p.species || "", fd, k: stKey(p), w: lenM(p.diameter_crown) || 0, ...(rc ? { rc } : {}), ...(i ? {} : { n: 1 }) };
 }
 // Confronto dalla scheda (iconcina accanto all'altezza e tasto C): la finestra del primo check sul rapporto, se
 // c'è; altrimenti il confronto con la specie (sp_ratio, hc_ratio, hc_circ: fetch_trees.py) o, se la specie non ha un
@@ -6477,7 +6483,7 @@ function compareSvg(d, label) {
     maxH > CMP_PISA_FROM && { k: "pisa", w: CMP_PISA_W, h: CMP_PISA_H, min: 64, t: [L.cmp.pisa, cmpM(CMP_PISA_H)] },
     ...trees.map((t, i) => col && i === bi ? { k: "tree", i, w: Math.max(dia, back.w), h: Math.max(t.h, back.h), min: 140 }
       : { k: "tree", i, w: t.st ? t.st.v.side.w * t.st.u * t.st.kx : dias[i], h: t.h, min: multi ? 84 : 72, t: [treeName(i), treeDia(i)] }),
-    diaT && { k: "typ", w: diaT, h: d.h, min: 104, t: d.sp ? [L.cmp.typicalFor, sp, "⌀ " + cmpD(diaT)] : [L.cmp.typical, L.cmp.osmMedian, "⌀ " + cmpD(diaT)] }
+    diaT && { k: "typ", w: d.stT ? d.stT.v.side.w * d.stT.u * d.stT.kx : diaT, h: d.h, min: 104, t: d.sp ? [L.cmp.typicalFor, sp, "⌀ " + cmpD(diaT)] : [L.cmp.typical, L.cmp.osmMedian, "⌀ " + cmpD(diaT)] }
   ].filter(Boolean);
   const room = W - 2 * PAD, total = s => items.reduce((a, x) => a + Math.max(x.w * s, x.min), 0) + GAP * (items.length - 1);
   // con il riferimento dietro il tronco e la Torre di Pisa le etichette non entrano tutte: via la casa
@@ -6520,10 +6526,10 @@ function compareSvg(d, label) {
       out += `<g transform="translate(${f(cx - it.w * s / 2)} ${f(GY - it.h * s)}) scale(${f(s)}) skewX(${CMP_PISA_LEAN})">${CMP_PISA_SVG}</g>`;
     } else {
       const tree = it.k === "tree", t = tree ? trees[it.i] : null, isBack = tree && col && it.i === bi;
-      const tw = tree ? dias[it.i] : it.w, th = tree ? t.h : it.h;   // con il Colosseo lo spazio è più grande del tronco
+      const tw = tree ? dias[it.i] : d.stT ? diaT : it.w, th = tree ? t.h : it.h;   // con il Colosseo (o il disegno dettagliato) lo spazio è più grande del tronco
       const w = Math.max(tw * s, 1), h = Math.max(th * s, 1), rx = f(cx - w / 2), ry = f(GY - h);
       const box = `d="${cmpShape(cx, GY, w, h)}"`;
-      const isThin = tw > 0 && tw * s < 1 && !t?.st;
+      const isThin = tw > 0 && tw * s < 1 && !(tree ? t.st : d.stT);
       if (isThin) thin[it.k] = true;
       if (tree && t.st) {   // disegno dettagliato (SeedThree): il tronco ha almeno 1 px
         out += stSide(cx, GY, s, t.c, t.st, t.est);
@@ -6542,6 +6548,10 @@ function compareSvg(d, label) {
         // due etichette nello stesso spazio, una per riga, con il quadratino del colore
         if (isBack) out += [[cmpSwatch(kinds[it.i]), treeName(it.i), treeDia(it.i)], [`<tspan fill="var(--cmp-ref)">■ </tspan>`, L.cmp.back[back.k].name, `${cmpM(back.w)} × ${cmpM(back.h)}`]]
           .map(([c, a, b], n) => `<text x="${f(cx)}" y="${GY + 13 + 12 * n}" text-anchor="middle">${c}${esc(a)} <tspan class="m">${esc(b)}</tspan></text>`).join("");
+      } else if (d.stT) {   // tronco tipico, disegno dettagliato: lo stesso modello con il tronco tipico, desaturato e più tenue
+        const id = `st${++stUid}d`;
+        out += `<filter id="${id}"><feColorMatrix type="saturate" values=".15"/></filter><g filter="url(#${id})" opacity=".6">`
+          + stSide(cx, GY, s, diaT * Math.PI, d.stT) + `</g>`;
       } else {   // tronco tipico: più tenue, con il bordo tratteggiato se è abbastanza largo; del colore della specie
         out += cmpTrunk(box, w, cmpBark(spT, diaT * Math.PI), "typ");   // che rappresenta (marrone per la mediana di tutti gli alberi)
       }
@@ -6569,7 +6579,7 @@ function openCompare(btn) {
   const draw = D => {
     // niente <title> (il pop-up al passaggio del mouse ripeteva il testo scritto sotto): solo un nome breve per i lettori
     // di schermo, che leggono poi i paragrafi sotto il disegno
-    const g = compareSvg(D ? { ...d, st: D.st } : d, T.svg), ln = [...lines];
+    const g = compareSvg(D ? { ...d, st: D.st, stT: D.stT } : d, T.svg), ln = [...lines];
     // la riga dei riferimenti elenca solo quelli disegnati (persona e casa possono mancare: CMP_REF_MIN_PX)
     const refM = { person: [cmpM(CMP_PERSON_H)], house: [cmpM(CMP_HOUSE_H)], pisa: [cmpM(CMP_PISA_H)] };
     // il riferimento dietro il tronco prima della Torre di Pisa, il cui testo ha già una virgola
@@ -6587,11 +6597,18 @@ function openCompare(btn) {
         : T.backIs(fr.e <= 0.1 ? T.colFrac[fr.k] : T.colPct(Math.round(q * 100)), B.of));
     }
     document.getElementById("cmp-body").innerHTML = g.svg + ln.map(x => `<p>${esc(x)}</p>`).join("")
-      + [g.thin.tree && T.thin, g.thin.typ && T.thinTyp, g.front && T.backFront(B.ref0), ...(D ? stNotes([D.st]) : []), refs + (D ? T.st.refsNote : T.note)]
+      + [g.thin.tree && T.thin, g.thin.typ && T.thinTyp, g.front && T.backFront(B.ref0), ...(D ? stNotes([D.st]) : []),
+        D?.stT && (d.rc ? T.st.typCrown(fmtM(Math.round(d.h / d.r0 * d.rc * 10) / 10), Number(d.rc).toLocaleString(LOC)) : T.st.typCrownModel), refs + (D ? T.st.refsNote : T.note)]
         .filter(Boolean).map(x => `<p class="note">${esc(x)}</p>`).join("");
   };
   // dettagliato: un albero di una specie con il modello, misure che il modello sa fare, senza riferimento dietro il tronco
-  stSetup(draw, M => { const st = d.c / Math.PI <= CMP_BACK_FROM && stSideOf(M, d); return st ? { st, urls: [stSideImg(st), stImg(st.S, "bark")] } : null; });
+  // l'albero tipico della specie (d.sp) anche lui dettagliato, alto quanto l'albero, con la circonferenza tipica
+  // (altezza / rapporto altezza/circonferenza) e la chioma tipica per quella circonferenza (× rapporto
+  // chioma/circonferenza; senza, la chioma tipica del modello), se il modello sa farlo; altrimenti resta schematico.
+  // Quello della mediana di tutti gli alberi resta sempre schematico
+  stSetup(draw, M => { const st = d.c / Math.PI <= CMP_BACK_FROM && stSideOf(M, d); if (!st) return null;
+    const stT = d.sp && d.r0 ? stSideOf(M, { ...d, c: d.h / d.r0, w: d.rc ? d.h / d.r0 * d.rc : 0 }) : null;
+    return { st, stT, urls: [stSideImg(st), stImg(st.S, "bark"), ...(stT ? [stSideImg(stT)] : [])] }; });
   document.getElementById("cmp-title").textContent = T.title;
   cmpOpener = btn;
   hashCmp = "side"; setHash();
