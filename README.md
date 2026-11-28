@@ -38,6 +38,7 @@ A new region can be requested from the menu ("+ Request a new region…") or by 
 * [The panel tabs](docs/pannello.md): completeness, record trees, error ranking and trends
 * [Data and updates](docs/dati.md): data files, the update Action, the world map and the repository structure
 * [Every Door plugin](docs/everydoor.md): installing it, tree types and icons, species and genus shortcuts
+* [Detailed drawings](docs/seedthree.md): the SeedThree tree models in the comparison windows, and how their images are made
 * [Translating DendrOSM](docs/translating.md): how to translate the site into another language and send the translation
 
 The site is static (GitHub Pages, MapLibre GL JS); data is downloaded from Overpass by GitHub Actions, which are started manually. The checks have automatic tests (`python scripts/test_checks.py`), run at every push that changes `scripts/` and before every data update.
@@ -47,5 +48,7 @@ The site is static (GitHub Pages, MapLibre GL JS); data is downloaded from Overp
 Data and boundaries © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, available under the ODbL. The background of the image above is also © OpenStreetMap contributors.
 
 The reference lists (`scripts/species_list.json` and `scripts/genus_list.json`) are derived from the [List of Species](https://wiki.openstreetmap.org/wiki/Tag:natural%3Dtree/List_of_Species) and [List of Genus, Leaf cycle, Leaf type](https://wiki.openstreetmap.org/wiki/Tag:natural%3Dtree/List_of_Genus,_Leaf_cycle,_Leaf_type) pages of the OpenStreetMap Wiki, licensed under [CC BY-SA 2.0](https://wiki.openstreetmap.org/wiki/Wiki_content_license).
+
+The detailed drawings of the comparison windows (`seedthree/img/`) are renders of the tree models of [SeedThree](https://github.com/SkyeShark/SeedThree) by SkyeShark, licensed under the [MIT License](https://github.com/SkyeShark/SeedThree/blob/main/LICENSE). The idea of using SeedThree comes from the [UrbanEye3D](https://github.com/Zkir/UrbanEye3D) plugin for JOSM.
 
 The list of codes and the data of the monumental trees of Italy (`scripts/masaf_list.json`, `scripts/masaf_trees.json`), used for a check and to show on the monumental trees map the trees not yet on OpenStreetMap, are derived from the MASAF list, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): Masaf - Direzione generale dell'economia montana e delle foreste - Difor4 - "dataset AMI - Censimento alberi monumentali d'Italia vs. 11_2024".

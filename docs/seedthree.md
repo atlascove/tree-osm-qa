@@ -1,0 +1,52 @@
+[← DendrOSM](../README.md)
+
+# Detailed drawings
+
+The comparison windows ("Trunk comparison" and "Trunk from above" in the [tree card](scheda.md#trunk-comparison), "Top three compared" in [Record trees](pannello.md#top-three-compared)) can show, instead of the schematic drawing, a detailed tree: a model of the species generated with [SeedThree](https://github.com/SkyeShark/SeedThree) and brought to the mapped measurements. The idea comes from the [UrbanEye3D](https://github.com/Zkir/UrbanEye3D) plugin for JOSM, which uses SeedThree for its tree textures.
+
+The drawing is a model of the species, not of the tree: it does not reproduce its real shape (a hollow trunk, a pollarded or broken crown). The texts below the drawing say so.
+
+## In the windows
+
+When at least one tree of the window has a detailed drawing, an icon appears in the header next to ×: a circle cut diagonally, half flat brown and half wood with rings. Pressed (blue border), the window shows the detailed drawing; pressed again, the schematic one. Each window opens schematic: the choice is not remembered, and the `compare=` address parameter opens the schematic drawing. The images are loaded only when the icon is pressed (10–60 KB each); until they arrive, the schematic drawing stays.
+
+* **Trunk comparison** and **the three tallest**: the tree from the side, as tall as `height`, with the crown as wide as `diameter_crown` (without it, the typical crown of the model, and a note says so). The trunk is drawn by the page with the mapped circumference at 1.3 m, the shape of the trunk of the model (narrowing upwards, flaring at the base) and the bark of the species; it is behind the crown, and in front of it below the first branch. The references (person, house, Tower of Pisa) and the typical trunk of the species stay as in the schematic drawing. Among the three tallest, a tree without a detailed drawing stays schematic, and a note says so; an estimated trunk is drawn lighter, as in the schematic drawing
+* **Trunk from above** and **the three thickest trunks**: the trunk cut at 1.3 m, seen from above, without leaves: the wood-coloured circle is the mapped circumference, and around it the bark of the model below that height (the flare at the base). The three thickest are side by side, at the same scale, each with the outline of its position and its number above, instead of one inside the other
+* **The three widest crowns**: the crowns seen from above, side by side at the same scale, with their natural colours and the circle of `diameter_crown` around each
+
+## Which trees
+
+Only the species with a model (the species names that the site groups with them count too; the genus alone does not), currently *Prunus avium*, *Pseudotsuga menziesii*, *Liquidambar styraciflua* and *Salix babylonica*. A tree stays schematic, also with the icon pressed, when:
+
+* it has no `height` (side view) or no circumference (trunk seen from above)
+* the height is outside 2–120 m, or the crown diameter outside 0.1–4 times the height
+* the trunk is stockier than height/circumference 3, or more slender than 50 (the trunk of the model, which the drawn trunk covers)
+* the model cannot reach the crown: the variant of its class (see below) is more than 15% narrower or wider, or needed its main branches opened by more than 30° (they would reach the ground), or should be stretched by more than 25% (or narrowed by more than 20%) to match the tree
+* the trunk is wider than 5 m (the window draws a width reference behind it), or the tree has the circumference of each trunk in `multi_stemmed=*` (trunk seen from above)
+
+The windows of the errors on the height/circumference ratio follow the same rules: with values the model cannot represent, the icon is not there.
+
+## Images
+
+The images are in `seedthree/img/`, one folder per species, with `manifest.json` (measurements of each image, read by the page). They are not made for each tree but for **variants**: classes of height (steps of ×1.6) and of crown diameter/height (steps of ×1.25), only those used by the trees of the regions and of the monumental trees map. The page brings the variant to the height of the tree and stretches it to the crown diameter. Each variant has a side image (with a thin trunk: the real one is drawn by the page, so the trunk class is not needed) and an image from above; each species has one image of the trunk cut at 1.3 m and one tile of bark. WebP, quality 60, twice the size shown in the window.
+
+To fit the model to the measurements, `seedthree/bake/bake.js` changes the length of the trunk (height), the length of the main branches and, at their limit, their angle, then the length of the secondary branches (crown width), and the thickness (trunk). The presets of SeedThree are made for one size of tree, so the model is made fuller for taller trees and for crowns wider than the preset (more branches), and twigs and leaves follow the crown width, not the height (otherwise narrow crowns cannot be drawn); the cherry gets more leaves, the weeping willow hanging curtains in proportion to the tree.
+
+### Updating
+
+The images are made locally, on a computer with Node.js and Chrome (or Edge):
+
+```
+cd seedthree
+npm install
+npm run bake
+```
+
+`npm run bake` downloads SeedThree at the version written in `seedthree/species.json` (only the code and the textures of the species used, into `seedthree/vendor/`, not in the repository), reads the trees of `data/regions` and `data/world`, draws the variants that are missing, removes those no longer used and rewrites `manifest.json`. Run it again after the data of new regions or new trees of these species: until then, trees that need a variant that does not exist yet stay schematic. At the end it lists the species of SeedThree that have trees in the data but no drawings.
+
+* **Adding a species**: add it to `species.json` (Latin name and key of the SeedThree preset), run `npm run bake` and check the drawings before publishing them
+* **Changing the version of SeedThree**: change `commit` in `species.json` and run `npm run bake -- --all` (redraws everything); SeedThree is still an alpha version and a new version can change the look of the models
+
+## License
+
+SeedThree © SkyeShark, [MIT License](https://github.com/SkyeShark/SeedThree/blob/main/LICENSE) (copied in `seedthree/img/SeedThree-LICENSE.txt`): the images in `seedthree/img/` are renders of its models, with its bark textures.

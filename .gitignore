@@ -8,3 +8,6 @@ __pycache__/
 Tabellacirconferenze*.pdf
 # Plugin di Every Door: contenuto non compresso di everydoor/dendrosm.edp, rigenerato da everydoor/build_plugin.py
 everydoor/plugin/
+# Disegni dettagliati: pacchetti di Node e copia di SeedThree, scaricati da seedthree/bake.mjs (nel repository solo seedthree/img/)
+seedthree/node_modules/
+seedthree/vendor/

@@ -1,0 +1,10 @@
+{
+  "_comment": "Specie con il disegno dettagliato: nome latino (come species=* sul sito) -> chiave del modello in SeedThree. commit: la versione di SeedThree usata (si cambia solo dopo aver controllato le immagini)",
+  "commit": "b17c3c7257def0a5161f6d07d334df0815cc77a5",
+  "species": {
+    "Prunus avium": "cherry",
+    "Pseudotsuga menziesii": "douglasFir",
+    "Liquidambar styraciflua": "sweetgum",
+    "Salix babylonica": "weepingWillow"
+  }
+}

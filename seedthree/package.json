@@ -1,0 +1,16 @@
+{
+  "name": "dendrosm-seedthree",
+  "private": true,
+  "description": "Prepares the detailed drawings of the comparison windows from SeedThree models (see docs/seedthree.md)",
+  "type": "module",
+  "scripts": {
+    "bake": "node bake.mjs"
+  },
+  "dependencies": {
+    "lil-gui": "0.21.0",
+    "puppeteer-core": "24.43.1",
+    "sharp": "0.35.3",
+    "three": "0.184.0",
+    "vite": "6.4.3"
+  }
+}

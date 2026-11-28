@@ -166,6 +166,7 @@ Median error of the estimate (same measure as for the general bands), with the s
 * `.github/workflows/update-boundaries.yml` – boundaries update (manual only)
 * `.github/workflows/update-species-list.yml` – "Update reference lists" Action: species, genera and `denotation` values (manual only)
 * `.github/workflows/update-world.yml` – "Update monumental map" Action (manual only)
+* `seedthree/bake.mjs` – makes the images of the [detailed drawings](seedthree.md) (`seedthree/img/`) from the SeedThree models of the species in `seedthree/species.json`, for the trees of `data/regions` and `data/world`; run locally (`npm run bake`), not by an Action
 * `everydoor/build_plugin.py` – builds the [Every Door plugin](everydoor.md) `everydoor/dendrosm.edp` from the reference lists; `everydoor/fetch_names.py` downloads the common names of the species from Wikidata into `everydoor/names.json`; `everydoor/version.json` holds the plugin version, raised by the build when the content changes
 * `index.html` – the site
 * `i18n/<code>.js` – the texts of the languages translated by volunteers (`i18n/fr.js`), loaded only for that language; `i18n/<code>-missing.md` – the texts still to translate, written by `scripts/i18n_missing.py` ([Translating DendrOSM](translating.md))

@@ -293,6 +293,13 @@
   #cmp h2{font-size:15px;margin:0}
   #cmp-x{font:20px/1 system-ui,sans-serif;width:28px;height:28px;border:0;border-radius:4px;background:none;color:var(--cmp-muted);cursor:pointer}
   #cmp-x:hover{background:#f2f2f2;color:var(--cmp-text)}
+  /* icona del disegno dettagliato (SeedThree): c'è solo se nella finestra almeno un albero ce l'ha; premuta, bordo blu */
+  #cmp header>span{display:flex;align-items:center;gap:4px;flex:none}
+  #cmp-st{width:30px;height:30px;padding:3px;border:1px solid transparent;border-radius:5px;background:none;cursor:pointer}
+  #cmp-st:hover{background:#f2f2f2}
+  #cmp-st[aria-pressed="true"]{border-color:#2f6fde;background:#eef4ff;box-shadow:0 0 0 2px #2f6fde40}
+  #cmp-st:disabled{cursor:progress;opacity:.6}
+  #cmp #cmp-st svg{width:22px;height:22px;margin:0}
   #cmp svg{display:block;width:100%;height:auto;margin:6px 0}
   #cmp svg text{font:10px system-ui,sans-serif;fill:var(--cmp-text)}
   #cmp svg .m{fill:var(--cmp-muted)}
@@ -382,7 +389,12 @@
 <div id="tip"></div>
 <!-- disegno del tronco a confronto (issue #14): riempita da openCompare -->
 <dialog id="cmp" aria-labelledby="cmp-title" tabindex="-1"><div class="in">
-  <header><h2 id="cmp-title"></h2><button id="cmp-x" type="button">×</button></header>
+  <header><h2 id="cmp-title"></h2><span><button id="cmp-st" type="button" hidden aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true">
+    <defs><clipPath id="cmp-st-a"><path d="M24 0V24H0z"/></clipPath><clipPath id="cmp-st-b"><path d="M0 0H24L0 24z"/></clipPath></defs>
+    <circle cx="12" cy="12" r="10" fill="#7b4a1e" clip-path="url(#cmp-st-b)"/>
+    <g clip-path="url(#cmp-st-a)"><circle cx="12" cy="12" r="10" fill="#5a3514"/><circle cx="12" cy="12" r="8.4" fill="#dcb87e"/>
+      <g fill="none" stroke="#a87a43" stroke-width=".7"><circle cx="12.3" cy="11.8" r="6.3"/><circle cx="12.3" cy="11.8" r="4.2"/><circle cx="12.3" cy="11.8" r="2.1"/></g></g>
+    <path d="M4.9 19.1L19.1 4.9" stroke="#fff" stroke-width="1.2"/></svg></button><button id="cmp-x" type="button">×</button></span></header>
   <div id="cmp-body"></div>
 </div></dialog>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
@@ -853,6 +865,16 @@ const I18N = {
       backTimes: (k, of) => `Il diametro del tronco è circa ${k} volte la lunghezza ${of}.`,
       backFront: x => `${x} è disegnato davanti al tronco, che altrimenti lo coprirebbe.`,
       note: "Disegno schematico: l'altezza comprende la chioma e il restringimento del tronco verso l'alto è solo indicativo.",
+      // disegno dettagliato (SeedThree): icona nell'intestazione della finestra, note sotto il disegno
+      st: { on: "Disegno dettagliato", off: "Disegno schematico",
+        note: sp => `Disegno dettagliato: modello di ${sp} generato con SeedThree e portato alle misure mappate; non riproduce la forma dell'albero vero.`,
+        noCrown: "Il diametro della chioma non è mappato: la chioma è quella tipica del modello.",
+        mixed: "Gli alberi delle specie senza modello, o con misure che il modello non sa rappresentare, restano schematici.",
+        refsNote: "Il tronco ha la circonferenza mappata a 1,3 m da terra e la corteccia della specie; l'altezza comprende la chioma.",
+        cut: "Il cerchio color legno è la circonferenza mappata, a 1,3 m da terra; intorno, la corteccia del modello sotto quell'altezza (l'allargamento alla base).",
+        cuts: "Tronchi tagliati a 1,3 m da terra: il cerchio color legno è la circonferenza mappata; intorno, la corteccia del modello sotto quell'altezza.",
+        crowns: "Chiome viste dall'alto: il cerchio è il diametro della chioma mappato.",
+        planNote: "Disegno in scala visto dall'alto, uno accanto all'altro." },
       // confronto dei primi alberi di «Più alto» (issue #48)
       topTitle: n => n > 2 ? "I tre più alti a confronto" : "I due più alti a confronto",
       svgTop: "Disegno in scala dei tronchi, descritto sotto",
@@ -1529,6 +1551,15 @@ const I18N = {
       backTimes: (k, of) => `The trunk diameter is about ${k} times the length ${of}.`,
       backFront: x => `${x} is drawn in front of the trunk, which would otherwise cover it.`,
       note: "Schematic drawing: the height includes the crown and the narrowing of the trunk towards the top is only indicative.",
+      st: { on: "Detailed drawing", off: "Schematic drawing",
+        note: sp => `Detailed drawing: a model of ${sp} generated with SeedThree and brought to the mapped measurements; it does not reproduce the shape of the real tree.`,
+        noCrown: "The crown diameter is not mapped: the crown is the typical one of the model.",
+        mixed: "Trees of species without a model, or with measurements the model cannot represent, stay schematic.",
+        refsNote: "The trunk has the circumference mapped at 1.3 m above the ground and the bark of the species; the height includes the crown.",
+        cut: "The wood-coloured circle is the mapped circumference, at 1.3 m above the ground; around it, the bark of the model below that height (the flare at the base).",
+        cuts: "Trunks cut at 1.3 m above the ground: the wood-coloured circle is the mapped circumference; around it, the bark of the model below that height.",
+        crowns: "Crowns seen from above: the circle is the mapped crown diameter.",
+        planNote: "Scale drawing seen from above, side by side." },
       topTitle: n => n > 2 ? "The three tallest compared" : "The two tallest compared",
       svgTop: "Scale drawing of the trunks, described below",
       topDesc: (h, d, c) => `height ${h}, circumference ${c}, trunk diameter ${d}.`,
@@ -6226,7 +6257,8 @@ function compareData(i, p) {
     if (v > 0) { c = Math.PI * v / 1000; fd = 1; }
   }
   if (!(h > 0 && c > 0 && (r0 > 0 || !i))) return null;
-  return { h, c, r0, sp: bySpecies && r0 ? p.species : "", s: p.species || "", fd, ...(i ? {} : { n: 1 }) };
+  // k, w: specie e diametro della chioma per il disegno dettagliato (SeedThree)
+  return { h, c, r0, sp: bySpecies && r0 ? p.species : "", s: p.species || "", fd, k: stKey(p), w: lenM(p.diameter_crown) || 0, ...(i ? {} : { n: 1 }) };
 }
 // Confronto dalla scheda (iconcina accanto all'altezza e tasto C): la finestra del primo check sul rapporto, se
 // c'è; altrimenti il confronto con la specie (sp_ratio, hc_ratio, hc_circ: fetch_trees.py) o, se la specie non ha un
@@ -6313,6 +6345,114 @@ const cmpTrunk = (box, w, kind, mode = "") => {
   return `<path ${box} fill="${P.fill}"${P.edge ? ` stroke="${P.edge}" stroke-width=".8"` : ""}/>`
     + barks.map(([b, m]) => `<path ${box} fill="url(#${b})"${m ? ` mask="url(#${m})"` : ""}/>`).join("");
 };
+// ---- Disegno dettagliato (SeedThree, https://github.com/SkyeShark/SeedThree, MIT; idea da UrbanEye3D): per le specie
+// di seedthree/species.json le finestre di confronto hanno un'icona che sostituisce il disegno schematico con un albero
+// generato da SeedThree e portato alle misure mappate. Immagini e misure in seedthree/img (seedthree/bake.mjs):
+// varianti per classe di altezza (passi di ×1,6) e di chioma/altezza (×1,25). La variante si porta all'altezza
+// dell'albero e si allarga o stringe fino al diameter_crown (entro ST_KX); il tronco lo disegna la pagina, con la
+// circonferenza mappata, la forma del tronco del modello e la corteccia della specie: dietro la chioma, davanti sotto
+// il primo ramo (nelle immagini il tronco del modello è sottile). La scelta non si ricorda: ogni finestra si apre schematica
+const ST_DIR = BASE + "seedthree/img/";   // anche dalla mappa dei monumentali (BASE = "../")
+const ST_KX = [0.8, 1.25];   // quanto si può allargare o stringere la variante in larghezza
+const ST_HC = 3;             // altezza/circonferenza minima (tronchi più tozzi: schematico); la massima è il tronco del modello (thin)
+let stMan = null;            // promessa del manifest (letto alla prima finestra aperta)
+const stNorm = s => String(s ?? "").trim().replace(/\s+/g, " ").toLowerCase();
+const stManifest = () => stMan ??= fetch(ST_DIR + "manifest.json").then(r => r.ok ? r.json() : null).then(M => {
+  if (M) M.byName = Object.fromEntries(Object.entries(M.species).map(([k, v]) => [stNorm(k), { ...v, latin: k }]));
+  return M; }).catch(() => null);
+const stCls = (x, s) => Math.round(Math.log(x) / Math.log(s));
+// specie di un albero per i disegni: il nome che il sito usa per raggruppare (sp_key) o species=*
+const stKey = p => p.sp_key || p.species || "";
+// albero { k specie, h, c circonferenza (0: nessuna), w diametro della chioma (0: non mappato) } -> null se non si può
+// disegnare (specie senza modello, misure fuori dai limiti, variante che il modello non sa fare) oppure { S specie,
+// v variante, u scala, kx allargamento, noW chioma non mappata }
+function stSideOf(M, t) {
+  const S = M?.byName[stNorm(t.k)];
+  if (!S || !(t.h >= M.limits.h[0] && t.h <= M.limits.h[1])) return null;
+  if (t.c > 0 && !(t.h / t.c >= ST_HC && t.h / t.c <= M.thin)) return null;
+  const wh = t.w > 0 ? t.w / t.h : 0;
+  if (wh && !(wh >= M.limits.wh[0] && wh <= M.limits.wh[1])) return null;
+  const key = `${stCls(t.h, M.steps.h)}_${wh ? stCls(wh, M.steps.wh) : S.wk0}`, v = S.v[key];
+  if (!v?.ok) return null;
+  const u = t.h / v.H, kx = wh ? t.w / (v.Wx * u) : 1;
+  return kx >= ST_KX[0] && kx <= ST_KX[1] ? { S, v, key, u, kx, noW: !wh } : null;
+}
+// tronco tagliato a 1,3 m: basta la specie e la circonferenza
+const stCutOf = (M, t) => { const S = M?.byName[stNorm(t.k)]; return S && t.c > 0 && S.cut ? { S } : null; };
+const stImg = (S, f) => `${ST_DIR}${S.key}/${f}.webp`;
+const stSideImg = st => stImg(st.S, `${st.key}_side`);
+const stTopImg = st => stImg(st.S, `${st.key}_top`);
+// carica le immagini prima di disegnare: se una non arriva, il disegno resta schematico
+const stLoad = urls => Promise.all([...new Set(urls)].map(u => new Promise((ok, ko) => { const i = new Image(); i.onload = ok; i.onerror = ko; i.src = u; })));
+let stUid = 0;   // id unici per le definizioni (trame, ritagli) di ogni disegno
+// trama della corteccia della specie (mattonella di tile metri alla scala s) e ombra del cilindro, per il tronco disegnato
+const stBarkDefs = (S, s, id) => `<defs><pattern id="${id}" patternUnits="userSpaceOnUse" width="${+Math.max(S.tile * s, 6).toFixed(2)}" height="${+Math.max(S.tile * s, 6).toFixed(2)}">`
+  + `<image href="${stImg(S, "bark")}" width="${+Math.max(S.tile * s, 6).toFixed(2)}" height="${+Math.max(S.tile * s, 6).toFixed(2)}" preserveAspectRatio="none"/></pattern>`
+  + `<linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".38" stop-color="#000" stop-opacity="0"/>`
+  + `<stop offset=".62" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs>`;
+// sagoma del tronco disegnato: la forma del tronco del modello (cono, allargamento alla base del 15% più basso, flare),
+// larga a 1,3 m quanto la circonferenza c; fino a poco sotto la cima del tronco del modello
+function stTrunkPath(cx, gy, s, c, st) {
+  const { v, u, S } = st, L = v.L * u, fl = S.flare || 0, f = x => +x.toFixed(2);
+  const prof = z => (1 - z) * (z < 0.15 ? 1 + fl * (1 - z / 0.15) : 1);
+  const R0 = c / (2 * Math.PI) / prof(Math.min(1.3 / L, 0.9)), yEnd = Math.min(v.top * u, L) * 0.92, N = 30, a = [], b = [];
+  for (let i = 0; i <= N; i++) { const y = yEnd * i / N, r = Math.max(R0 * prof(y / L) * s, 0.5);
+    a.push(`${f(cx - r)} ${f(gy - y * s)}`); b.unshift(`${f(cx + r)} ${f(gy - y * s)}`); }
+  return `M${a.join("L")}L${b.join("L")}z`;
+}
+// albero dettagliato di lato, centrato in cx sul terreno gy, alla scala s: tronco dietro, immagine, tronco davanti
+// sotto il primo ramo. est: tronco stimato (più chiaro, come nel disegno schematico)
+function stSide(cx, gy, s, c, st, est) {
+  const { v, u, kx, S } = st, iw = v.side.w * u * kx * s, ih = v.side.h * u * s, x0 = cx - iw / 2, f = x => +x.toFixed(2);
+  const tx = x0 + v.side.tx * u * kx * s, id = `st${++stUid}`, yb = gy - v.hb * u * s;
+  const trunk = c > 0 ? `<g${est ? ' opacity=".55"' : ""}><path d="${stTrunkPath(tx, gy, s, c, st)}" fill="url(#${id})"/><path d="${stTrunkPath(tx, gy, s, c, st)}" fill="url(#${id}g)"/></g>` : "";
+  return stBarkDefs(S, s, id) + trunk
+    + `<image href="${stSideImg(st)}" x="${f(x0)}" y="${f(gy - v.side.gy * u * s)}" width="${f(iw)}" height="${f(ih)}" preserveAspectRatio="none"/>`
+    + (trunk ? `<clipPath id="${id}c"><rect x="0" y="${f(yb)}" width="9999" height="${f(gy - yb + 1)}"/></clipPath><g clip-path="url(#${id}c)">${trunk}</g>` : "");
+}
+// legno della sezione a 1,3 m: cerchio della circonferenza mappata, con qualche anello
+const stWood = (cx, cy, R) => { const f = x => +x.toFixed(2), id = `st${++stUid}w`;
+  return `<defs><radialGradient id="${id}"><stop offset="0" stop-color="#e6c690"/><stop offset=".85" stop-color="#d4ad72"/><stop offset="1" stop-color="#b98a4e"/></radialGradient></defs>`
+    + `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(R)}" fill="url(#${id})" stroke="#5a3514" stroke-width="1"/>`
+    + (R >= 6 ? [0.3, 0.55, 0.78].map(k => `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(R * k)}" fill="none" stroke="#a87a43" stroke-opacity=".45" stroke-width=".7"/>`).join("") : ""); };
+// tronco tagliato a 1,3 m visto dall'alto, raggio R px (la circonferenza mappata): la corteccia del modello sotto 1,3 m
+// (l'allargamento alla base), ritagliata a 1,5 R (i rami che partono più in basso non si vedono), e il legno
+function stCut(cx, cy, R, st) {
+  const S = st.S, iw = S.cut.span / S.cut.r * R, id = `st${++stUid}k`, f = x => +x.toFixed(2);
+  return `<clipPath id="${id}"><circle cx="${f(cx)}" cy="${f(cy)}" r="${f(R * 1.5)}"/></clipPath>`
+    + `<image href="${stImg(S, "cut")}" x="${f(cx - iw / 2)}" y="${f(cy - iw / 2)}" width="${f(iw)}" height="${f(iw)}" clip-path="url(#${id})"/>` + stWood(cx, cy, R);
+}
+// chioma vista dall'alto, centrata, larga in media quanto il diameter_crown w (px)
+function stTop(cx, cy, Wpx, st) {
+  const { v } = st, k = Wpx / ((v.Wx + v.Wz) / 2), iw = v.topv.w * k, ih = v.topv.h * k, f = x => +x.toFixed(2);
+  return `<image href="${stTopImg(st)}" x="${f(cx - iw / 2)}" y="${f(cy - ih / 2)}" width="${f(iw)}" height="${f(ih)}"/>`;
+}
+// Icona della finestra. setup(draw, det): disegna subito lo schematico (draw(null)); quando il manifest è arrivato,
+// det(M) dice se c'è qualcosa da disegnare in dettaglio ({ urls, ... } o null) e, se sì, mostra l'icona. Premuta: carica
+// le immagini e ridisegna con draw(D); di nuovo: torna schematico
+let stDraw = null, stDet = null;
+function stSetup(draw, det) {
+  const b = document.getElementById("cmp-st");
+  stDraw = draw; stDet = null;
+  b.hidden = true; b.disabled = false; b.setAttribute("aria-pressed", "false");
+  draw(null);
+  stManifest().then(M => { if (stDraw !== draw) return; const D = M && det(M); if (D) { stDet = D; b.hidden = false; } });
+}
+{
+  const b = document.getElementById("cmp-st");
+  b.title = L.cmp.st.on; b.setAttribute("aria-label", L.cmp.st.on);
+  b.addEventListener("click", () => {
+    const draw = stDraw, on = b.getAttribute("aria-pressed") !== "true";
+    const done = d => { if (stDraw !== draw) return; b.setAttribute("aria-pressed", String(d)); b.title = d ? L.cmp.st.off : L.cmp.st.on; b.setAttribute("aria-label", b.title); };
+    if (!on) { draw(null); done(false); return; }
+    b.disabled = true;
+    stLoad(stDet.urls).then(() => { if (stDraw === draw) { draw(stDet); done(true); } }).catch(() => {}).finally(() => { b.disabled = false; });
+  });
+}
+// nota sotto il disegno dettagliato: le specie disegnate, e se una chioma non è mappata
+const stNotes = (list, mixed) => { const T = L.cmp.st, sp = [...new Set(list.map(st => st.S.latin))];
+  return [T.note(new Intl.ListFormat(LANG, { type: "conjunction" }).format(sp)), list.some(st => st.noW) && T.noCrown, mixed && T.mixed].filter(Boolean); };
+
 // d = un albero (compareData: h, c, r0, sp specie del tronco tipico, s specie dell'albero) oppure { trees: [...] }
 // per il confronto dei primi più alti (issue #48, openCompareTop): più alberi uno accanto all'altro, numerati,
 // ognuno con h, c (0 = nessun tronco da disegnare: solo l'altezza), s, est (tronco stimato), warn (valore segnalato)
@@ -6335,7 +6475,7 @@ function compareSvg(d, label) {
     maxH > CMP_HOUSE_FROM && { k: "house", w: CMP_HOUSE_W, h: CMP_HOUSE_H, min: 52, t: [L.cmp.house, cmpM(CMP_HOUSE_H)] },
     maxH > CMP_PISA_FROM && { k: "pisa", w: CMP_PISA_W, h: CMP_PISA_H, min: 64, t: [L.cmp.pisa, cmpM(CMP_PISA_H)] },
     ...trees.map((t, i) => col && i === bi ? { k: "tree", i, w: Math.max(dia, back.w), h: Math.max(t.h, back.h), min: 140 }
-      : { k: "tree", i, w: dias[i], h: t.h, min: multi ? 84 : 72, t: [treeName(i), treeDia(i)] }),
+      : { k: "tree", i, w: t.st ? t.st.v.side.w * t.st.u * t.st.kx : dias[i], h: t.h, min: multi ? 84 : 72, t: [treeName(i), treeDia(i)] }),
     diaT && { k: "typ", w: diaT, h: d.h, min: 104, t: d.sp ? [L.cmp.typicalFor, sp, "⌀ " + cmpD(diaT)] : [L.cmp.typical, L.cmp.osmMedian, "⌀ " + cmpD(diaT)] }
   ].filter(Boolean);
   const room = W - 2 * PAD, total = s => items.reduce((a, x) => a + Math.max(x.w * s, x.min), 0) + GAP * (items.length - 1);
@@ -6382,9 +6522,11 @@ function compareSvg(d, label) {
       const tw = tree ? dias[it.i] : it.w, th = tree ? t.h : it.h;   // con il Colosseo lo spazio è più grande del tronco
       const w = Math.max(tw * s, 1), h = Math.max(th * s, 1), rx = f(cx - w / 2), ry = f(GY - h);
       const box = `d="${cmpShape(cx, GY, w, h)}"`;
-      const isThin = tw > 0 && tw * s < 1;
+      const isThin = tw > 0 && tw * s < 1 && !t?.st;
       if (isThin) thin[it.k] = true;
-      if (tree && !t.c) {   // nessun tronco da disegnare (né misurato né stimato): solo l'altezza, con una linea tratteggiata
+      if (tree && t.st) {   // disegno dettagliato (SeedThree): il tronco ha almeno 1 px
+        out += stSide(cx, GY, s, t.c, t.st, t.est);
+      } else if (tree && !t.c) {   // nessun tronco da disegnare (né misurato né stimato): solo l'altezza, con una linea tratteggiata
         out += `<path d="M${f(cx)} ${f(GY)}V${ry}" stroke="var(--cmp-muted)" stroke-width="1.5" stroke-dasharray="4 3"/>`
           + `<path d="M${f(cx - 5)} ${ry}h10" stroke="var(--cmp-muted)" stroke-width="1.5"/>`;
       } else if (tree) {
@@ -6422,27 +6564,33 @@ function openCompare(btn) {
   // senza check: quante volte il diametro è quello tipico (= rapporto tipico / rapporto dell'albero); entro il 10% «uguale»
   if (d.n && d.r0) { const k = d.c * d.r0 / d.h;
     lines.push(Math.abs(k - 1) <= 0.1 ? T.same : T.times(k.toLocaleString(LOC, { maximumSignificantDigits: 2 }))); }
-  // niente <title> (il pop-up al passaggio del mouse ripeteva il testo scritto sotto): solo un nome breve per i lettori
-  // di schermo, che leggono poi i paragrafi sotto il disegno
-  const g = compareSvg(d, T.svg);
-  // la riga dei riferimenti elenca solo quelli disegnati (persona e casa possono mancare: CMP_REF_MIN_PX)
-  const refM = { person: [cmpM(CMP_PERSON_H)], house: [cmpM(CMP_HOUSE_H)], pisa: [cmpM(CMP_PISA_H)] };
-  // il riferimento dietro il tronco prima della Torre di Pisa, il cui testo ha già una virgola
-  const refList = g.refs.map(k => T.ref[k](...refM[k])), B = g.back && T.back[g.back.k];
-  if (B) refList.splice(g.refs.includes("pisa") ? refList.length - 1 : refList.length, 0, B.ref(cmpM(g.back.w), cmpM(g.back.h), g.front ? T.front : T.behind));
-  const refs = refList.length ? T.refs(refList.length > 1 ? refList.slice(0, -1).join(", ") + T.and + refList.at(-1) : refList[0]) + " " : "";
-  // con il riferimento dietro il tronco: il diametro del tronco rispetto alla sua lunghezza, come frazione semplice se
-  // ce n'è una entro il 10%, altrimenti in percentuale; entro il 5% «circa uguale», oltre «volte»
-  if (B) {
-    const q = d.c / Math.PI / g.back.w;
-    const fr = [[1, 2], [1, 3], [1, 4], [1, 5], [1, 10], [2, 3], [3, 4]]
-      .map(([a, b]) => ({ k: `${a}/${b}`, e: Math.abs(q * b / a - 1) })).sort((x, y) => x.e - y.e)[0];
-    lines.push(Math.abs(q - 1) <= 0.05 ? T.backSame(B.of)
-      : q > 1 ? T.backTimes(q.toLocaleString(LOC, { maximumSignificantDigits: 2 }), B.of)
-      : T.backIs(fr.e <= 0.1 ? T.colFrac[fr.k] : T.colPct(Math.round(q * 100)), B.of));
-  }
-  document.getElementById("cmp-body").innerHTML = g.svg + lines.map(x => `<p>${esc(x)}</p>`).join("")
-    + [g.thin.tree && T.thin, g.thin.typ && T.thinTyp, g.front && T.backFront(B.ref0),refs + T.note].filter(Boolean).map(x => `<p class="note">${esc(x)}</p>`).join("");
+  // D: disegno dettagliato (stSetup), null per lo schematico
+  const draw = D => {
+    // niente <title> (il pop-up al passaggio del mouse ripeteva il testo scritto sotto): solo un nome breve per i lettori
+    // di schermo, che leggono poi i paragrafi sotto il disegno
+    const g = compareSvg(D ? { ...d, st: D.st } : d, T.svg), ln = [...lines];
+    // la riga dei riferimenti elenca solo quelli disegnati (persona e casa possono mancare: CMP_REF_MIN_PX)
+    const refM = { person: [cmpM(CMP_PERSON_H)], house: [cmpM(CMP_HOUSE_H)], pisa: [cmpM(CMP_PISA_H)] };
+    // il riferimento dietro il tronco prima della Torre di Pisa, il cui testo ha già una virgola
+    const refList = g.refs.map(k => T.ref[k](...refM[k])), B = g.back && T.back[g.back.k];
+    if (B) refList.splice(g.refs.includes("pisa") ? refList.length - 1 : refList.length, 0, B.ref(cmpM(g.back.w), cmpM(g.back.h), g.front ? T.front : T.behind));
+    const refs = refList.length ? T.refs(refList.length > 1 ? refList.slice(0, -1).join(", ") + T.and + refList.at(-1) : refList[0]) + " " : "";
+    // con il riferimento dietro il tronco: il diametro del tronco rispetto alla sua lunghezza, come frazione semplice se
+    // ce n'è una entro il 10%, altrimenti in percentuale; entro il 5% «circa uguale», oltre «volte»
+    if (B) {
+      const q = d.c / Math.PI / g.back.w;
+      const fr = [[1, 2], [1, 3], [1, 4], [1, 5], [1, 10], [2, 3], [3, 4]]
+        .map(([a, b]) => ({ k: `${a}/${b}`, e: Math.abs(q * b / a - 1) })).sort((x, y) => x.e - y.e)[0];
+      ln.push(Math.abs(q - 1) <= 0.05 ? T.backSame(B.of)
+        : q > 1 ? T.backTimes(q.toLocaleString(LOC, { maximumSignificantDigits: 2 }), B.of)
+        : T.backIs(fr.e <= 0.1 ? T.colFrac[fr.k] : T.colPct(Math.round(q * 100)), B.of));
+    }
+    document.getElementById("cmp-body").innerHTML = g.svg + ln.map(x => `<p>${esc(x)}</p>`).join("")
+      + [g.thin.tree && T.thin, g.thin.typ && T.thinTyp, g.front && T.backFront(B.ref0), ...(D ? stNotes([D.st]) : []), refs + (D ? T.st.refsNote : T.note)]
+        .filter(Boolean).map(x => `<p class="note">${esc(x)}</p>`).join("");
+  };
+  // dettagliato: un albero di una specie con il modello, misure che il modello sa fare, senza riferimento dietro il tronco
+  stSetup(draw, M => { const st = d.c / Math.PI <= CMP_BACK_FROM && stSideOf(M, d); return st ? { st, urls: [stSideImg(st), stImg(st.S, "bark")] } : null; });
   document.getElementById("cmp-title").textContent = T.title;
   cmpOpener = btn;
   hashCmp = "side"; setHash();
@@ -6459,21 +6607,30 @@ function compareTopData(list) {
     const m = recMeasure(p), est = !(m.c > 0) && Number(p.tr) > 0 && !!p.tr_est;
     const c = m.c > 0 ? m.c : Number(p.tr) > 0 ? 2 * Math.PI * Number(p.tr) : 0;
     return { h: m.h, c, est, s: p.species || "", fd: m.c > 0 && m.fromD ? 1 : 0, warn: recWarn("height", p, m).length ? 1 : 0,
-      name: title({ ...p, sp_common: p["sp_" + LANG] })[0] };
+      name: title({ ...p, sp_common: p["sp_" + LANG] })[0], k: stKey(p), w: m.cd > 0 ? m.cd : 0 };
   }) };
 }
 function openCompareTop(btn, list) {
-  const d = compareTopData(list), dlg = document.getElementById("cmp"), T = L.cmp, g = compareSvg(d, T.svgTop);
+  const d = compareTopData(list), dlg = document.getElementById("cmp"), T = L.cmp;
   // una riga per albero: il nome è già HTML (title), le misure no
   const lines = d.trees.map((t, i) => `<p>${i + 1}. ${t.warn ? "⚠ " : ""}${t.name}: ` + esc(!t.c ? T.topNoTrunk(cmpM(t.h))
     : t.est ? T.topEst(cmpM(t.h), cmpD(t.c / Math.PI)) : T.topDesc(cmpM(t.h), cmpD(t.c / Math.PI), cmpM(t.c) + (t.fd ? L.fromDiameter : ""))) + `</p>`);
-  const refM = { person: [cmpM(CMP_PERSON_H)], house: [cmpM(CMP_HOUSE_H)], pisa: [cmpM(CMP_PISA_H)] };
-  const refList = g.refs.map(k => T.ref[k](...refM[k])), B = g.back && T.back[g.back.k];
-  if (B) refList.splice(g.refs.includes("pisa") ? refList.length - 1 : refList.length, 0, B.ref(cmpM(g.back.w), cmpM(g.back.h), g.front ? T.front : T.behind));
-  const refs = refList.length ? T.refs(refList.length > 1 ? refList.slice(0, -1).join(", ") + T.and + refList.at(-1) : refList[0]) + " " : "";
-  const notes = [d.trees.some(t => t.warn) && T.topWarn, d.trees.some(t => t.est) && T.topEstNote, d.trees.some(t => !t.c) && T.topNoTrunkNote,
-    g.thin.tree && T.topThin, g.front && T.backFront(B.ref0), refs + T.note];
-  document.getElementById("cmp-body").innerHTML = g.svg + lines.join("") + notes.filter(Boolean).map(x => `<p class="note">${esc(x)}</p>`).join("");
+  // D.sts: il disegno dettagliato di ogni albero (null: resta schematico)
+  const draw = D => {
+    const g = compareSvg(D ? { trees: d.trees.map((t, i) => ({ ...t, st: D.sts[i] })) } : d, T.svgTop);
+    const refM = { person: [cmpM(CMP_PERSON_H)], house: [cmpM(CMP_HOUSE_H)], pisa: [cmpM(CMP_PISA_H)] };
+    const refList = g.refs.map(k => T.ref[k](...refM[k])), B = g.back && T.back[g.back.k];
+    if (B) refList.splice(g.refs.includes("pisa") ? refList.length - 1 : refList.length, 0, B.ref(cmpM(g.back.w), cmpM(g.back.h), g.front ? T.front : T.behind));
+    const refs = refList.length ? T.refs(refList.length > 1 ? refList.slice(0, -1).join(", ") + T.and + refList.at(-1) : refList[0]) + " " : "";
+    const sts = D ? D.sts.filter(Boolean) : [];
+    const notes = [d.trees.some(t => t.warn) && T.topWarn, d.trees.some(t => t.est) && T.topEstNote, d.trees.some(t => !t.c) && T.topNoTrunkNote,
+      g.thin.tree && T.topThin, g.front && T.backFront(B.ref0), ...(D ? stNotes(sts, sts.length < d.trees.length) : []),
+      refs + (D && sts.length === d.trees.length ? T.st.refsNote : T.note)];
+    document.getElementById("cmp-body").innerHTML = g.svg + lines.join("") + notes.filter(Boolean).map(x => `<p class="note">${esc(x)}</p>`).join("");
+  };
+  // dettagliati solo gli alberi delle specie con il modello, con il tronco (misurato o stimato) e senza riferimento dietro
+  stSetup(draw, M => { const sts = d.trees.map(t => t.c > 0 && t.c / Math.PI <= CMP_BACK_FROM && stSideOf(M, t) || null);
+    return sts.some(Boolean) ? { sts, urls: sts.filter(Boolean).flatMap(st => [stSideImg(st), stImg(st.S, "bark")]) } : null; });
   document.getElementById("cmp-title").textContent = T.topTitle(d.trees.length);
   cmpOpener = btn;
   dlg.showModal();
@@ -6585,7 +6742,8 @@ function planSvg(rings, label) {
   const D = Math.max(...rings.map(r => r.d)), Dc = Math.max(...rings.filter(r => r.mode !== "stems").map(r => r.d));
   const ref = PLAN_REFS.reduce((a, b) => Math.abs(Math.log(b.w / D)) < Math.abs(Math.log(a.w / D)) ? b : a);
   // ingombro: le punte della stella e delle fronde escono dal cerchio di pari area, quindi lo spazio si misura sulla sagoma
-  const ext = r => r.mode === "crown" && r.kind ? Math.max(...crownOutline(r.kind, Number(r.id) || 0, 1).map(([x, y]) => Math.hypot(x, y))) : 1;
+  // dettagliato (r.sd, SeedThree): la corteccia sotto 1,3 m arriva fino a 1,5 volte il raggio
+  const ext = r => r.sd ? 1.5 : r.mode === "crown" && r.kind ? Math.max(...crownOutline(r.kind, Number(r.id) || 0, 1).map(([x, y]) => Math.hypot(x, y))) : 1;
   const DX = Math.max(...rings.map(r => r.d * ext(r)));
   // il riferimento sta in verticale (lunghezza dall'alto in basso), accanto ai cerchi: diametro e lunghezza si
   // confrontano alla stessa altezza
@@ -6608,7 +6766,8 @@ function planSvg(rings, label) {
       ? `<path d="M${crownOutline(r.kind, Number(r.id) || 0, R).map(([x, y]) => `${f(cx + x)} ${f(cy + y)}`).join("L")}z"`
       : `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(R)}"`;
     const kind = cmpBark(r.s, r.d * Math.PI), P = CMP_PAINT[kind], fill = P.top || P.fill;
-    if (r.mode === "crown")
+    if (r.sd) out += stCut(cx, cy, R, r.sd);   // disegno dettagliato: tronco tagliato a 1,3 m (SeedThree)
+    else if (r.mode === "crown")
       out += `${shape} fill="var(--plan-crown)" fill-opacity=".28" stroke="var(--plan-crown-edge)" stroke-width="1.2"${dash ? ` stroke-dasharray="${dash}"` : ""} stroke-linejoin="round"/>`;
     // tronco tipico: più grande del tronco (sotto, sul fondo) tenue con il bordo tratteggiato scuro; più piccolo (sopra
     // il tronco) schiarito di bianco, con il bordo tratteggiato bianco su un bordo scuro, che si vede sul marrone
@@ -6635,6 +6794,9 @@ function planSvg(rings, label) {
     else out += `${shape} fill="${fill}"${P.edge ? ` stroke="${P.edge}" stroke-width=".8"` : ""}/>`
       + (kind === "alba" && R >= 8 ? planLenticels(cx, cy, R) : "");
   }
+  // con il tronco dettagliato il tronco tipico, se più grande, finirebbe sotto la corteccia: il suo bordo di nuovo sopra
+  if (rings.some(r => r.sd)) for (const r of rings) if (r.mode === "typ")
+    out += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(Math.max(r.d * s / 2, 2))}" fill="none" stroke="var(--cmp-text)" stroke-width="1" stroke-dasharray="3 2"/>`;
   // numeri sul bordo, con un alone del colore di sfondo
   for (const r of rings) if (r.n) {
     const a = PLAN_NUM_A[r.n - 1] * Math.PI / 180, R = Math.max(r.d * s / 2, 0.75);
@@ -6652,6 +6814,46 @@ function planSvg(rings, label) {
   out += `<text x="${LX}" y="${LY + 13 * rings.length}"><tspan fill="var(--cmp-ref)">■ </tspan>${esc(T.name)} <tspan class="m">${esc(cmpM(ref.w) + " × " + cmpM(ref.h))}</tspan></text>`;
   const p10 = 10 ** Math.floor(Math.log10(90 / s)), bar = [5, 2, 1].find(k => k * p10 * s <= 90) * p10, by = H - 6, bx = f(PAD + bar * s);
   return { ref, svg: `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">` + CMP_DEFS + out
+    + `<path d="M${PAD} ${by - 3}v6M${PAD} ${by}H${bx}M${bx} ${by - 3}v6" fill="none" stroke="var(--cmp-muted)"/>`
+    + `<text class="m" x="${f(bx + 5)}" y="${by + 3.5}">${esc(cmpM(bar))}</text></svg>` };
+}
+// I primi tre visti dall'alto, disegno dettagliato (SeedThree): affiancati alla stessa scala invece che uno dentro
+// l'altro (le immagini piene si coprirebbero), ognuno con il cerchio del suo diametro (tratteggio della posizione) e
+// il numero sopra; tronchi tagliati a 1,3 m o chiome. Gli alberi senza disegno dettagliato restano schematici (cerchio
+// del tronco o sagoma della chioma). Accanto il riferimento visto dall'alto, come in planSvg. items: anelli di
+// openPlanTop con sd (stCutOf / stSideOf) o null
+function stPlanRow(items, crown, label) {
+  const W = 420, PAD = 8, TOP = 16, PLOT = 190, GAP = 14, REF_MIN = 24, f = v => +v.toFixed(2);
+  const span = it => it.d * (it.sd ? (crown ? 1.12 : 1.5) : 1.08);   // ingombro: la corteccia sotto 1,3 m, le punte della chioma
+  const D0 = Math.max(...items.map(it => it.d));
+  const ref = PLAN_REFS.reduce((a, b) => Math.abs(Math.log(b.w / D0)) < Math.abs(Math.log(a.w / D0)) ? b : a);
+  const room = W - 2 * PAD, total = s => items.reduce((a, it) => a + span(it) * s + GAP, 0) + Math.max(ref.h * s, REF_MIN);
+  let s = Math.min(PLOT / Math.max(...items.map(span)), PLOT / ref.w);
+  if (total(s) > room) { let lo = 0, hi = s;
+    for (let n = 0; n < 40; n++) { const mid = (lo + hi) / 2; if (total(mid) > room) hi = mid; else lo = mid; }
+    s = lo; }
+  const rowH = Math.max(...items.map(it => span(it) * s), ref.w * s), cy = TOP + rowH / 2;
+  const LY = TOP + rowH + 18, H = LY + 13 * (items.length + 1) + 16;
+  let x = PAD + (room - total(s)) / 2, out = "";
+  for (const it of items) {
+    const sw = span(it) * s, cx = x + sw / 2, R = Math.max(it.d * s / 2, 0.75), dash = PLAN_DASH[it.n - 1] || "";
+    x += sw + GAP;
+    if (it.sd) out += crown ? stTop(cx, cy, it.d * s, it.sd) : stCut(cx, cy, R, it.sd);
+    else if (crown && it.kind) out += `<path d="M${crownOutline(it.kind, Number(it.id) || 0, R).map(([a, b]) => `${f(cx + a)} ${f(cy + b)}`).join("L")}z" fill="var(--plan-crown)" fill-opacity=".28"/>`;
+    else if (crown) out += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(R)}" fill="var(--plan-crown)" fill-opacity=".28"/>`;
+    else { const P = CMP_PAINT[cmpBark(it.s, it.d * Math.PI)]; out += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(R)}" fill="${P.top || P.fill}"/>`; }
+    out += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(R)}" fill="none" stroke="${crown ? "var(--plan-crown-edge)" : "var(--cmp-text)"}" stroke-opacity=".8" stroke-width="1.1"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`
+      + `<text x="${f(cx)}" y="${f(cy - sw / 2 - 3)}" text-anchor="middle" font-weight="600">${it.n}</text>`;
+  }
+  const rx = x + (Math.max(ref.h * s, REF_MIN) - ref.h * s) / 2;
+  out += `<g transform="translate(${f(rx + ref.h * s)} ${f(cy - ref.w * s / 2)}) rotate(90) scale(${s})">${ref.svg}</g>`;
+  const LX = PAD + 2, T = L.cmp.plan.ref[ref.k];
+  items.forEach((it, n) => { const y = LY + 13 * n;
+    out += `<path d="M${LX} ${y - 3.5}h16" stroke="${crown ? "var(--plan-crown-edge)" : "var(--cmp-text)"}" stroke-width="1.4"${PLAN_DASH[it.n - 1] ? ` stroke-dasharray="${PLAN_DASH[it.n - 1]}"` : ""}/>`
+      + `<text x="${LX + 21}" y="${y}">${it.t}</text>`; });
+  out += `<text x="${LX}" y="${LY + 13 * items.length}"><tspan fill="var(--cmp-ref)">■ </tspan>${esc(T.name)} <tspan class="m">${esc(cmpM(ref.w) + " × " + cmpM(ref.h))}</tspan></text>`;
+  const p10 = 10 ** Math.floor(Math.log10(90 / s)), bar = [5, 2, 1].find(k => k * p10 * s <= 90) * p10, by = H - 6, bx = f(PAD + bar * s);
+  return { ref, svg: `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">` + out
     + `<path d="M${PAD} ${by - 3}v6M${PAD} ${by}H${bx}M${bx} ${by - 3}v6" fill="none" stroke="var(--cmp-muted)"/>`
     + `<text class="m" x="${f(bx + 5)}" y="${by + 3.5}">${esc(cmpM(bar))}</text></svg>` };
 }
@@ -6674,7 +6876,7 @@ function planData(p) {
   const m = recMeasure(p), st = stemCircs(p.multi_stemmed);
   if (!(m.c > 0)) return st ? { c: 0, fd: 0, h: 0, r0: 0, s: p.species || "", st, id: p.id } : null;
   const r0 = Number(p.sp_ratio) || 0, h = m.h > 0 ? m.h : 0;
-  return { c: m.c, fd: m.fromD ? 1 : 0, h, r0: h && r0 ? r0 : 0, s: p.species || "", ...(st ? { st, id: p.id } : {}) };
+  return { c: m.c, fd: m.fromD ? 1 : 0, h, r0: h && r0 ? r0 : 0, s: p.species || "", k: stKey(p), ...(st ? { st, id: p.id } : {}) };
 }
 function planPick(p) {
   const d = planData(p), t = d?.r0 ? L.cmp.plan.pick : d && !d.c ? L.cmp.plan.pickStems : L.cmp.plan.pickScale;
@@ -6701,7 +6903,6 @@ function openPlan(btn) {
   }
   if (diaT) rings.push({ d: diaT, mode: "typ", s: d.s,
     t: cmpSw("var(--cmp-text)", "", 1) + esc(T.typicalFor) + ` <tspan font-style="italic">${esc(sp)}</tspan> <tspan class="m">⌀ ${esc(cmpD(diaT))}</tspan>` });
-  const g = planSvg(rings, st ? P.svgTrunks : P.svg);
   const lines = noC ? [] : [(st ? P.descStems : P.desc)(cmpM(d.c) + (d.fd ? L.fromDiameter : ""), cmpD(dia))];
   // i tronchi e come la loro somma (o il più grande) sta rispetto alla circonferenza, entro mezzo centimetro
   if (st) { const lf = new Intl.ListFormat(LANG, { type: "conjunction" }), sum = st.reduce((a, c) => a + c, 0), eq = (a, b) => Math.abs(a - b) < 0.005;
@@ -6714,9 +6915,16 @@ function openPlan(btn) {
   if (diaT) { const k = dia / diaT, kt = k.toLocaleString(LOC, { maximumSignificantDigits: 2 });
     lines.push(T.typSpecies(cmpM(d.h), cmpD(diaT), d.s, Number(d.r0).toLocaleString(LOC)),
       Math.abs(k - 1) <= 0.1 ? (st ? P.typSame(subj) : T.same) : st ? P.typTimes(subj, kt) : T.times(kt)); }
-  lines.push(planRefLine(subj, refD, g.ref));
-  document.getElementById("cmp-body").innerHTML = g.svg + lines.map(x => `<p>${esc(x)}</p>`).join("")
-    + [P.refs(P.ref[g.ref.k].ref(cmpM(g.ref.w), cmpM(g.ref.h))) + " " + (diaT ? P.note : P.note1) + (noC ? " " + P.stemsNoteNoC : st ? " " + P.stemsNote : "")].map(x => `<p class="note">${esc(x)}</p>`).join("");
+  // D: disegno dettagliato, il tronco tagliato a 1,3 m (SeedThree); null per lo schematico
+  const draw = D => {
+    const g = planSvg(D ? rings.map(r => r.mode === "trunk" ? { ...r, sd: D.sd } : r) : rings, st ? P.svgTrunks : P.svg);
+    document.getElementById("cmp-body").innerHTML = g.svg + [...lines, planRefLine(subj, refD, g.ref)].map(x => `<p>${esc(x)}</p>`).join("")
+      + [...(D ? [T.st.cut, ...stNotes([D.sd]).slice(0, 1)] : []),
+        P.refs(P.ref[g.ref.k].ref(cmpM(g.ref.w), cmpM(g.ref.h))) + " " + (diaT ? P.note : P.note1) + (noC ? " " + P.stemsNoteNoC : st ? " " + P.stemsNote : "")]
+        .map(x => `<p class="note">${esc(x)}</p>`).join("");
+  };
+  // dettagliato: una specie con il modello e la circonferenza; non per i tronchi di un albero policormico
+  stSetup(draw, M => { const sd = !st && stCutOf(M, d); return sd ? { sd, urls: [stImg(sd.S, "cut")] } : null; });
   document.getElementById("cmp-title").textContent = P.title;
   cmpOpener = btn;
   hashCmp = "top"; setHash();
@@ -6733,13 +6941,24 @@ function openPlanTop(btn, k, list) {
   });
   const rings = trees.map(t => ({ d: t.d, n: t.n, mode: crown ? "crown" : "trunk", s: t.p.species || "", kind: crown ? planKind(t.p) : null, id: t.p.id,
     t: `<tspan font-weight="600">${t.n}</tspan> · ${t.warn ? "⚠ " : ""}<tspan class="m">⌀ ${esc(crown ? cmpM(t.d) : cmpD(t.d))}</tspan>` }));
-  const g = planSvg(rings, crown ? P.svgCrowns : P.svgTrunks);
   const lines = trees.map(t => `<p>${t.n}. ${t.warn ? "⚠ " : ""}${title({ ...t.p, sp_common: t.p["sp_" + LANG] })[0]}: `
     + esc(crown ? P.topCrown(cmpM(t.d), t.lt ? tr(L.leafType, t.lt) : "") : P.topTrunk(cmpM(t.m.c) + (t.m.fromD ? L.fromDiameter : ""), cmpD(t.d))) + `</p>`);
-  lines.push(`<p>${esc(planRefLine(crown ? P.subj.crown1 : P.subj.trunk1, trees[0].d, g.ref))}</p>`);
-  const notes = [trees.some(t => t.warn) && (crown ? P.warnCrown : P.warnTrunk), crown && P.crownNote,
-    P.refs(P.ref[g.ref.k].ref(cmpM(g.ref.w), cmpM(g.ref.h))) + " " + (trees.length > 1 ? P.note : P.note1)];
-  document.getElementById("cmp-body").innerHTML = g.svg + lines.join("") + notes.filter(Boolean).map(x => `<p class="note">${esc(x)}</p>`).join("");
+  // D.sds: il disegno dettagliato di ogni albero (null: resta schematico); dettagliati, affiancati invece che uno
+  // dentro l'altro (stPlanRow)
+  const draw = D => {
+    const g = D ? stPlanRow(rings.map((r, i) => ({ ...r, sd: D.sds[i] })), crown, crown ? P.svgCrowns : P.svgTrunks) : planSvg(rings, crown ? P.svgCrowns : P.svgTrunks);
+    const sds = D ? D.sds.filter(Boolean) : [];
+    const notes = [trees.some(t => t.warn) && (crown ? P.warnCrown : P.warnTrunk), D ? (crown ? L.cmp.st.crowns : L.cmp.st.cuts) : crown && P.crownNote,
+      ...(D ? stNotes(crown ? sds : sds.map(sd => ({ S: sd.S })), sds.length < trees.length) : []),
+      P.refs(P.ref[g.ref.k].ref(cmpM(g.ref.w), cmpM(g.ref.h))) + " " + (D ? L.cmp.st.planNote : trees.length > 1 ? P.note : P.note1)];
+    document.getElementById("cmp-body").innerHTML = g.svg + lines.join("") + `<p>${esc(planRefLine(crown ? P.subj.crown1 : P.subj.trunk1, trees[0].d, g.ref))}</p>`
+      + notes.filter(Boolean).map(x => `<p class="note">${esc(x)}</p>`).join("");
+  };
+  // dettagliati: le chiome delle specie con il modello (con l'altezza, che sceglie la variante), i tronchi con la circonferenza
+  stSetup(draw, M => {
+    const sds = trees.map(t => (crown ? stSideOf(M, { k: stKey(t.p), h: t.m.h, c: 0, w: t.d }) : stCutOf(M, { k: stKey(t.p), c: t.m.c })) || null);
+    return sds.some(Boolean) ? { sds, urls: sds.filter(Boolean).map(sd => crown ? stTopImg(sd) : stImg(sd.S, "cut")) } : null;
+  });
   document.getElementById("cmp-title").textContent = (crown ? P.topCrowns : P.topTrunks)(trees.length);
   cmpOpener = btn;
   dlg.showModal();
