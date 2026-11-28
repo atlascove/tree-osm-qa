@@ -1,13 +1,13 @@
 {
  "regions": {
   "abruzzo": {
-   "count": 689466,
-   "errors": 1697,
+   "count": 689543,
+   "errors": 1698,
    "name": "Abruzzo",
-   "osm_base": "2026-11-28T14:50:50Z",
-   "sha1": "9ab2cecd9189e15bac3ac76cff6e30a408e9f46b",
+   "osm_base": "2026-11-28T15:32:24Z",
+   "sha1": "7f473e407badb25f33796d3c0921fde4ee6265e6",
    "tried": "2026-11-28",
-   "updated": "2026-11-28T14:35:05Z"
+   "updated": "2026-11-28T15:34:50Z"
   },
   "albania": {
    "count": 18013,
@@ -416,12 +416,12 @@
   },
   "ile-de-france": {
    "count": 406702,
-   "errors": 13817,
+   "errors": 15028,
    "name": "Île-de-France",
-   "osm_base": "2026-11-28T14:51:51Z",
-   "sha1": "56c92b4f82d7f9030ecd7acf0943d8d6fbf0904d",
+   "osm_base": "2026-11-28T15:33:28Z",
+   "sha1": "4cae29a33cf4e5b5bde44b987c19c2e80290d946",
    "tried": "2026-11-28",
-   "updated": "2026-11-28T14:36:14Z"
+   "updated": "2026-11-28T15:36:17Z"
   },
   "irlanda-del-nord": {
    "count": 45614,
@@ -506,12 +506,12 @@
   },
   "leinster": {
    "count": 602884,
-   "errors": 6523,
+   "errors": 6543,
    "name": "Leinster",
-   "osm_base": "2026-11-28T14:53:51Z",
-   "sha1": "5b2e4d11fffb3512bfb29b169f24c05660bb7fa7",
+   "osm_base": "2026-11-28T15:36:36Z",
+   "sha1": "0a0712cabc3c397d20254afb8c782e9796e84b4e",
    "tried": "2026-11-28",
-   "updated": "2026-11-28T14:38:37Z"
+   "updated": "2026-11-28T15:38:49Z"
   },
   "lettonia": {
    "count": 104992,
@@ -560,12 +560,12 @@
   },
   "lombardia": {
    "count": 388375,
-   "errors": 1221,
+   "errors": 1280,
    "name": "Lombardia",
-   "osm_base": "2026-11-28T14:52:51Z",
-   "sha1": "ba5bb287748765d77ac45fef30dd904bbacfa434",
+   "osm_base": "2026-11-28T15:35:36Z",
+   "sha1": "5aefcc3bb8071a2d580d3d0ae2b176c268bbb4d6",
    "tried": "2026-11-28",
-   "updated": "2026-11-28T14:55:36Z"
+   "updated": "2026-11-28T15:37:35Z"
   },
   "londra": {
    "count": 213557,
@@ -1109,12 +1109,12 @@
   },
   "vienna": {
    "count": 173305,
-   "errors": 7169,
+   "errors": 7348,
    "name": "Vienna",
-   "osm_base": "2026-11-28T14:49:50Z",
-   "sha1": "644bfc34172848a5198bf9d682ae89412c0363a8",
+   "osm_base": "2026-11-28T15:30:22Z",
+   "sha1": "f5ca419cebd4181ed5dfd2174251d6ab37fa2377",
    "tried": "2026-11-28",
-   "updated": "2026-11-27T23:59:55Z"
+   "updated": "2026-11-28T15:33:16Z"
   },
   "vorarlberg": {
    "count": 12309,
