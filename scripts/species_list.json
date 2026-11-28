@@ -1,5 +1,5 @@
 {
-"count": 748,
+"count": 750,
 "license": "CC BY-SA 2.0 (OpenStreetMap Wiki)",
 "source": "https://wiki.openstreetmap.org/wiki/Tag:natural%3Dtree/List_of_Species",
 "species": {
@@ -583,6 +583,11 @@
 "leaf_type": "broadleaved",
 "wikidata": "Q156895"
 },
+"Betula platyphylla": {
+"leaf_cycle": "deciduous",
+"leaf_type": "broadleaved",
+"wikidata": "Q1373854"
+},
 "Betula populifolia": {
 "leaf_cycle": "deciduous",
 "leaf_type": "broadleaved",
@@ -617,6 +622,11 @@
 "leaf_cycle": "evergreen",
 "leaf_type": "needleleaved",
 "wikidata": "Q23707222"
+},
+"Calocedrus decurrens": {
+"leaf_cycle": "evergreen",
+"leaf_type": "needleleaved",
+"wikidata": "Q1399164"
 },
 "Carpinus betulus": {
 "leaf_cycle": "deciduous",
