@@ -2,6 +2,9 @@ name: Update reference lists
 
 on:
   workflow_dispatch:
+  # una volta al mese, da sola, solo il controllo delle specie di SeedThree (le liste si aggiornano solo a mano)
+  schedule:
+    - cron: "17 5 1 * *"
 
 permissions:
   contents: write
@@ -16,10 +19,20 @@ jobs:
           python-version: "3.12"
       - run: pip install requests
       - name: Download the lists from the OSM wiki and Taginfo
+        if: ${{ github.event_name != 'schedule' }}
         run: python scripts/update_reference_lists.py
       - name: Commit
+        if: ${{ github.event_name != 'schedule' }}
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add scripts/species_list.json scripts/genus_list.json scripts/denotation_values.json
           git diff --cached --quiet || (git commit -m "Update reference lists" && git pull --rebase && git push)
+      # specie dei modelli di SeedThree (versione più recente su GitHub) con alberi nei dati ma senza disegni
+      # dettagliati, e se c'è una versione più recente di quella usata: solo nel riepilogo, non cambia nulla
+      - name: Check the SeedThree species
+        if: ${{ !cancelled() }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PYTHONUNBUFFERED: "1"
+        run: python scripts/seedthree_report.py species

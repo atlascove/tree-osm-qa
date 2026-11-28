@@ -42,10 +42,19 @@ npm install
 npm run bake
 ```
 
-`npm run bake` downloads SeedThree at the version written in `seedthree/species.json` (only the code and the textures of the species used, into `seedthree/vendor/`, not in the repository), reads the trees of `data/regions` and `data/world`, draws the variants that are missing, removes those no longer used and rewrites `manifest.json`. Run it again after the data of new regions or new trees of these species: until then, trees that need a variant that does not exist yet stay schematic. At the end it lists the species of SeedThree that have trees in the data but no drawings.
+`npm run bake` downloads SeedThree at the version written in `seedthree/species.json` (only the code and the textures of the species used, into `seedthree/vendor/`, not in the repository), reads the trees of `data/regions` and `data/world`, draws the variants that are missing, removes those no longer used and rewrites `manifest.json`. Run it again after the data of new regions or new trees of these species: until then, trees that need a variant that does not exist yet stay schematic (the summary of "Update tree data" says how many, see below). At the end it lists the species of SeedThree that have trees in the data but no drawings.
+
+The classes and the limits (steps, height and crown/height limits, the stockiest and the most slender trunk) are written by `bake.mjs` in `manifest.json`, and the page and the summaries of the Actions read them from there, so all of them decide in the same way which variant a tree needs and which trees stay schematic anyway.
 
 * **Adding a species**: add it to `species.json` (Latin name and key of the SeedThree preset), run `npm run bake` and check the drawings before publishing them
 * **Changing the version of SeedThree**: change `commit` in `species.json` and run `npm run bake -- --all` (redraws everything); SeedThree is still an alpha version and a new version can change the look of the models
+
+### Checks in the Actions
+
+No Action makes or changes the images; two of them only write a few lines in their summary (`scripts/seedthree_report.py`, which reads the data already in the repository):
+
+* **"Update tree data"**, at the end of every run: how many trees of the species with drawings stay schematic only because the variant of their class has not been prepared yet, per species (with the number of variants), and a reminder to run `npm run bake` again locally. The trees that stay schematic because of the rules above (no height, measurements outside the limits, variants that the model cannot draw) are not counted. The trees are those of all the regions and of the monumental trees map, not only those of the regions updated by that run. With no such tree, there is no line
+* **"Update reference lists"**, by itself on the 1st of every month (and every time it is started by hand): the species of the SeedThree models in its latest version on GitHub that have trees on the site but no drawings yet, with the number of trees (and of those with `height`), or a short line saying there are none; and, for information only, whether SeedThree has a version newer than the one in `species.json` (the drawings stay at that version until it is changed by hand). It downloads only the list of the SeedThree presets and their small files, no textures. The monthly run does only this: the reference lists are updated only when the Action is started by hand
 
 ## License
 

@@ -26,6 +26,8 @@ const ALL = process.argv.includes('--all');
 const STEPS = { h: 1.6, wh: 1.25 };
 const LIMITS = { h: [2, 120], wh: [0.1, 4] };   // fuori da qui niente variante: l'albero resta schematico
 const THIN_HC = 50;   // tronco del modello nelle varianti (altezza/circonferenza): sottile, lo copre quello della pagina
+const STOCKY_HC = 3;  // altezza/circonferenza minima per il disegno: tronchi più tozzi restano schematici (pagina e
+                      // scripts/seedthree_report.py lo leggono dal manifest, come passi, limiti e thin)
 const TYP_HC = 12;    // tronco del modello tagliato a 1,3 m (solo la forma: la pagina lo porta alla circonferenza)
 // grandezza delle immagini: il doppio di quella della finestra (schermi ad alta densità), WebP qualità 60
 const PX = { side: 336, top: 380, cut: 380, bark: 160 };
@@ -157,7 +159,7 @@ const allLatin = Object.values(P).map((p) => p.latin);
 const trees = readTrees([...new Set([...latins, ...allLatin])]);
 const old = exists(MAN) ? JSON.parse(fs.readFileSync(MAN, 'utf8')) : null;
 const reuse = old && old.seedthree === SHA && !ALL;
-const man = { seedthree: SHA, steps: STEPS, limits: LIMITS, thin: THIN_HC, species: {} };
+const man = { seedthree: SHA, steps: STEPS, limits: LIMITS, thin: THIN_HC, stocky: STOCKY_HC, species: {} };
 
 const server = await createServer({
   configFile: false, root: path.join(HERE, 'bake'), publicDir: path.join(VENDOR, 'assets'), logLevel: 'warn', clearScreen: false,

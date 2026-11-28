@@ -201,6 +201,12 @@ jobs:
           OVERPASS_CH_KEY: ${{ (inputs.overpass == 'overpass.ch' || inputs.elevation) && secrets.OVERPASS_CH_KEY || '' }}
           ELEVATION: ${{ inputs.elevation && '1' || '0' }}
         run: python scripts/fetch_trees.py "${REGIONS:-$REGION}"
+      # disegni dettagliati: alberi rimasti senza la variante della loro classe (si preparano in locale, npm run bake);
+      # solo una riga nel riepilogo, e se fallisce l'aggiornamento non si ferma
+      - name: Detailed drawings
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: python scripts/seedthree_report.py variants
       - name: Commit
         if: ${{ !cancelled() }}
         run: |

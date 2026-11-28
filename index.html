@@ -6354,7 +6354,6 @@ const cmpTrunk = (box, w, kind, mode = "") => {
 // il primo ramo (nelle immagini il tronco del modello è sottile). La scelta non si ricorda: ogni finestra si apre schematica
 const ST_DIR = BASE + "seedthree/img/";   // anche dalla mappa dei monumentali (BASE = "../")
 const ST_KX = [0.8, 1.25];   // quanto si può allargare o stringere la variante in larghezza
-const ST_HC = 3;             // altezza/circonferenza minima (tronchi più tozzi: schematico); la massima è il tronco del modello (thin)
 let stMan = null;            // promessa del manifest (letto alla prima finestra aperta)
 const stNorm = s => String(s ?? "").trim().replace(/\s+/g, " ").toLowerCase();
 const stManifest = () => stMan ??= fetch(ST_DIR + "manifest.json").then(r => r.ok ? r.json() : null).then(M => {
@@ -6369,7 +6368,9 @@ const stKey = p => p.sp_key || p.species || "";
 function stSideOf(M, t) {
   const S = M?.byName[stNorm(t.k)];
   if (!S || !(t.h >= M.limits.h[0] && t.h <= M.limits.h[1])) return null;
-  if (t.c > 0 && !(t.h / t.c >= ST_HC && t.h / t.c <= M.thin)) return null;
+  // altezza/circonferenza: da stocky (tronchi più tozzi: schematico) al tronco del modello (thin). Passi e limiti sono
+  // nel manifest perché li usano anche bake.mjs e scripts/seedthree_report.py (riepilogo di «Update tree data»)
+  if (t.c > 0 && !(t.h / t.c >= M.stocky && t.h / t.c <= M.thin)) return null;
   const wh = t.w > 0 ? t.w / t.h : 0;
   if (wh && !(wh >= M.limits.wh[0] && wh <= M.limits.wh[1])) return null;
   const key = `${stCls(t.h, M.steps.h)}_${wh ? stCls(wh, M.steps.wh) : S.wk0}`, v = S.v[key];
