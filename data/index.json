@@ -802,13 +802,13 @@
    "updated": "2026-11-28T13:39:43Z"
   },
   "paesi-baschi": {
-   "count": 102914,
+   "count": 102916,
    "errors": 812,
    "name": "Paesi Baschi",
-   "osm_base": "2026-11-27T00:39:21Z",
-   "sha1": "82d1580c6ff409983a5fc69b909d8cdcff5fd75a",
-   "tried": "2026-11-27",
-   "updated": "2026-11-27T00:40:48Z"
+   "osm_base": "2026-11-28T19:37:47Z",
+   "sha1": "2c2b3c68ddc44490270c0d65e49061a0f5110dec",
+   "tried": "2026-11-28",
+   "updated": "2026-11-28T19:39:45Z"
   },
   "paesi-della-loira": {
    "count": 124303,
