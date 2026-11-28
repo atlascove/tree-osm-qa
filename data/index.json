@@ -830,12 +830,12 @@
   },
   "piemonte": {
    "count": 73677,
-   "errors": 178,
+   "errors": 182,
    "name": "Piemonte",
-   "osm_base": "2026-11-27T00:39:21Z",
-   "sha1": "9351f5ff3084df31b69dbba73a13c2045798750a",
-   "tried": "2026-11-27",
-   "updated": "2026-11-27T00:41:35Z"
+   "osm_base": "2026-11-28T18:24:20Z",
+   "sha1": "e2456aea8fd7f418d3dc4b0c3c22c38277c34ab6",
+   "tried": "2026-11-28",
+   "updated": "2026-11-28T18:27:14Z"
   },
   "podkarpackie": {
    "count": 90967,
