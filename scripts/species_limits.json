@@ -78,7 +78,7 @@
   "Quercus pubescens": {"height": 35.0, "height_source": "MASAF", "circumference": 8.3, "circumference_source": "MASAF", "height_circ_ratio": 8.25, "crown_circ_ratio": 5.38},
   "Crataegus laevigata": {"height": 11, "circumference": 2.75, "height_circ_ratio": 10.29, "crown_circ_ratio": 8.16},
   "Malus domestica": {"height": 12.8, "circumference": 3.4, "height_circ_ratio": 6.90, "crown_circ_ratio": 7.50},
-  "Sorbus intermedia": {"height": 19.4, "circumference": 3.21, "height_circ_ratio": 11.37, "crown_circ_ratio": 6.67},
+  "Hedlundia intermedia": {"height": 19.4, "circumference": 3.21, "height_circ_ratio": 11.37, "crown_circ_ratio": 6.67},
   "Sorbus aucuparia": {"height": 26.9, "circumference": 4.31, "height_circ_ratio": 13.51, "crown_circ_ratio": 7.41},
   "Pyrus communis": {"height": 20.51, "circumference": 5.66, "height_circ_ratio": 10.00, "crown_circ_ratio": 6.25},
   "Sequoiadendron giganteum": {"height": 84.4, "circumference": 27.8, "height_circ_ratio": 7.55, "crown_circ_ratio": 4.00},

@@ -27,6 +27,7 @@
   "fraxinus ornus": "fraxinus-ornus",
   "ginkgo biloba": "ginkgo-biloba",
   "gleditsia triacanthos": "gleditsia-triacanthos",
+  "hedlundia intermedia": "hedlundia-intermedia",
   "juglans regia": "juglans-regia",
   "koelreuteria paniculata": "koelreuteria-paniculata",
   "liquidambar styraciflua": "liquidambar-styraciflua",
@@ -58,7 +59,6 @@
   "salix alba": "salix-alba",
   "sequoiadendron giganteum": "sequoiadendron-giganteum",
   "sorbus aucuparia": "sorbus-aucuparia",
-  "sorbus intermedia": "sorbus-intermedia",
   "taxus baccata": "taxus-baccata",
   "tilia cordata": "tilia-cordata",
   "tilia platyphyllos": "tilia-platyphyllos",
@@ -354,6 +354,15 @@
    "lt": "broadleaved",
    "lc": "deciduous",
    "img": "Gleditsia_triacanthos_(Honeylocust)_(38246396371).jpg"
+  },
+  {
+   "name": "Hedlundia intermedia",
+   "slug": "hedlundia-intermedia",
+   "en": "Swedish whitebeam",
+   "n": 2296,
+   "mon": 232,
+   "lt": "broadleaved",
+   "lc": "deciduous"
   },
   {
    "name": "Juglans regia",
@@ -690,15 +699,6 @@
    "lt": "broadleaved",
    "lc": "deciduous",
    "img": "Rowan_tree_20081002b.jpg"
-  },
-  {
-   "name": "Sorbus intermedia",
-   "slug": "sorbus-intermedia",
-   "en": "Swedish whitebeam",
-   "n": 2265,
-   "mon": 232,
-   "lt": "broadleaved",
-   "lc": "deciduous"
   },
   {
    "name": "Taxus baccata",
