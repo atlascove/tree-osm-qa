@@ -86,6 +86,19 @@
   /* (?) accanto a un titolo (h2 «Altitudine»): nel testo invece che nell'angolo, e il riquadro si apre verso destra */
   .tip.inl{position:relative;top:auto;right:auto;display:inline-block;vertical-align:3px;margin-left:8px}
   .tip.inl .tipbox{right:auto;left:0}
+  /* «Albero tipico»: disegno a sinistra, testo a destra (uno sotto l'altro sugli schermi stretti). Colori del disegno
+     (js/drawing.js): gli stessi di #cmp in index.html, tenerli uguali */
+  .typ{margin-top:12px;--cmp-bg:#fff;--cmp-text:#222;--cmp-muted:#666;--cmp-trunk:#7b4a1e;--cmp-bark:#55310f;--cmp-ref:#8b929c;--cmp-ground:#555;
+    --cmp-white:#f4f1e8;--cmp-white-edge:#8a8a8a;--cmp-white-bark:#a39d8c;--cmp-cin:#b5532b;--cmp-cin-bark:#6f2a12;
+    --cmp-alba:#d3d3ca;--cmp-alba-bark:#4a4a44;--cmp-alba-furrow:#28251f}
+  .typ .n{font-size:12.5px;color:var(--muted)}
+  .typ-in{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:6px 20px;align-items:center;margin-top:6px}
+  .typ-svg svg{display:block;width:100%;height:auto}
+  .typ-svg svg text{font:10px system-ui,sans-serif;fill:var(--cmp-text)}
+  .typ-svg svg .m{fill:var(--cmp-muted)}
+  .typ-txt p{margin:0 0 8px;font-size:14px}
+  .typ-txt p.n{font-size:12.5px;margin-bottom:4px}
+  @media (max-width:700px){.typ-in{grid-template-columns:1fr}}
   #map{height:480px;border-radius:8px;border:1px solid var(--line);overflow:hidden}
   .controls{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:0 0 10px;font-size:14px}
   .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
@@ -149,6 +162,8 @@
 <footer id="foot"></footer>
 <script type="application/json" id="data">{{DATA}}</script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<!-- disegni in scala (tronco, riferimenti, SeedThree), gli stessi delle finestre di confronto della mappa -->
+<script src="../js/drawing.js"></script>
 <script>
 "use strict";
 const D = JSON.parse(document.getElementById("data").textContent);
@@ -201,6 +216,14 @@ const I18N = {
     scInfo: "Ogni punto è un gruppo di alberi con misure vicine: più è scuro, più alberi ci sono. La linea tratteggiata è la mediana: sopra il rapporto è più alto, sotto più basso.",
     scOver: n => `${n} alberi oltre il 99° percentile non sono nel grafico.`,
     wikiAvg: v => `sulla wiki: ${v}`,
+    typTitle: "Albero tipico", typLead: "Un albero con le misure tipiche della specie, ricavate dalle mediane qui sopra in modo che vadano d'accordo tra loro.",
+    typTree: "albero tipico", typPerson: "persona", typHouse: "casa",
+    typDesc: (h, c, d, r) => `Alto ${h} m, la mediana dell'altezza. Il tronco ha la circonferenza tipica per quell'altezza: ${c} m (diametro ${d} m), l'altezza divisa per ${r}, la mediana di altezza/circonferenza.`,
+    typCrown: (w, rc) => `La chioma ha il diametro tipico per quel tronco: ${w} m, la circonferenza moltiplicata per ${rc}, la mediana di chioma/circonferenza.`,
+    typSt: sp => `Disegno dettagliato: modello di ${sp} generato con SeedThree e portato a queste misure; non riproduce la forma di un albero vero.`,
+    typStCrown: "Senza la mediana di chioma/circonferenza, la chioma è quella tipica del modello.",
+    typSch: "Disegno schematico: il tronco in scala, senza la chioma.",
+    typRefs: house => house ? "Per la scala: una persona alta 1,75 m e una casa di due piani alta 7 m." : "Per la scala: una persona alta 1,75 m.",
     mapTitle: "Dove è mappata", mapLead: "La specie nelle regioni di DendrOSM. Le regioni grigie sono coperte dal sito ma senza alberi di questa specie; fuori dalle regioni colorate il sito non ha dati, tranne i monumentali.",
     mShare: "Quota", mCount: "Numero", mDens: "Per km²", gReg: "Regioni", gNat: "Nazioni",
     heat: "Densità degli alberi", monL: "Monumentali",
@@ -263,6 +286,14 @@ const I18N = {
     scInfo: "Each dot is a group of trees with close values: the darker, the more trees. The dashed line is the median: above it the ratio is higher, below it lower.",
     scOver: n => `${n} trees above the 99th percentile are not in the chart.`,
     wikiAvg: v => `on the wiki: ${v}`,
+    typTitle: "Typical tree", typLead: "A tree with the typical sizes of the species, derived from the medians above so that they fit together.",
+    typTree: "typical tree", typPerson: "person", typHouse: "house",
+    typDesc: (h, c, d, r) => `${h} m tall, the median height. The trunk has the typical circumference for that height: ${c} m (diameter ${d} m), the height divided by ${r}, the median height/circumference.`,
+    typCrown: (w, rc) => `The crown has the typical diameter for that trunk: ${w} m, the circumference multiplied by ${rc}, the median crown/circumference.`,
+    typSt: sp => `Detailed drawing: a model of ${sp} generated with SeedThree and brought to these sizes; it does not reproduce the shape of a real tree.`,
+    typStCrown: "Without the median crown/circumference, the crown is the typical one of the model.",
+    typSch: "Schematic drawing: the trunk to scale, without the crown.",
+    typRefs: house => house ? "For scale: a person 1.75 m tall and a two-storey house 7 m tall." : "For scale: a person 1.75 m tall.",
     mapTitle: "Where it is mapped", mapLead: "The species in the DendrOSM regions. Grey regions are covered by the site but have no trees of this species; outside the coloured regions the site has no data, except for monumental trees.",
     mShare: "Share", mCount: "Count", mDens: "Per km²", gReg: "Regions", gNat: "Countries",
     heat: "Tree density", monL: "Monumental trees",
@@ -478,7 +509,85 @@ function sizes() {
     ${s.med != null && s.sc ? scatterSvg(s.sc, s.med, yLabel) : ""}</div>`;
   return `<section><h2>${T.sizeTitle}</h2><p class="lead">${T.sizeLead}</p>
     <div class="grid3">${box(T.height, S.height, "m", D.wiki.height)}${box(T.trunkM, S.trunk, "m", D.wiki.circumference)}${box(T.crownM, S.crown, "m")}</div>
-    <div class="ratios">${ratio(T.hc, S.h_c, T.hcInfo, D.wiki.height_circ_ratio, T.axH)}${ratio(T.crc, S.cr_c, T.crcInfo, D.wiki.crown_circ_ratio, T.axCr)}</div></section>`;
+    <div class="ratios">${ratio(T.hc, S.h_c, T.hcInfo, D.wiki.height_circ_ratio, T.axH)}${ratio(T.crc, S.cr_c, T.crcInfo, D.wiki.crown_circ_ratio, T.axCr)}</div>
+    ${typical()}</section>`;
+}
+
+// ---------- albero tipico ----------
+// Un albero con le misure tipiche della specie, come l'albero tipico delle finestre di confronto della mappa
+// (openCompare in index.html): alto la mediana dell'altezza, con la circonferenza tipica per quell'altezza (÷ la
+// mediana di altezza/circonferenza) e la chioma tipica per quella circonferenza (× la mediana di chioma/circonferenza),
+// perché le tre mediane prese ognuna per conto suo possono venire da alberi diversi. Senza le mediane di altezza e di
+// altezza/circonferenza il riquadro non c'è. Disegno in scala con js/drawing.js: per le specie con il modello di
+// SeedThree (seedthree/img/manifest.json) l'albero dettagliato, che bake.mjs prepara anche per queste misure
+// (species/records.json), altrimenti, o finché le immagini non arrivano, il tronco schematico
+function typTree() {
+  const S = D.stats, h = S.height?.med, r = S.h_c?.med, rc = S.cr_c?.med;
+  if (!(h > 0 && r > 0)) return null;
+  const c = h / r;
+  return { k: D.name, h, c, r, rc: rc > 0 ? rc : 0, w: rc > 0 ? c * rc : 0 };
+}
+let typSt = null;   // disegno dettagliato pronto (stSideOf, immagini caricate); null: schematico
+// disegno: persona, casa (oltre CMP_HOUSE_FROM) e albero sullo stesso terreno, alla scala più grande con cui entrano
+// in altezza e in larghezza (ogni elemento occupa almeno lo spazio della sua etichetta), come compareSvg in index.html
+function typSvg(t, st) {
+  const W = 340, PAD = 8, TOP = 14, PLOT = 190, GAP = 10, f = cmpF, room = W - 2 * PAD, dia = t.c / Math.PI;
+  let items = [{ k: "person", w: CMP_PERSON_W, h: CMP_PERSON_H, min: 56, t: [T.typPerson, `${fmt(CMP_PERSON_H, 2)} m`] },
+    t.h > CMP_HOUSE_FROM && { k: "house", w: CMP_HOUSE_W, h: CMP_HOUSE_H, min: 56, t: [T.typHouse, `${fmt(CMP_HOUSE_H)} m`] },
+    { k: "tree", w: st ? stSideW(st) : dia, h: t.h, min: 100, t: [T.typTree, `${fmt(t.h, 1)} m · ⌀ ${fmt(dia, 2)} m`] }].filter(Boolean);
+  const total = s => items.reduce((a, x) => a + Math.max(x.w * s, x.min), 0) + GAP * (items.length - 1);
+  let s, tallest;
+  const fit = () => {
+    tallest = Math.max(...items.map(x => x.h)); s = PLOT / tallest;
+    if (total(s) > room) { let lo = 0, hi = s; for (let n = 0; n < 40; n++) { const m = (lo + hi) / 2; if (total(m) > room) hi = m; else lo = m; } s = lo; }
+  };
+  fit();
+  // riferimenti più bassi di 7 px a questa scala: via (prima la persona, poi la casa)
+  for (const k of ["person", "house"]) { const it = items.find(x => x.k === k); if (it && it.h * s < 7) { items = items.filter(x => x !== it); fit(); } }
+  const GY = TOP + Math.ceil(tallest * s), H = GY + 46;
+  let x = PAD + (room - total(s)) / 2, out = "";
+  for (const it of items) {
+    const slot = Math.max(it.w * s, it.min), cx = x + slot / 2;
+    x += slot + GAP;
+    if (it.k === "person") out += cmpPersonSvg(cx - it.w * s / 2, GY, s);
+    else if (it.k === "house") out += cmpHouseSvg(cx - it.w * s / 2, GY, s);
+    else if (st) out += stSide(cx, GY, s, t.c, st);
+    else { const w = Math.max(dia * s, 1), h = Math.max(t.h * s, 1);
+      out += cmpTrunk(`d="${cmpShape(cx, GY, w, h)}"`, w, cmpBark(D.name, t.c)); }
+    out += it.t.map((l, n) => `<text x="${f(cx)}" y="${GY + 13 + 12 * n}" text-anchor="middle"${n ? ' class="m"' : ""}>${esc(l)}</text>`).join("");
+  }
+  const bar = cmpScaleBar(s), by = H - 6, bx = f(PAD + bar * s);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(T.typTitle)}">` + CMP_DEFS + out
+    + `<path d="M${PAD} ${GY}H${W - PAD}" stroke="var(--cmp-ground)" stroke-width="1.5"/>`
+    + `<path d="M${PAD} ${by - 3}v6M${PAD} ${by}H${bx}M${bx} ${by - 3}v6" fill="none" stroke="var(--cmp-muted)"/>`
+    + `<text class="m" x="${f(bx + 5)}" y="${by + 3.5}">${esc(fmt(bar) + " m")}</text></svg>`;
+}
+function typBody(t) {
+  const st = typSt, notes = [st ? T.typSt(D.name) : T.typSch, st && !t.w && T.typStCrown, T.typRefs(t.h > CMP_HOUSE_FROM)].filter(Boolean);
+  return `<div class="typ-svg">${typSvg(t, st)}</div><div class="typ-txt">
+    <p>${esc(T.typDesc(fmt(t.h, 1), fmt(t.c, 2), fmt(t.c / Math.PI, 2), fmt(t.r, 2)))}</p>
+    ${t.w ? `<p>${esc(T.typCrown(fmt(t.w, 1), fmt(t.rc, 2)))}</p>` : ""}
+    ${notes.map(x => `<p class="n">${esc(x)}</p>`).join("")}</div>`;
+}
+function typical() {
+  const t = typTree();
+  return t ? `<div class="card typ"><h3 style="margin:0;font-size:14px">${T.typTitle}</h3><div class="n" style="margin-top:2px">${T.typLead}</div>
+    <div class="typ-in" id="typ">${typBody(t)}</div></div>` : "";
+}
+// disegno dettagliato: se la specie ha il modello e le misure tipiche le sa fare, carica le immagini e ridisegna
+// (una volta sola: al cambio di lingua typSt c'è già)
+function typUpgrade() {
+  const t = typTree();
+  if (!t || typSt) return;
+  stManifest().then(M => {
+    const st = M && stSideOf(M, t);
+    if (!st) return;
+    return stLoad([stSideImg(st), stImg(st.S, "bark")]).then(() => {
+      typSt = st;
+      const el = document.getElementById("typ");
+      if (el) el.innerHTML = typBody(t);
+    });
+  }).catch(() => {});
 }
 
 // ---------- altitudine ----------
@@ -742,7 +851,7 @@ function render() {
   if (map) { map.remove(); map = null; BOUNDS = null; }
   document.getElementById("main").innerHTML = hero() + looks() + sexes() + records() + sizes() + elevation() + mapSection();
   document.getElementById("foot").innerHTML = T.foot(new Date(D.updated).toLocaleDateString(LOC, { day: "numeric", month: "long", year: "numeric" }));
-  initMap(); bindMap(); bindLooks(); bindEvents(); fillCredit();
+  initMap(); bindMap(); bindLooks(); bindEvents(); fillCredit(); typUpgrade();
   if (view) map.once("load", () => map.jumpTo({ center: view.c, zoom: view.z }));
 }
 document.getElementById("lang").addEventListener("click", () => {

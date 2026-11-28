@@ -134,6 +134,19 @@ function plan(trees) {
   const hks = t.map((x) => cls(x.h, STEPS.h)).sort((a, b) => a - b);
   return { need, wk0, hk0: hks.length ? hks[hks.length >> 1] : cls(8, STEPS.h), n: trees.length };
 }
+// «Albero tipico» della scheda della specie (species_template.html, typTree): alto la mediana dell'altezza, con la
+// circonferenza altezza ÷ mediana di altezza/circonferenza e la chioma circonferenza × mediana di chioma/circonferenza,
+// dalle mediane di species/records.json (scripts/build_species.py). La sua variante si prepara anche se nessun albero
+// mappato la usa. { latino: { h, wh } }; vuoto senza il file
+function typicalTrees() {
+  const f = path.join(ROOT, 'species', 'records.json'), out = {};
+  if (!exists(f)) return out;
+  for (const r of JSON.parse(fs.readFileSync(f, 'utf8')).list ?? []) {
+    const h = r.med?.height?.[0], hc = r.med?.h_c?.[0], rc = r.med?.cr_c?.[0];
+    if (h > 0 && hc > 0) out[norm(r.name)] = { h, wh: rc > 0 ? rc / hc : null }   // chioma/altezza = (h / hc × rc) / h;
+  }
+  return out;
+}
 
 // ---- 3. Disegno
 const toWebp = (dataUrl, size, side, out) => {
@@ -172,8 +185,14 @@ try {
   page.on('pageerror', (e) => log('  [pagina]', e.message));
   await page.goto(server.resolvedUrls.local[0], { waitUntil: 'load', timeout: 180000 });
   await page.waitForFunction('window.bakeReady === true', { timeout: 300000 });
+  const typ = typicalTrees();
   for (const latin of latins) {
     const key = CFG.species[latin], sp = P[key], dir = path.join(IMG, key), pl = plan(trees[latin]);
+    // la variante dell'albero tipico della scheda, se le sue misure sono dentro i limiti (come plan)
+    const ty = typ[norm(latin)];
+    if (ty && ty.h >= LIMITS.h[0] && ty.h <= LIMITS.h[1] && (!ty.wh || (ty.wh >= LIMITS.wh[0] && ty.wh <= LIMITS.wh[1]))) {
+      pl.need.add(`${cls(ty.h, STEPS.h)}_${ty.wh ? cls(ty.wh, STEPS.wh) : pl.wk0}`);
+    }
     fs.mkdirSync(dir, { recursive: true });
     const prev = reuse ? old.species[latin] : null;
     const S = man.species[latin] = { key, tile: sp.tile, wk0: pl.wk0, flare: prev?.flare ?? null, cut: prev?.cut ?? null, v: {} };

@@ -4,6 +4,8 @@
 
 The comparison windows ("Trunk comparison" and "Trunk from above" in the [tree card](scheda.md#trunk-comparison), "Top three compared" in [Record trees](pannello.md#top-three-compared)) can show, instead of the schematic drawing, a detailed tree: a model of the species generated with [SeedThree](https://github.com/SkyeShark/SeedThree) and brought to the mapped measurements. The idea comes from the [UrbanEye3D](https://github.com/Zkir/UrbanEye3D) plugin for JOSM, which uses SeedThree for its tree textures.
 
+The same drawings are used by "Typical tree" in the species pages ([Tree card](scheda.md), "Typical sizes"), for the typical tree of the species; the drawing code is in `js/drawing.js`, shared by the map and the species pages.
+
 The drawing is a model of the species, not of the tree: it does not reproduce its real shape (a hollow trunk, a pollarded or broken crown). The texts below the drawing say so.
 
 ## In the windows
@@ -28,7 +30,7 @@ The windows of the errors on the height/circumference ratio follow the same rule
 
 ## Images
 
-The images are in `seedthree/img/`, one folder per species, with `manifest.json` (measurements of each image, read by the page). They are not made for each tree but for **variants**: classes of height (steps of ×1.6) and of crown diameter/height (steps of ×1.25), only those used by the trees of the regions and of the monumental trees map. The page brings the variant to the height of the tree and stretches it to the crown diameter. Each variant has a side image (with a thin trunk: the real one is drawn by the page, so the trunk class is not needed) and an image from above; each species has one image of the trunk cut at 1.3 m and one tile of bark. WebP, quality 60, twice the size shown in the window.
+The images are in `seedthree/img/`, one folder per species, with `manifest.json` (measurements of each image, read by the page). They are not made for each tree but for **variants**: classes of height (steps of ×1.6) and of crown diameter/height (steps of ×1.25), only those used by the trees of the regions and of the monumental trees map, plus the one of the typical tree of each species page (from the medians in `species/records.json`). The page brings the variant to the height of the tree and stretches it to the crown diameter. Each variant has a side image (with a thin trunk: the real one is drawn by the page, so the trunk class is not needed) and an image from above; each species has one image of the trunk cut at 1.3 m and one tile of bark. WebP, quality 60, twice the size shown in the window.
 
 To fit the model to the measurements, `seedthree/bake/bake.js` changes the length of the trunk (height), the length of the main branches and, at their limit, their angle, then the length of the secondary branches (crown width), and the thickness (trunk). The presets of SeedThree are made for one size of tree, so the model is made fuller for taller trees and for crowns wider than the preset (more branches), and twigs and leaves follow the crown width, not the height (otherwise narrow crowns cannot be drawn); the cherry gets more leaves, the weeping willow hanging curtains in proportion to the tree.
 
@@ -42,7 +44,7 @@ npm install
 npm run bake
 ```
 
-`npm run bake` downloads SeedThree at the version written in `seedthree/species.json` (only the code and the textures of the species used, into `seedthree/vendor/`, not in the repository), reads the trees of `data/regions` and `data/world`, draws the variants that are missing, removes those no longer used and rewrites `manifest.json`. Run it again after the data of new regions or new trees of these species: until then, trees that need a variant that does not exist yet stay schematic (the summary of "Update tree data" says how many, see below). At the end it lists the species of SeedThree that have trees in the data but no drawings.
+`npm run bake` downloads SeedThree at the version written in `seedthree/species.json` (only the code and the textures of the species used, into `seedthree/vendor/`, not in the repository), reads the trees of `data/regions` and `data/world`, draws the variants that are missing, removes those no longer used and rewrites `manifest.json`. Run it again after the data of new regions or new trees of these species, and after regenerating the species pages (their medians can move the typical tree to another variant; until then, "Typical tree" stays schematic): until then, trees that need a variant that does not exist yet stay schematic (the summary of "Update tree data" says how many, see below). At the end it lists the species of SeedThree that have trees in the data but no drawings.
 
 The classes and the limits (steps, height and crown/height limits, the stockiest and the most slender trunk) are written by `bake.mjs` in `manifest.json`, and the page and the summaries of the Actions read them from there, so all of them decide in the same way which variant a tree needs and which trees stay schematic anyway.
 

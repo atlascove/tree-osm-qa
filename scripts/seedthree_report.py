@@ -13,7 +13,7 @@ python scripts/seedthree_report.py species
 
 Gli alberi sono quelli che legge seedthree/bake.mjs: le regioni (data/regions) e la mappa dei monumentali
 (data/world/monumental.geojson.gz), ognuno una volta sola. Classi e limiti sono quelli della pagina (stSideOf in
-index.html) e di bake.mjs: passi, limiti e tronco del modello si leggono da seedthree/img/manifest.json, che scrive
+js/drawing.js) e di bake.mjs: passi, limiti e tronco del modello si leggono da seedthree/img/manifest.json, che scrive
 bake.mjs e legge la pagina. Il riepilogo va nel log e, nell'Action, in GITHUB_STEP_SUMMARY.
 """
 import gzip
@@ -95,7 +95,7 @@ def circumference(p):
 
 def variant_key(M, S, p):
     """Chiave della variante (classe di altezza _ classe chioma/altezza) che la pagina cerca per l'albero, oppure None
-    se l'albero resta schematico per le regole, qualunque variante ci sia: le stesse di stSideOf in index.html e di
+    se l'albero resta schematico per le regole, qualunque variante ci sia: le stesse di stSideOf in js/drawing.js e di
     plan() in bake.mjs."""
     h = length(p.get("height"))
     lim, steps = M["limits"], M["steps"]
