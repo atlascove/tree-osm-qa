@@ -671,7 +671,9 @@ def build_data(n, s, rinfo, index, sp_trees, group_of, area, updated):
         nat["regions"] += 1 if c else 0
     fruit = most_common(s["fruit"])
     sample = s["sample"]
-    qid = most_common(s["qid"])
+    # QID dai consigli degli alberi; se le regioni non ne hanno ancora (specie aggiunta da poco alla lista wiki),
+    # quello di species_list.json
+    qid = most_common(s["qid"]) or ft.list_qid(n)
     return {
         "wp": wikipedia_info(qid),
         "spColor": species_colors().get(n),
