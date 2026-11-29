@@ -365,7 +365,8 @@
       <li><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="4" fill="#7b4a1e" fill-opacity=".45"/></svg> <span data-i18n="legTrunkEst">Tronco stimato</span></li>
       <li><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="7" r="3" fill="#7b4a1e"/><circle cx="7" cy="14" r="3" fill="#7b4a1e"/><circle cx="15" cy="14" r="3" fill="#7b4a1e"/></svg> <span data-i18n="legStems">Più tronchi</span></li>
       <li><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="4" fill="#7b4a1e"/><g fill="#2e5e1a" stroke="#d9efb0" stroke-width=".5"><circle cx="18" cy="11" r="1.4"/><circle cx="16" cy="16" r="1.4"/><circle cx="11" cy="18" r="1.4"/><circle cx="6" cy="16" r="1.4"/><circle cx="4" cy="11" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="11" cy="4" r="1.4"/><circle cx="16" cy="6" r="1.4"/></g></svg> <span data-i18n="legIvy">Coperto d'edera</span></li>
-      <li><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" fill="none" stroke="#1b6b2c" stroke-width="1"/><circle cx="7" cy="8" r="1.8" fill="#d63a2f"/><circle cx="15" cy="7" r="1.8" fill="#f5d90a"/><circle cx="16" cy="14" r="1.8" fill="#f28a00"/><circle cx="8" cy="15" r="1.8" fill="#b8d63a" stroke="#2f4a0c" stroke-width="0.6"/></svg> <span data-i18n="legFruit">Frutti (stagionali)</span></li>
+      <!-- fiori e frutti: l'immagine (frutti su una diagonale, fiori sull'altra) la disegna flowerDraw -->
+      <li><svg width="22" height="22" viewBox="0 0 22 22"><image id="leg-flower" width="22" height="22"/></svg> <span data-i18n="legFruit">Fiori e frutti (stagionali)</span></li>
       <!-- solo dall'8 dicembre al 6 gennaio (XMAS nello script): chioma aghifoglia con lucine e stella -->
       <li id="leg-xmas" hidden><svg width="22" height="22" viewBox="0 0 22 22"><polygon points="11.0,1.4 12.6,4.1 15.2,2.4 15.4,5.4 18.5,5.0 17.4,7.9 20.4,8.9 18.1,11.0 20.4,13.1 17.4,14.1 18.5,17.0 15.4,16.6 15.2,19.6 12.6,17.9 11.0,20.6 9.4,17.9 6.8,19.6 6.6,16.6 3.5,17.0 4.6,14.1 1.6,13.1 3.9,11.0 1.6,8.9 4.6,7.9 3.5,5.0 6.6,5.4 6.8,2.4 9.4,4.1" stroke-linejoin="round" fill="#1f6b35" fill-opacity=".75" stroke="#1b6b2c" stroke-width="1"/><g stroke="#fff" stroke-width=".5"><circle cx="6.5" cy="8" r="1.6" fill="#e8322b"/><circle cx="15.5" cy="7" r="1.6" fill="#f6c21b"/><circle cx="16" cy="14.5" r="1.6" fill="#2f7de1"/><circle cx="7" cy="15" r="1.6" fill="#2fae4a"/></g><path d="M11 7.2L12 9.7L14.6 9.8L12.6 11.4L13.3 14L11 12.5L8.7 14L9.4 11.4L7.4 9.8L10 9.7Z" fill="#ffd21f" stroke="#9a6a00" stroke-width=".5" stroke-linejoin="round"/></svg> <span data-i18n="legXmas">Albero di Natale</span></li>
       <!-- martenitsa (#88): solo in marzo e fino al 15 aprile (MART nello script) e solo nei paesi di MART_ISO: filo bianco-rosso sulla chioma con una nappina bianca e una rossa ai capi -->
@@ -541,13 +542,13 @@ const I18N = {
     legend: "Legenda", legMonument: "Albero monumentale", legSacred: "Albero sacro", legLandmark: "Landmark", legIssues: "Con problemi",
     legMonSacred: "Monumentale e sacro", legMasaf: "Elenco MASAF", legToggle: "Clic per mostrare o nascondere",
     legTrunk: "Tronco", legTrunkEst: "Tronco stimato", legStump: "Ceppo", legRow: "Filare",
-    legStems: "Più tronchi", legIvy: "Coperto d'edera", legFruit: "Frutti (stagionali)", legXmas: "Albero di Natale", legMart: "Martenitsa",
+    legStems: "Più tronchi", legIvy: "Coperto d'edera", legFruit: "Fiori e frutti (stagionali)", legXmas: "Albero di Natale", legMart: "Martenitsa",
     legColors: "Colori delle specie (attivi)", legColorsOff: "Colori delle specie (spenti)",
     legSeasons: "Caducifoglia (stagioni)",
     legSeasonsToggle: "Clic per spegnere o riaccendere le stagioni (spente, le caducifoglie hanno le foglie tutto l'anno)",
     legColorsToggle: "Clic per spegnere o riaccendere i colori delle specie (spenti, le chiome prendono il colore del ciclo fogliare)",
-    legFruitAlways: "Frutti (sempre)", legFruitOff: "Frutti (nascosti)",
-    legFruitToggle: "Clic per cambiare: frutti solo nella loro stagione, sempre, o nascosti",    // pop-up sulle icone della legenda: i tag che le producono (chiave = data-i18n della voce)
+    legFruitAlways: "Fiori e frutti (sempre)", legFruitOff: "Fiori e frutti (nascosti)",
+    legFruitToggle: "Clic per cambiare: fiori e frutti solo nella loro stagione, sempre, o nascosti",    // pop-up sulle icone della legenda: i tag che le producono (chiave = data-i18n della voce)
     legTips: {
       legMonument: "denotation=natural_monument o monument=tree, o membro di una relazione con ref:masaf (insieme omogeneo dell'elenco MASAF)",
       legSacred: "ref:zapis=*, sacred_tree=*, place_of_worship=sacred_tree o religion=shinto",
@@ -563,7 +564,7 @@ const I18N = {
       legTrunkEst: "Stimato da height o diameter_crown",
       legStems: "multi_stemmed=*",
       legIvy: "ivyclad=yes",
-      legFruit: "species=Malus domestica · Juglans regia · Citrus limon · Citrus sinensis · Citrus × aurantium · Olea europaea · Diospyros kaki",
+      legFruit: "Frutti: species=Malus domestica · Juglans regia · Citrus limon · Citrus sinensis · Citrus × aurantium · Olea europaea · Diospyros kaki. Fiori: 22 specie con fiori vistosi (Aesculus, Cercis siliquastrum, Prunus avium, Jacaranda mimosifolia…), con il colore di flower:colour se presente",
       legStump: "natural=tree_stump",
       legRow: "natural=tree_row senza alberi mappati tra i suoi nodi: alberi disegnati lungo la linea, uno ogni 7 m circa, con leaf_type e leaf_cycle del filare o stimati dalla specie. Non sono alberi di OpenStreetMap: non si contano e non si possono aprire (da zoom 16)",
       legXmas: "xmas:feature=tree (dall'8 dicembre al 6 gennaio, da zoom 16)",
@@ -1278,13 +1279,13 @@ const I18N = {
     legend: "Legend", legMonument: "Monumental tree", legSacred: "Sacred tree", legLandmark: "Landmark", legIssues: "With errors",
     legMonSacred: "Monumental and sacred", legMasaf: "MASAF list", legToggle: "Click to show or hide",
     legTrunk: "Trunk", legTrunkEst: "Estimated trunk", legStump: "Stump", legRow: "Tree row",
-    legStems: "Multiple trunks", legIvy: "Covered in ivy", legFruit: "Fruits (seasonal)", legXmas: "Christmas tree", legMart: "Martenitsa",
+    legStems: "Multiple trunks", legIvy: "Covered in ivy", legFruit: "Flowers and fruits (seasonal)", legXmas: "Christmas tree", legMart: "Martenitsa",
     legColors: "Species colours (on)", legColorsOff: "Species colours (off)",
     legSeasons: "Deciduous (seasons)",
     legSeasonsToggle: "Click to switch the seasons off or on (when off, deciduous trees keep their leaves all year)",
     legColorsToggle: "Click to switch the species colours off or on (when off, crowns take the leaf cycle colour)",
-    legFruitAlways: "Fruits (always)", legFruitOff: "Fruits (hidden)",
-    legFruitToggle: "Click to switch: fruits only in their season, always, or hidden",    legTips: {
+    legFruitAlways: "Flowers and fruits (always)", legFruitOff: "Flowers and fruits (hidden)",
+    legFruitToggle: "Click to switch: flowers and fruits only in their season, always, or hidden",    legTips: {
       legMonument: "denotation=natural_monument or monument=tree, or member of a relation with ref:masaf (homogeneous group of the MASAF list)",
       legSacred: "ref:zapis=*, sacred_tree=*, place_of_worship=sacred_tree or religion=shinto",
       legMonSacred: "denotation=natural_monument and also ref:zapis=*, sacred_tree=*, place_of_worship=sacred_tree or religion=shinto (from zoom 16)",
@@ -1299,7 +1300,7 @@ const I18N = {
       legTrunkEst: "Estimated from height or diameter_crown",
       legStems: "multi_stemmed=*",
       legIvy: "ivyclad=yes",
-      legFruit: "species=Malus domestica · Juglans regia · Citrus limon · Citrus sinensis · Citrus × aurantium · Olea europaea · Diospyros kaki",
+      legFruit: "Fruits: species=Malus domestica · Juglans regia · Citrus limon · Citrus sinensis · Citrus × aurantium · Olea europaea · Diospyros kaki. Flowers: 22 species with showy flowers (Aesculus, Cercis siliquastrum, Prunus avium, Jacaranda mimosifolia…), with the colour of flower:colour if present",
       legStump: "natural=tree_stump",
       legRow: "natural=tree_row with no mapped trees among its nodes: trees drawn along the line, about one every 7 m, with the row's leaf_type and leaf_cycle or estimated from the species. They are not OpenStreetMap trees: they are not counted and cannot be opened (from zoom 16)",
       legXmas: "xmas:feature=tree (from 8 December to 6 January, from zoom 16)",
@@ -2058,6 +2059,34 @@ const isMart = p => {
 // chi guarda. Si decide dalla specie (genere ed epiteto, anche con autore o cultivar), quindi non serve aggiornare i
 // dati. Solo specie dal colore costante e documentato (non le cultivar). #colors=1 li mostra anche fuori stagione.
 // Il terzo elemento (true) segna i colori autunnali: fanno parte delle stagioni (vedi sotto) e si spengono con loro.
+// Fiori (issue #53): fiorellino a 5 petali con l'intaglio in punta, separati, bordo più scuro e centro scuro (giallo
+// per i fiori bianchi); disegnato in un contesto 2d al centro (x, y), raggio R. Lo usano le immagini della mappa
+// ("fl-<colore>") e l'icona della legenda
+const FLOWER_N = 6;
+const flowerDraw = (g, x, y, R, col) => {
+  const rgb = [1, 3, 5].map(i => parseInt(col.slice(i, i + 2), 16));
+  const mix = (to, t) => "#" + rgb.map((v, i) => Math.round(v + (to[i] - v) * t).toString(16).padStart(2, "0")).join("");
+  const white = Math.min(...rgb) > 200;          // bianco o quasi: bordo grigio-bruno, centro giallo
+  const s = R * 0.92;
+  const petal = () => { g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(-.55 * s, -.3 * s, -.5 * s, -.95 * s, -.2 * s, -s);
+    g.lineTo(0, -.84 * s); g.lineTo(.2 * s, -s); g.bezierCurveTo(.5 * s, -.95 * s, .55 * s, -.3 * s, 0, 0); g.closePath(); };
+  for (const pass of [0, 1]) for (let k = 0; k < 5; k++) {   // prima i bordi di tutti i petali, poi i petali
+    g.save(); g.translate(x, y); g.rotate(k * 2 * Math.PI / 5); petal();
+    if (pass) { g.fillStyle = col; g.fill(); }
+    else { g.lineJoin = "round"; g.lineWidth = R * 0.14; g.strokeStyle = white ? "#8f8676" : mix([0, 0, 0], 0.42); g.stroke(); }
+    g.restore();
+  }
+  g.beginPath(); g.arc(x, y, R * 0.2, 0, 2 * Math.PI); g.fillStyle = white ? "#d4b62c" : mix([0, 0, 0], 0.25); g.fill();
+};
+// icona della voce «Fiori e frutti» della legenda: frutti su una diagonale, fiori sull'altra, nel cerchio della chioma
+(() => {
+  const el = document.getElementById("leg-flower"); if (!el) return;
+  const c = document.createElement("canvas"); c.width = c.height = 88; const g = c.getContext("2d"); g.scale(4, 4);
+  g.beginPath(); g.arc(11, 11, 8, 0, 2 * Math.PI); g.lineWidth = 1; g.strokeStyle = "#1b6b2c"; g.stroke();
+  for (const [x, y, f] of [[7.3, 7.3, "#d63a2f"], [14.7, 14.7, "#f28a00"]]) { g.beginPath(); g.arc(x, y, 1.9, 0, 2 * Math.PI); g.fillStyle = f; g.fill(); }
+  flowerDraw(g, 14.6, 7.4, 3.3, "#f1619e"); flowerDraw(g, 7.4, 14.6, 3.3, "#f8f0e7");
+  el.setAttribute("href", c.toDataURL());
+})();
 const SPECIES_COLORS = {
   "Quercus rubra": ["#b8321f", [10, 11], true],               // quercia rossa: rosso ruggine in autunno
   "Liquidambar styraciflua": ["#a3233f", [10, 11], true],     // liquidambar: rosso cremisi tendente al viola
@@ -2735,6 +2764,19 @@ map.on("load", async () => {
         out.push(f);
       }
     }
+    // fiori (issue #53; flw: colore, flm: mesi della fioritura): 6 fiorellini a 5 petali (immagini "fl-<colore>",
+    // flowerImage), raggio 0,2 della chioma, sugli angoli fra i frutti; ruotati a caso, sempre uguali per albero
+    if (p.flw && p.cr) {
+      const cr = p.cr, R = cr * 0.2, rot = hash01(id, 2) * 2 * Math.PI + Math.PI / 6, fs = inSeason(p.flm, lat);
+      for (let k = 0; k < FLOWER_N; k++) {
+        const a = rot + k * 2 * Math.PI / FLOWER_N + (hash01(id, k + 80) - 0.5) * (Math.PI / FLOWER_N) * 0.8;
+        const d = Math.max(0, Math.min(cr * (0.42 + 0.33 * hash01(id, k + 90)), cr * 0.95 - R * 1.05));
+        const f = pt(d * Math.cos(a), d * Math.sin(a), "flower", R, p.flw);
+        f.properties.fr = Math.round(hash01(id, k + 100) * 360);
+        f.properties.fs = fs;
+        out.push(f);
+      }
+    }
     return out;
   };
   // Filari (natural=tree_row, issue #56): fc.rows di fetch_trees.py, solo i filari che non hanno alberi mappati tra i
@@ -2904,6 +2946,15 @@ map.on("load", async () => {
     g.lineJoin = "round"; g.lineWidth = 4; g.strokeStyle = "#9a6a00"; g.stroke();
     map.addImage("xmas-star", g.getImageData(0, 0, 128, 128), { pixelRatio: 2 });
   }
+  // fiori: un'immagine per colore ("fl-#rrggbb"), fatta quando il livello "flower" la chiede la prima volta;
+  // stesse misure della stella (64 px logici, raggio 32)
+  map.on("styleimagemissing", e => {
+    if (!/^fl-#[0-9a-f]{6}$/.test(e.id) || map.hasImage(e.id)) return;
+    const c = document.createElement("canvas"); c.width = c.height = 128;
+    const g = c.getContext("2d");
+    flowerDraw(g, 64, 64, 56, e.id.slice(3));
+    map.addImage(e.id, g.getImageData(0, 0, 128, 128), { pixelRatio: 2 });
+  });
   // martenitsa: spessore del filo in pixel dai metri di dr (almeno 1,6 px), più extra px per il bordo grigio
   const martWidth = extra => ["interpolate", ["exponential", 2], ["zoom"],
     ...Array.from({ length: 23 }, (_, z) => [z, extra ? ["+", px("dr", 1.6, z), extra] : px("dr", 1.6, z)]).flat()];
@@ -2961,6 +3012,11 @@ map.on("load", async () => {
       // verde scuro con bordo chiaro: si legge sia sulle chiome chiare (caducifoglie) sia su quelle scure (sempreverdi)
       "circle-radius": radius("dr", 1.2), "circle-color": "#2e5e1a", "circle-stroke-color": "#d9efb0",
       "circle-stroke-width": 0.6, "circle-pitch-alignment": "map" } }) },
+    // fiori (issue #53): immagine "fl-<colore>" creata alla prima richiesta (styleimagemissing), raggio dr in metri,
+    // almeno 4,5 px perché si riconoscano i petali; sotto i frutti
+    { id: "flower", base: ["==", ["get", "dk"], "flower"], spec: () => ({ type: "symbol", source: "deco", minzoom: SHAPE_Z,
+      layout: { "icon-image": ["concat", "fl-", ["get", "dc"]], "icon-size": radius("dr", 4.5, 32), "icon-rotate": ["get", "fr"],
+        "icon-allow-overlap": true, "icon-ignore-placement": true, "icon-pitch-alignment": "map", "icon-rotation-alignment": "map" } }) },
     { id: "fruit", base: ["==", ["get", "dk"], "fruit"], spec: () => ({ type: "circle", source: "deco", minzoom: SHAPE_Z, paint: {
       "circle-radius": radius("dr", 1.5), "circle-color": ["get", "dc"], "circle-pitch-alignment": "map",
       // noci (verde chiaro come il mallo): un bordo verde scuro le stacca dalla chioma, anch'essa verde
@@ -3076,8 +3132,9 @@ map.on("load", async () => {
     applySeasons();
   }
 
-  // Frutti: tre modi, a ogni clic sulla voce della legenda il successivo (la scelta resta salvata nel browser):
-  // "season" (predefinito) solo gli alberi in stagione, "always" tutti, "off" nessuno
+  // Fiori e frutti: tre modi, a ogni clic sulla voce della legenda il successivo (la scelta resta salvata nel browser):
+  // "season" (predefinito) solo gli alberi in stagione, "always" tutti, "off" nessuno. fs = in stagione oggi, per i
+  // frutti come per i fiori
   const fruitLi = [...document.querySelectorAll(".leg li")].find(li => li.querySelector('[data-i18n="legFruit"]'));
   const FRUIT_MODES = ["season", "always", "off"];
   let fruitMode = "season";
@@ -3092,6 +3149,8 @@ map.on("load", async () => {
       map.setLayoutProperty("fruit" + t.suf, "visibility", fruitMode === "off" ? "none" : "visible");
       map.setPaintProperty("fruit" + t.suf, "circle-opacity", op);
       map.setPaintProperty("fruit" + t.suf, "circle-stroke-opacity", op);
+      map.setLayoutProperty("flower" + t.suf, "visibility", fruitMode === "off" ? "none" : "visible");   // fiori: stessa voce
+      map.setPaintProperty("flower" + t.suf, "icon-opacity", op);
     }
     // la modalità tra parentesi va in uno span a parte, sottolineato a tratti: si capisce che è cliccabile
     const txt = { season: L.legFruit, always: L.legFruitAlways, off: L.legFruitOff }[fruitMode];
@@ -4264,7 +4323,7 @@ map.on("load", async () => {
       const xm = XMAS ? fc.xmas || [] : [];
       markColors(fc, cal, xm);
       SHAPED = [...ALL.filter(isShaped), ...xm.filter(isShaped)];
-      DECO = [...ALL.filter(ft => ft.properties.stems || ft.properties.ivy || ft.properties.fruit || isXmas(ft.properties) || isMart(ft.properties)
+      DECO = [...ALL.filter(ft => ft.properties.stems || ft.properties.ivy || ft.properties.fruit || ft.properties.flw || isXmas(ft.properties) || isMart(ft.properties)
         || isDual(ft.properties) || (ft.properties.species && SPECIES_SPOTS[speciesKey(ft.properties.species)])), ...xm];
       setRows(fc.rows, cal);                          // filari (fc.rows, solo nel file completo): alberi finti da SHAPE_Z
       map.getSource(src).setData(fc);

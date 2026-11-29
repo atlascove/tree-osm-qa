@@ -4044,6 +4044,62 @@ def fruit_info(t):
     return FRUIT_BY_NAME.get(binomial(sp)) if ";" not in sp else None
 
 
+# Alberi con fiori vistosi (rendering: fiorellini a 5 petali sulla chioma, issue #53). Solo queste specie hanno i fiori;
+# flower:colour dell'albero (valore valido) cambia solo il colore. Per ogni specie: colore e mesi di fioritura
+# nell'emisfero nord (index.html li sposta di 6 mesi a sud), valori indicativi per clima temperato o mediterraneo.
+FLOWER_SPECIES = {"Acacia dealbata": ("#fce13a", [2, 3]),              # mimosa, giallo
+                  "Prunus cerasifera": ("#d494b9", [2, 3]),            # mirabolano, rosa
+                  "Prunus dulcis": ("#f7e1e6", [2, 3]),                # mandorlo, bianco rosato
+                  "Prunus avium": ("#fbfaf5", [3, 4]),                 # ciliegio, bianco
+                  "Prunus persica": ("#f08db0", [3, 4]),               # pesco, rosa
+                  "Pyrus calleryana": ("#fbfaf5", [3, 4]),             # pero da fiore, bianco
+                  "Cercis siliquastrum": ("#c2307a", [3, 4]),          # albero di Giuda, magenta
+                  "Magnolia × soulangeana": ("#e6b8c8", [3, 4]),       # magnolia, rosa chiaro
+                  "Prunus serrulata": ("#f4b6c8", [4]),                # ciliegio giapponese, rosa
+                  "Aesculus hippocastanum": ("#f8f0e7", [4, 5]),       # ippocastano, bianco
+                  "Malus domestica": ("#f5dde3", [4, 5]),              # melo, bianco rosato
+                  "Paulownia tomentosa": ("#b39cd0", [4, 5]),          # paulonia, lilla
+                  "Embothrium coccineum": ("#fe2214", [4, 5, 6]),      # notro, rosso
+                  "Aesculus × carnea": ("#d9536b", [5]),               # ippocastano rosso, rosa-rosso
+                  "Robinia pseudoacacia": ("#fdfcf8", [5]),            # robinia, bianco
+                  "Melia azedarach": ("#a47fc5", [5]),                 # albero dei rosari, lilla
+                  "Jacaranda mimosifolia": ("#8073b5", [5, 6]),        # jacaranda, viola
+                  "Magnolia grandiflora": ("#fbf8ee", [5, 6, 7]),      # magnolia sempreverde, bianco
+                  "Catalpa bignonioides": ("#fbfdfc", [6, 7]),         # catalpa, bianco
+                  "Koelreuteria paniculata": ("#f2c80f", [6, 7]),      # koelreuteria, giallo
+                  "Albizia julibrissin": ("#f06fa8", [6, 7, 8]),       # gaggia di Costantinopoli, rosa
+                  "Lagerstroemia indica": ("#f1619e", [7, 8, 9])}      # lagerstroemia, rosa
+FLOWER_BY_NAME = {}   # riempito alla prima chiamata, come FRUIT_BY_NAME
+# flower:colour: esadecimale (#rgb o #rrggbb) o un nome di colore CSS; questi i nomi riconosciuti
+CSS_COLOURS = {"white": "#ffffff", "black": "#000000", "gray": "#808080", "grey": "#808080", "silver": "#c0c0c0",
+               "maroon": "#800000", "red": "#ff0000", "olive": "#808000", "yellow": "#ffff00", "green": "#008000",
+               "lime": "#00ff00", "teal": "#008080", "aqua": "#00ffff", "cyan": "#00ffff", "navy": "#000080",
+               "blue": "#0000ff", "purple": "#800080", "fuchsia": "#ff00ff", "magenta": "#ff00ff", "pink": "#ffc0cb",
+               "orange": "#ffa500", "violet": "#ee82ee", "gold": "#ffd700", "ivory": "#fffff0", "lavender": "#e6e6fa",
+               "crimson": "#dc143c", "salmon": "#fa8072", "orchid": "#da70d6", "plum": "#dda0dd", "beige": "#f5f5dc"}
+
+
+def flower_colour(v):
+    """Colore #rrggbb da un valore di flower:colour, o None se non è un colore valido."""
+    v = (v or "").strip().lower()
+    if re.fullmatch(r"#[0-9a-f]{6}", v):
+        return v
+    if re.fullmatch(r"#[0-9a-f]{3}", v):
+        return "#" + "".join(c * 2 for c in v[1:])
+    return CSS_COLOURS.get(v)
+
+
+def flower_info(t):
+    """(colore, mesi) dei fiori da disegnare, da FLOWER_SPECIES; None se la specie non è nella tabella."""
+    if not FLOWER_BY_NAME:
+        FLOWER_BY_NAME.update({binomial(k): v for k, v in FLOWER_SPECIES.items()})
+    sp = t.get("species") or ""
+    fi = FLOWER_BY_NAME.get(binomial(sp)) if ";" not in sp else None
+    if fi and (c := flower_colour(t.get("flower:colour"))):
+        fi = (c, fi[1])
+    return fi
+
+
 def stem_radii(t, trunk_r):
     """Raggi (m) dei tronchi di un albero con multi_stemmed=*, oppure None. yes (o un valore non numerico) = 2 tronchi,
     un intero = quel numero di tronchi (dividendo l'area del tronco), più valori con ";" o decimali = circonferenze dei
@@ -4172,6 +4228,8 @@ def to_feature(el, fast=True):
             p["fruit"] = fi[0]
             if fi[1]:
                 p["fm"] = ",".join(map(str, fi[1]))
+        if fl := flower_info(t):   # flw: colore dei fiori; flm: mesi della fioritura (emisfero nord)
+            p["flw"], p["flm"] = fl[0], ",".join(map(str, fl[1]))
         # leaf_type e leaf_cycle mancanti o non validi: stimati dalle liste (forma e colore della chioma); senza
         # species né genus, da taxon (leaf_tags)
         # Le palme riconosciute da is_palm hanno lt=palm anche con un leaf_type valido diverso (broadleaved,
