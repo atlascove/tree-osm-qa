@@ -892,13 +892,13 @@
    "updated": "2026-11-27T10:51:32Z"
   },
   "romania": {
-   "count": 77834,
-   "errors": 1560,
+   "count": 77787,
+   "errors": 1203,
    "name": "Romania",
-   "osm_base": "2026-11-26T23:47:33Z",
-   "sha1": "3195ca5ffeeffa1bbfe0ca33ba9de6efb60151bb",
-   "tried": "2026-11-26",
-   "updated": "2026-11-26T23:49:12Z"
+   "osm_base": "2026-11-29T19:11:19Z",
+   "sha1": "e0351e529013ccb5db8d39e376be72c73c4a2cba",
+   "tried": "2026-11-29",
+   "updated": "2026-11-29T19:14:00Z"
   },
   "salisburgo": {
    "count": 22421,
