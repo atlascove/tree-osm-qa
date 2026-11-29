@@ -210,7 +210,7 @@ def synonyms_of(n, counts):
     [[nome come in whitelist.json, alberi nelle regioni con quel nome]], dal più usato. Vuoto se non ne ha."""
     target = ft.norm_species(n)
     out = [[alt, counts.get(ft.norm_species(alt), 0)] for alt, name in ft._WL.get("synonyms", {}).items()
-           if ft.norm_species(name) == target]
+           if ft.norm_species(ft.syn_base(name)) == target]
     return sorted(out, key=lambda r: (-r[1], r[0]))
 
 
@@ -484,7 +484,7 @@ def write_index():
     - "pages": {nome in minuscolo: slug}. Lo legge index.html per il link sulla specie nella scheda dell'albero; il
       nome è quello della lista wiki, come sp_key degli alberi;
     - "list": una voce per scheda, in ordine di nome, per l'elenco species/index.html (pagina scritta a mano): nome,
-      slug, nomi comuni, alberi, monumentali, tipo di foglia e ciclo, foto (quella della scheda in inglese).
+      slug, nomi comuni, sinonimi, alberi, monumentali, tipo di foglia e ciclo, foto (quella della scheda in inglese).
     Scrive anche species/records.json (records_index), per la pagina species/records.html."""
     pages, rows, recs, reg_names = {}, [], [], {}
     for p in sorted(OUT_DIR.glob("*.html")):
@@ -494,7 +494,9 @@ def write_index():
         pages[" ".join(d["name"].split()).lower()] = p.stem
         wp = d.get("wp") or {}
         img = (wp.get("en") or {}).get("img") or (wp.get("it") or {}).get("img") or wp.get("p18")
+        # syn: i sinonimi di whitelist.json contati con la specie, per la ricerca dell'elenco
         row = {"name": d["name"], "slug": p.stem, "it": d["names"].get("it"), "en": d["names"].get("en"),
+               "syn": [s[0] for s in d.get("synonyms") or []] or None,
                "n": d["total"], "mon": d.get("mon_n", 0), "lt": d.get("lt"), "lc": d.get("lc"), "img": img}
         rows.append({k: v for k, v in row.items() if v is not None})
         recs.append(records_row(d))

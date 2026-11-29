@@ -84,7 +84,7 @@
            "Tuia gigante": "Thuja plicata",
            "Ulivi": "Olea europaea", "Ulivo": "Olea europaea"},
     "ja": {"アカナラ": "Quercus rubra", "アカマツ": "Pinus densiflora", "アメリカハナノキ": "Acer rubrum",
-           "イスノキ": "Distylium racemosum", "イチイ": "Taxus cuspidata", "イチョウ": "Ginkgo biloba",
+           "イスノキ": "Distylium racemosum", "イチイ": "Taxus cuspidata", "イチイガシ": "Quercus gilva","イチョウ": "Ginkgo biloba",
            "イロハモミジ": "Acer palmatum", "ウメ": "Prunus mume", "エゾヤマザクラ": "Prunus sargentii",
            "エノキ": "Celtis sinensis", "オオシマザクラ": "Prunus speciosa", "カキノキ": "Diospyros kaki", "カシワ": "Quercus dentata",
            "カツラ": "Cercidiphyllum japonicum", "ギンモクセイ": "Osmanthus fragrans", "キリ": "Paulownia tomentosa",
@@ -112,6 +112,7 @@
                    "Prunus pensylvanica"],
   "heritage_not_natural": {},
   "synonyms": {
+    "Betula platyphylla": "Betula pendula subsp. mandshurica",
     "Camphora officinarum": "Cinnamomum camphora",
     "Cerasus itosakura": "Prunus itosakura",
     "Cerasus × yedoensis": "Prunus × yedoensis",

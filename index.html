@@ -674,6 +674,8 @@ const I18N = {
         + (check ? ". Controllare che sia una varietà e non una cultivar, che va in taxon:cultivar" : ""),
       hybridSign: (k, v) => `Il segno di ibrido si scrive × al posto della lettera x: ${k}=${v}`,
       hybridList: v => `Nella lista delle specie della wiki il nome è scritto con il segno di ibrido: species=${v}`,
+      // sinonimo di una sottospecie (hint_sy): n il nome dell'albero, b la specie, s la sottospecie
+      synonymSsp: (n, b, s) => `${n} è un sinonimo di ${s}: species=${b} + taxon:subspecies=${s}`,
       // specie non nella lista della wiki (hint_nl): HTML; n è già escapato, wiki e issue danno i link dal testo
       notInList: (n, wiki, issue) => `species=${n} non è nella lista delle specie della wiki. Se il nome è in uso, si potrebbe
         ${wiki("aggiungere alla lista")}; se è un sinonimo o un nome non più in uso di una specie della lista, si può ${issue("segnalare su GitHub")}`,
@@ -1142,9 +1144,15 @@ const I18N = {
       taxon_mismatch: (tx, tag, v) => `taxon=${tx}, ma ${tag}=${v}`,
       // k, n, b: dati di nb_tx (fetch_trees.py), vuoti se il tag non si può dire; has: "species=…" o "genus=…" se dice
       // già quel nome (botanicalHas)
-      name_botanical: (v, k, n, has, b) => `name:botanical=${v} è deprecato: ${!k ? "usare species=* o genus=*"
+      // lk: per un nome comune, species:xx dove spostarlo ("" se c'è già o se non è un nome comune)
+      // mis: ["Quercus gilva" o "" se è uguale a v, "species=Quercus robur"] se name:botanical indica un'altra specie o
+      // genere (senza correzione)
+      name_botanical: (v, k, n, has, b, lk, mis) => mis
+        ? `name:botanical=${v}${mis[0] ? ` (${mis[0]})` : ""} è deprecato e indica un'altra specie o genere rispetto a ${mis[1]}`
+        : `name:botanical=${v} è deprecato: ${!k ? "usare species=* o genus=*"
         : has ? `c'è già ${has}, name:botanical si può togliere`
         : b ? `usare species=${n} (non nella lista della wiki: il nome è da controllare, sinonimi, segno di ibrido ×)`
+        : lk ? `è il nome comune di ${n}: usare species=${n} e ${lk}=${v}`
         : `usare ${k}=${n}`}`,
       species: "species di una sola parola", species_as_genus: (sp, g) => `species=${sp} è un genere: usare genus=${g} senza species`,
       species_binom: (g, sp, b) => `genus=${g} e species=${sp} insieme danno ${b}: usare species=${b}`,
@@ -1374,6 +1382,7 @@ const I18N = {
         + (check ? ". Check that it is a variety and not a cultivar, which goes in taxon:cultivar" : ""),
       hybridSign: (k, v) => `The hybrid sign is written × instead of the letter x: ${k}=${v}`,
       hybridList: v => `In the wiki list of species the name is written with the hybrid sign: species=${v}`,
+      synonymSsp: (n, b, s) => `${n} is a synonym of ${s}: species=${b} + taxon:subspecies=${s}`,
       notInList: (n, wiki, issue) => `species=${n} is not in the wiki list of species. If the name is in use, it could be
         ${wiki("added to the list")}; if it is a synonym or a name no longer in use of a species in the list, it can be ${issue("reported on GitHub")}`,
       masafCriteria: v => `According to the MASAF list, masaf:criteria=${v} could be added`,
@@ -1809,9 +1818,12 @@ const I18N = {
       name_taxon_mismatch: (nm, k, n, tag, v, sci) => sci ? `name=${nm} is the scientific name of a ${k === "genus" ? "genus" : "species"}, but ${tag}=${v}`
         : `name=${nm} is the common name of ${n}, but ${tag}=${v}`,
       taxon_mismatch: (tx, tag, v) => `taxon=${tx}, but ${tag}=${v}`,
-      name_botanical: (v, k, n, has, b) => `name:botanical=${v} is deprecated: ${!k ? "use species=* or genus=*"
+      name_botanical: (v, k, n, has, b, lk, mis) => mis
+        ? `name:botanical=${v}${mis[0] ? ` (${mis[0]})` : ""} is deprecated and points to a different species or genus than ${mis[1]}`
+        : `name:botanical=${v} is deprecated: ${!k ? "use species=* or genus=*"
         : has ? `${has} is already present, name:botanical can be removed`
         : b ? `use species=${n} (not in the wiki list: check the name, synonyms, hybrid sign ×)`
+        : lk ? `it is the common name of ${n}: use species=${n} and ${lk}=${v}`
         : `use ${k}=${n}`}`,
       species: "single-word species", species_as_genus: (sp, g) => `species=${sp} is a genus: use genus=${g} without species`,
       species_binom: (g, sp, b) => `genus=${g} and species=${sp} together give ${b}: use species=${b}`,
@@ -5344,9 +5356,13 @@ const issueBase = (i, p) => {
       return T[i](p.name, k, n, p.nm_tag, p[p.nm_tag], !!p.nm_sci);
     }
     case "taxon_mismatch": return T[i](p.taxon, p.tx_tag, p[p.tx_tag]);   // tx_tag: species o genus (fetch_trees.py)
-    // nb: name:botanical; nb_tx: "species|nome", "genus|nome" o "species|valore|b" (fetch_trees.py)
+    // nb: name:botanical; nb_tx: "species|nome", "genus|nome", "species|valore|b" o, per un nome comune, "species|nome|c";
+    // nb_lang: "species:ja=イチイガシ", il nome comune da spostare in species:xx (fetch_trees.py)
     case "name_botanical": { const [k, n, b] = String(p.nb_tx || "").split("|"), h = botanicalHas(p);
-      return T[i](p.nb ?? "", n ? k : "", n, h ? `${h}=${p[h]}` : "", b === "b"); }
+      // nb_mis: "nome|tag", name:botanical indica un'altra specie o genere di species o genus (fetch_trees.py)
+      const [mn, mk] = String(p.nb_mis || "").split("|");
+      return T[i](p.nb ?? "", n ? k : "", n, h ? `${h}=${p[h]}` : "", b === "b", b === "c" ? String(p.nb_lang || "").split("=")[0] : "",
+        mk && p[mk] ? [mn !== p.nb ? mn : "", `${mk}=${p[mk]}`] : null); }
     // sp_as_genus: species è un genere; sp_common_genus: è il nome comune di un genere; sp_binom: genus e species insieme
     // sono una specie della lista (fetch_trees.py)
     case "species": return p.sp_as_genus ? T.species_as_genus(p.species, p.sp_as_genus)
@@ -5732,6 +5748,15 @@ const infraMove = p => {
 // commento della correzione: "subspecies and cultivar moved from species to their own tags"
 const infraWhy = p => { const w = [p.sp_ssp && "subspecies", p.sp_var && "variety", p.sp_cv && "cultivar"].filter(Boolean);
   return w.length ? `${w.length > 1 ? w.slice(0, -1).join(", ") + " and " + w.at(-1) : w[0]} moved from species to ${w.length > 1 ? "their own tags" : "its own tag"}` : ""; };
+// sinonimo di una sottospecie (hint_sy: "Betula pendula subsp. mandshurica"): [specie, sottospecie, true se
+// taxon:subspecies c'è già con lo stesso valore], o null (ceppi, taxon:subspecies con un altro valore)
+const synSsp = p => {
+  if (p.stump || !p.hint_sy || !p.species) return null;
+  const s = String(p.hint_sy), b = s.split(" subsp. ")[0], cur = p["taxon:subspecies"];
+  if (cur == null) return [b, s, false];
+  const n = v => String(v).trim().toLowerCase().replace(/(^|\s)ssp\.?(?=\s)/g, "$1subsp.");
+  return n(cur) === n(s) || n(cur) === n(s).split(" ").pop() ? [b, s, true] : null;
+};
 const HINT_FIXES = [
   [p => ["circumference", "height", "diameter_crown", "diameter"].filter(k => FEET_SPACE.test(p[k] || ""))
     .map(k => [k, String(p[k]).replace(/\s+/g, "")]), "feet and inches without spaces"],
@@ -5764,6 +5789,10 @@ const HINT_FIXES = [
   [p => p.stump ? [] : hybridX(p), "hybrid sign × instead of x"],
   // ibrido della lista scritto senza × (hint_hx, fetch_trees.py): il nome della lista
   [p => p.stump || !p.hint_hx ? [] : [["species", p.hint_hx]], "hybrid sign × as in the wiki list of species"],
+  // sinonimo di una sottospecie (hint_sy, fetch_trees.py): la specie in species e la sottospecie in taxon:subspecies.
+  // Con taxon:subspecies già scritto con un altro valore nessuna correzione
+  [p => { const s = synSsp(p);
+    return !s ? [] : [["species", s[0]], ...s[2] ? [] : [["taxon:subspecies", s[1]]]]; }, "accepted name in species, subspecies in taxon:subspecies"],
   // varietà, cultivar e genere abbreviato in species (infraMove): species senza, i tag taxon:* e, per quella specie,
   // species:wikidata, leaf_type e leaf_cycle che mancano (sp_base_wd, sp_base_lt, sp_base_lc); con genere e cultivar
   // (sp_gen) species si toglie e genus si aggiunge se manca
@@ -5904,7 +5933,8 @@ const FIXES = {
     if (!n || !p.nb) return [];
     const rm = ["name:botanical", REMOVE, undefined, false, p.nb];
     if (botanicalHas(p)) return [rm];
-    return [rm, [k, n, undefined, true], ...k === "species" ? [["species:wikidata", p.nb_wd, "add species:wikidata", true],
+    return [rm, [k, n, undefined, true], ...kvFix(p.nb_lang, "common name in species:xx"),
+      ...k === "species" ? [["species:wikidata", p.nb_wd, "add species:wikidata", true],
       ["leaf_type", p.nb_lt, "add leaf_type", true], ["leaf_cycle", p.nb_lc, "add leaf_cycle", true]] : []]; },
     "scientific name in species or genus instead of name:botanical"],
   // spazi intorno a ";" in denotation (den_why "space", fetch_trees.py): si tolgono, i valori restano
@@ -6924,6 +6954,8 @@ function hints(p, pos) {
   // ibrido della lista scritto senza × (hint_hx) e specie non nella lista della wiki (hint_nl): fetch_trees.py, che li
   // toglie se c'è un errore sul nome. La issue è già compilata con il nome e l'albero (il nome della lista lo scrive chi segnala)
   if (p.hint_hx) out.push(H.hybridList(p.hint_hx));
+  // sinonimo di una sottospecie (hint_sy): il consiglio anche se taxon:subspecies ha un altro valore (senza correzione)
+  if (p.hint_sy && p.species && !p.stump) out.push(H.synonymSsp(String(p.species).trim(), String(p.hint_sy).split(" subsp. ")[0], p.hint_sy));
   if (p.hint_nl && p.species) {
     const sp = String(p.species).trim(), tree = `${SITE_URL}#region=${p.qa || hashSlug || ""}&node=${p.id}`;
     const issue = `https://github.com/ivanbranco/tree-osm-qa/issues/new?title=${encodeURIComponent(`Species name not in the wiki list: ${sp}`)}`

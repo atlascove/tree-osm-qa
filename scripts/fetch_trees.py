@@ -355,10 +355,22 @@ TYPO_WHITELIST = {" ".join(w for w in norm_species(k).split() if w != "×") for 
 # sinonimi: nome alternativo -> nome della lista wiki (es. "Crataegus × lavallei" -> "Crataegus × lavalleei"); il
 # nome alternativo vale come quello della lista in tutti i controlli (errori di battitura, species:wikidata, nome su
 # Wikidata, stime di leaf_type e leaf_cycle)
-SYNONYMS = {norm_species(k): v for k, v in _WL.get("synonyms", {}).items()}
+# Il nome della lista può avere una sottospecie ("Betula platyphylla": "Betula pendula subsp. mandshurica"): il nome
+# alternativo vale come la specie (SYNONYMS: "Betula pendula", anche se è a sua volta nella lista wiki) e il consiglio
+# hint_sy propone species e taxon:subspecies (SYNONYM_SSP: il nome intero della sottospecie)
+def syn_base(v):
+    """Nome della lista di un sinonimo di whitelist.json, senza l'eventuale sottospecie."""
+    return v.split(" subsp. ")[0].strip()
+
+
+SYNONYM_SSP = {norm_species(k): v for k, v in _WL.get("synonyms", {}).items() if " subsp. " in v}
+SYNONYMS = {norm_species(k): syn_base(v) for k, v in _WL.get("synonyms", {}).items()}
 for _alt, _name in SYNONYMS.items():
     if norm_species(_name) in SPECIES_REF:
-        SPECIES_REF.setdefault(_alt, SPECIES_REF[norm_species(_name)])
+        if _alt in SYNONYM_SSP:
+            SPECIES_REF[_alt] = SPECIES_REF[norm_species(_name)]
+        else:
+            SPECIES_REF.setdefault(_alt, SPECIES_REF[norm_species(_name)])
 # un nome e i suoi sinonimi sono una sola specie: tutti accettano i species:wikidata di tutti (quelli della whitelist
 # di ogni nome e quello della lista wiki), così il sito non propone di sostituire il QID di un nome con quello dell'altro
 _GROUPS = collections.defaultdict(set)
@@ -367,6 +379,8 @@ for _alt, _name in SYNONYMS.items():
 for _members in _GROUPS.values():
     _qids = {q for m in _members for q in WD_WHITELIST.get(m, ())}
     _qids |= {SPECIES_REF[m]["wikidata"] for m in _members if m in SPECIES_REF and SPECIES_REF[m].get("wikidata")}
+    # anche il QID della voce della lista di un sinonimo di sottospecie, che in SPECIES_REF ha quella della specie
+    _qids |= {v["wikidata"] for k, v in _LIST.items() if norm_species(k) in _members and v.get("wikidata")}
     for m in _members:
         WD_WHITELIST[m] = set(_qids)
 # nome della specie per statistiche e filtro del sito ("sp_key" in to_feature): il nome della lista wiki, per i
@@ -1018,6 +1032,8 @@ def hint_props(t, osm_id=None, pos=None):
     species, species:la resta);
     hint_hx: species è un ibrido della lista scritto senza il segno × (HYBRID_ALIAS) -> il nome della lista (la
     correzione con JOSM lo scrive in species);
+    hint_sy: species è un sinonimo di whitelist.json che indica una sottospecie (SYNONYM_SSP) -> il nome intero della
+    sottospecie: la correzione con JOSM scrive in species la specie e in taxon:subspecies la sottospecie;
     hint_nl: 1 se species ha la forma di una specie ma non è nella lista wiki (not_in_list): la scheda invita ad
     aggiungerla alla lista o, se è un sinonimo, a segnalarla con una issue. Non sui ceppi; to_feature lo toglie se c'è
     un errore sul nome (SPECIES_NAME_ISSUES);
@@ -1124,6 +1140,9 @@ def hint_props(t, osm_id=None, pos=None):
     # ibrido della lista scritto senza × (HYBRID_ALIAS): la forma della lista
     if sp and ";" not in sp and (hx := HYBRID_ALIAS.get(norm_species(sp))) and sp != hx:
         out["hint_hx"] = hx
+    # sinonimo di una sottospecie (SYNONYM_SSP): species della lista e taxon:subspecies
+    if sp and ";" not in sp and (sy := SYNONYM_SSP.get(norm_species(sp))):
+        out["hint_sy"] = sy
     if sp and t.get("natural") != "tree_stump" and not_in_list(sp):
         out["hint_nl"] = 1
     if sp and "species:wikidata" not in t and (q := list_qid(sp)):
@@ -3126,7 +3145,49 @@ def botanical_precise(t):
         v = na
     elif len(w := v.split()) == 2 and AUTHOR.match(w[1]):   # genere seguito dal solo autore
         v = w[0]
-    return taxon_precise(t, v)
+    return taxon_precise(t, v) or botanical_common(t, nb)
+
+
+def botanical_conflict(t):
+    """name:botanical=* che indica un'altra specie o un altro genere rispetto a species=* o genus=*: "nome|tag" (il
+    nome che dà name:botanical, senza species e genus; il tag discordante, species prima di genus), o None. Nessuna
+    correzione: non si sa quale dei due sia giusto."""
+    if botanical_precise(t):
+        return None
+    bp = botanical_precise({k: v for k, v in t.items() if k not in ("species", "genus")})
+    if not bp:
+        return None
+    name = bp[1]
+    gen = genus_key(genus_of_species(name) if bp[0] == "species" else name)
+    sp, g = str(t.get("species") or "").strip(), str(t.get("genus") or "").strip()
+    if sp and (genus_key(genus_of_species(sp)) != gen or (bp[0] == "species" and binomial(sp) != binomial(name))):
+        return f"{name}|species"
+    if g and genus_key(g) != gen:
+        return f"{name}|genus"
+    return None
+
+
+def botanical_common(t, nb):
+    """name:botanical=* che è il nome comune di una specie in species_names di whitelist.json (イチイガシ -> Quercus
+    gilva), in una lingua sola: ("species", specie, "c"). None se il nome è di più specie, o se species o genus dicono
+    già un'altra cosa (come taxon_precise)."""
+    specs = {s for (_lang, n), s in SPECIES_NAMES.items() if n == nb.casefold()}
+    if len(specs) != 1:
+        return None
+    name = next(iter(specs))
+    sp, g = str(t.get("species") or "").strip(), str(t.get("genus") or "").strip()
+    if (g and genus_key(g) != genus_key(genus_of_species(name))) or (sp and binomial(sp) != binomial(name)):
+        return None
+    return "species", name, "c"
+
+
+def botanical_lang(t, nb):
+    """Per un name:botanical che è un nome comune (botanical_common): "species:xx=nome" da aggiungere, se nella lingua
+    del nome (species_names di whitelist.json, una sola) species:xx manca; "" altrimenti."""
+    langs = {lang for (lang, n) in SPECIES_NAMES if n == nb.casefold()}
+    if len(langs) != 1 or (k := f"species:{next(iter(langs))}") in t:
+        return ""
+    return f"{k}={SPECIES_NAME_FORM.get((next(iter(langs)), nb.casefold())) or nb}"
 
 
 def taxon_conflict(t):
@@ -3799,11 +3860,18 @@ def checks(t, pos, osm_id=None):
         flag("taxon_mismatch", tx_tag=txc)
     # name:botanical=* è deprecato sulla wiki: il nome va in species o genus. nb: il valore (name:botanical non è tra le
     # proprietà della feature); nb_tx: "species|nome", "genus|nome" o "species|valore|b" come hint_tx (botanical_precise),
+    # o "species|nome|c" se name:botanical è il nome comune della specie (botanical_common),
     # se il tag si può dire; nb_wd, nb_lt, nb_lc: species:wikidata, leaf_type e leaf_cycle che mancano per quella species
     if nb := botanical_value(t):
         bp = botanical_precise(t)
         if bp and bp[0] == "species" and not str(t.get("species") or "").strip():
             props.update(species_lang_extras(t, bp[1], "nb_"))
+        # nome comune (bp[2] "c"): la correzione lo sposta in species:xx, se manca (nb_lang: "species:ja=イチイガシ")
+        if bp and bp[2:] == ("c",) and (nl := botanical_lang(t, nb)):
+            props["nb_lang"] = nl
+        # species o genus indicano un'altra specie o genere (nb_mis: "nome|tag"): il messaggio lo dice
+        if not bp and (bc := botanical_conflict(t)):
+            props["nb_mis"] = bc
         flag("name_botanical", nb=nb, **({"nb_tx": "|".join(bp)} if bp else {}))
     list_issues, list_props = species_list_mismatches(t)
     nt = not_taxon_tags(t)
@@ -4160,6 +4228,7 @@ def to_feature(el, fast=True):
     if any(i.startswith("species") or i in SPECIES_NAME_ISSUES for i in iss):
         p.pop("hint_nl", None)
         p.pop("hint_hx", None)
+        p.pop("hint_sy", None)
     return {"type": "Feature", "properties": p,
             "geometry": {"type": "Point", "coordinates": [round(el["lon"], 7), round(el["lat"], 7)]}}
 

@@ -8,7 +8,6 @@
   "aesculus hippocastanum": "aesculus-hippocastanum",
   "alnus glutinosa": "alnus-glutinosa",
   "betula pendula": "betula-pendula",
-  "betula platyphylla": "betula-platyphylla",
   "betula utilis": "betula-utilis",
   "carpinus betulus": "carpinus-betulus",
   "castanea sativa": "castanea-sativa",
@@ -155,16 +154,6 @@
    "img": "Betula_pendula_Finland.jpg"
   },
   {
-   "name": "Betula platyphylla",
-   "slug": "betula-platyphylla",
-   "en": "Asian white birch",
-   "n": 432,
-   "mon": 0,
-   "lt": "broadleaved",
-   "lc": "deciduous",
-   "img": "Betula_platyphylla_01-10-2005_14.55.52.JPG"
-  },
-  {
    "name": "Betula utilis",
    "slug": "betula-utilis",
    "en": "Himalayan birch",
@@ -243,6 +232,9 @@
    "slug": "cinnamomum-camphora",
    "it": "Albero della canfora",
    "en": "Camphor tree",
+   "syn": [
+    "Camphora officinarum"
+   ],
    "n": 5836,
    "mon": 104,
    "lt": "broadleaved",
@@ -360,6 +352,9 @@
    "name": "Hedlundia intermedia",
    "slug": "hedlundia-intermedia",
    "en": "Swedish whitebeam",
+   "syn": [
+    "Sorbus intermedia"
+   ],
    "n": 2296,
    "mon": 232,
    "lt": "broadleaved",
@@ -458,6 +453,9 @@
    "slug": "picea-abies",
    "it": "Abeti rossi",
    "en": "Norway spruce",
+   "syn": [
+    "Pinus abies"
+   ],
    "n": 4267,
    "mon": 294,
    "lt": "needleleaved",
@@ -524,6 +522,13 @@
    "slug": "platanus-x-hispanica",
    "it": "Platano comune",
    "en": "London Plane",
+   "syn": [
+    "Platanus × acerifolia",
+    "Platanus acerifolia",
+    "Platanus × hybrida",
+    "Platanus hispanica",
+    "Platanus hybrida"
+   ],
    "n": 111701,
    "mon": 860,
    "lt": "broadleaved",
@@ -535,6 +540,9 @@
    "slug": "populus-alba",
    "it": "Pioppo bianco",
    "en": "Silver poplar",
+   "syn": [
+    "Populus bolleana"
+   ],
    "n": 7116,
    "mon": 192,
    "lt": "broadleaved",
@@ -642,6 +650,9 @@
    "slug": "quercus-robur",
    "it": "Farnia",
    "en": "English oak",
+   "syn": [
+    "Quercus pedunculata"
+   ],
    "n": 29476,
    "mon": 9632,
    "lt": "broadleaved",

@@ -81,7 +81,9 @@ FIXTURES = {
     "WD_WHITELIST": {"quercus robur": {"Q920009"}},
     "TYPO_WHITELIST": {"quercus robar"},
     "HERITAGE_NOT_NATURAL": {"Q43874039"},       # monumento archeologico
-    "SYNONYMS": {"quercus pedunculata": "Quercus robur"},
+    "SYNONYMS": {"quercus pedunculata": "Quercus robur", "quercus pedunculiflora": "Quercus robur"},
+    # sinonimo di una sottospecie (whitelist.json: "Quercus pedunculiflora": "Quercus robur subsp. pedunculiflora")
+    "SYNONYM_SSP": {"quercus pedunculiflora": "Quercus robur subsp. pedunculiflora"},
     "GROUP_NAME": {"quercus pedunculata": "Quercus robur", "quercus robur": "Quercus robur",
                    "platanus × acerifolia": "Platanus × acerifolia", "platanus acerifolia": "Platanus × acerifolia"},
     "SMALL_MON_WHITELIST": {4242},
@@ -1154,6 +1156,16 @@ HINT_CASES = [
     ("hint_hx: non con il segno ×", {"natural": "tree", "species": "Platanus × acerifolia"}, None, "hint_hx", False),
     ("hint_hx: non con x (è il consiglio sul segno x)", {"natural": "tree", "species": "Platanus x acerifolia"}, None,
      "hint_hx", False),
+    # sinonimo di una sottospecie (hint_sy): la sottospecie intera, la correzione scrive species e taxon:subspecies
+    ("hint_sy: sinonimo di una sottospecie", {"natural": "tree", "species": "Quercus pedunculiflora"}, None, "hint_sy",
+     "Quercus robur subsp. pedunculiflora"),
+    ("hint_sy: maiuscole e spazi a parte", {"natural": "tree", "species": "quercus  Pedunculiflora"}, None, "hint_sy",
+     "Quercus robur subsp. pedunculiflora"),
+    ("hint_sy: non con un sinonimo della specie", {"natural": "tree", "species": "Quercus pedunculata"}, None, "hint_sy",
+     False),
+    ("hint_sy: non con più valori", {"natural": "tree", "species": "Quercus pedunculiflora;Quercus robur"}, None,
+     "hint_sy", False),
+    ("hint_sy: non è fuori dalla lista", {"natural": "tree", "species": "Quercus pedunculiflora"}, None, "hint_nl", False),
     # specie con la forma di una specie, non nella lista wiki (hint_nl)
     ("hint_nl: specie non nella lista", {"natural": "tree", "species": "Pinus halepensis"}, None, "hint_nl", True),
     ("hint_nl: anche con il segno ×", {"natural": "tree", "species": "Tilia × euchlora"}, None, "hint_nl", True),
@@ -1304,6 +1316,20 @@ SP_FIX_CASES = [
      "name:botanical": "Tilia"}, {"nb_tx": None}),
     ("name_botanical: nome sconosciuto, nessuna proposta", {"natural": "tree", "name:botanical": "Fagaceae"},
      {"nb": "Fagaceae", "nb_tx": None}),
+    # nome comune di species_names (whitelist.json): species e, se manca, species:xx con il nome
+    ("name_botanical: nome comune di una specie", {"natural": "tree", "name:botanical": "bagolaro"},
+     {"nb_tx": "species|Celtis australis|c", "nb_lang": "species:it=Bagolaro"}),
+    ("name_botanical: nome comune con species:xx già scritto", {"natural": "tree", "name:botanical": "Bagolaro",
+     "species:it": "Bagolaro"}, {"nb_tx": "species|Celtis australis|c", "nb_lang": None}),
+    ("name_botanical: nome comune, species di un'altra specie", {**OAK, "name:botanical": "Bagolaro"},
+     {"nb_tx": None, "nb_lang": None, "nb_mis": "Celtis australis|species"}),
+    # name:botanical discordante da species o genus (nb_mis): il messaggio lo dice, nessuna correzione
+    ("name_botanical: species di un'altra specie, discordanza", {**OAK, "name:botanical": "Quercus suber"},
+     {"nb_mis": "Quercus suber|species"}),
+    ("name_botanical: genus di un altro genere, discordanza", {"natural": "tree", "genus": "Pinus", "name:botanical": "Tilia"},
+     {"nb_mis": "Tilia|genus"}),
+    ("name_botanical: genere di species, nessuna discordanza", {**OAK, "name:botanical": "Quercus sp."}, {"nb_mis": None}),
+    ("name_botanical: nome sconosciuto, nessuna discordanza", {**OAK, "name:botanical": "Fagaceae"}, {"nb_mis": None}),
     ("species di una parola, nome comune di un genere: genus e genus:xx", {"natural": "tree", "species": "świerk"},
      {"sp_common_genus": "Picea", "sp_common_kv": "genus:pl=Świerk"}),
     ("species di una parola, nome comune di un genere, genus:xx c'è già: niente genus:xx",

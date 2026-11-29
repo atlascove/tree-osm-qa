@@ -36,7 +36,8 @@ NAMES = json.loads(_names.read_text(encoding="utf-8")) if _names.exists() else {
 EXTRA_WORDS = {}
 for _alt, _name in json.loads((ROOT / "scripts/whitelist.json").read_text(encoding="utf-8")).get("synonyms", {}).items():
     if isinstance(_name, str) and not _alt.startswith("_"):
-        EXTRA_WORDS.setdefault(_name, []).append(_alt)
+        # il nome della lista può avere una sottospecie ("Betula pendula subsp. mandshurica"): conta la specie
+        EXTRA_WORDS.setdefault(_name.split(" subsp. ")[0].strip(), []).append(_alt)
 FIRST_VERSION = 4     # le prove sul telefono sono arrivate alla 3
 # Generi di palma: gli stessi del sito (scripts/fetch_trees.py). Nelle liste sono latifoglie sempreverdi.
 PALM_GENERA = set(re.search(r'PALM_GENERA = frozenset\("""(.*?)"""', (ROOT / "scripts/fetch_trees.py").read_text(encoding="utf-8"), re.S).group(1).split())

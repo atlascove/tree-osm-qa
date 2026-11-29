@@ -84,7 +84,6 @@
   "Sequoiadendron giganteum": {"height": 84.4, "circumference": 27.8, "height_circ_ratio": 7.55, "crown_circ_ratio": 4.00},
   "Betula utilis": {"height": 22.8, "circumference": 2.33, "height_circ_ratio": 18.52, "crown_circ_ratio": 8.90},
   "Cinnamomum camphora": {"height": 46.4, "circumference": 24.22, "height_circ_ratio": 10.62},
-  "Betula platyphylla": {"circumference": 2.8},
   "Ficus macrophylla": {"height": 33, "height_circ_ratio": 2.69, "crown_circ_ratio": 3.62},
   "Ulmus davidiana": {"height": 22}
 }

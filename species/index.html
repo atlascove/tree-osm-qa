@@ -47,6 +47,7 @@
   .sp-card .txt{padding:8px 12px 10px}
   .sp-card .name{font-size:17px;font-style:italic;font-weight:650;overflow-wrap:anywhere}
   .sp-card .common{color:var(--muted);font-size:14px}
+  .sp-card .syn{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
   .sp-card .nums{font-size:13px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
   .none{color:var(--muted);font-style:italic}
   /* ultimo riquadro: richiesta di una nuova specie (issue #92) */
@@ -86,7 +87,7 @@ const I18N = {
   it: {
     other: "English", crumb: "Specie", title: "Specie", docTitle: "Specie · DendrOSM",
     lead: "Una scheda per ogni specie: alberi da record, misure tipiche, dove è mappata su OpenStreetMap e come DendrOSM la disegna. Si arriva alla scheda anche dalla specie nella scheda di un albero, sulla mappa.",
-    search: "Cerca per nome scientifico o comune", byName: "Nome", byCount: "Alberi",
+    search: "Cerca per nome scientifico o comune", byName: "Nome", byCount: "Alberi", syn: s => `sinonimo: <i>${s}</i>`,
     count: (n, t) => n === t ? `${t} specie` : `${n} specie su ${t}`,
     trees: n => `${n} alber${n === "1" ? "o" : "i"}`, mon: n => `${n} monumental${n === "1" ? "e" : "i"}`,
     error: "L'elenco delle specie non è disponibile.",
@@ -96,7 +97,7 @@ const I18N = {
   en: {
     other: "Italiano", crumb: "Species", title: "Species", docTitle: "Tree species · DendrOSM",
     lead: "A page for each species: record trees, typical sizes, where it is mapped on OpenStreetMap and how DendrOSM draws it. The page of a species also opens from the species in a tree's card, on the map.",
-    search: "Search by scientific or common name", byName: "Name", byCount: "Trees",
+    search: "Search by scientific or common name", byName: "Name", byCount: "Trees", syn: s => `synonym: <i>${s}</i>`,
     count: (n, t) => n === t ? `${t} species` : `${n} of ${t} species`,
     trees: n => `${n} tree${n === "1" ? "" : "s"}`, mon: n => `${n} monumental`,
     error: "The list of species is not available.",
@@ -118,7 +119,10 @@ function draw() {
   const el = document.getElementById("list"), cnt = document.getElementById("count");
   if (!LIST) { el.innerHTML = FAILED ? `<li class="none">${T.error}</li>` : ""; cnt.textContent = ""; return; }
   const raw = document.getElementById("q").value.trim(), q = fold(raw);
-  const rows = LIST.filter(r => !q || [r.name, r.it, r.en].some(x => fold(x).includes(q)));
+  // anche i sinonimi («Platanus acerifolia» -> Platanus × hispanica): se la specie si trova solo per un sinonimo,
+  // la scheda lo mostra sotto il nome
+  const synHit = r => q && ![r.name, r.it, r.en].some(x => fold(x).includes(q)) ? (r.syn || []).find(x => fold(x).includes(q)) : null;
+  const rows = LIST.filter(r => !q || [r.name, r.it, r.en, ...(r.syn || [])].some(x => fold(x).includes(q)));
   rows.sort(sortBy === "n" ? (a, b) => b.n - a.n || a.name.localeCompare(b.name) : (a, b) => a.name.localeCompare(b.name));
   cnt.textContent = T.count(rows.length, LIST.length);
   // ultimo riquadro, sempre: apre il modulo .github/ISSUE_TEMPLATE/species-page.yml; se la ricerca non trova nulla,
@@ -128,11 +132,12 @@ function draw() {
       + "&title=" + encodeURIComponent("Species page: " + pre) : ""))}" target="_blank" rel="noopener"><div class="plus" aria-hidden="true">+</div>
       <div class="txt"><div class="req-name">${esc(pre ? T.reqQ(pre) : T.req)}</div><div class="nums">${T.reqSub}</div></div></a></li>`;
   el.innerHTML = rows.map(r => {
-    const c = common(r);
+    const c = common(r), syn = synHit(r);
     const img = r.img ? `<img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(r.img)}?width=500">`
       : `<div class="noimg"></div>`;
     const cr = r.img ? CREDITS[r.img] || "Wikimedia Commons" : "";
     return `<li class="item"><a class="sp-card" href="${esc(r.slug)}.html">${img}<div class="txt"><div class="name">${esc(r.name)}</div>
+      ${syn ? `<div class="syn">${T.syn(esc(syn))}</div>` : ""}
       ${c ? `<div class="common">${esc(c)}</div>` : ""}
       <div class="nums">${T.trees(fmt(r.n))}${r.mon ? " · " + T.mon(fmt(r.mon)) : ""}</div></div></a>
       ${r.img ? `<div class="credit" title="${esc(cr)}"><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(r.img)}" target="_blank" rel="noopener">${esc(cr)}</a></div>` : ""}</li>`;
