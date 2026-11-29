@@ -1,5 +1,5 @@
 {
-"count": 750,
+"count": 761,
 "license": "CC BY-SA 2.0 (OpenStreetMap Wiki)",
 "source": "https://wiki.openstreetmap.org/wiki/Tag:natural%3Dtree/List_of_Species",
 "species": {
@@ -582,11 +582,6 @@
 "leaf_cycle": "deciduous",
 "leaf_type": "broadleaved",
 "wikidata": "Q156895"
-},
-"Betula platyphylla": {
-"leaf_cycle": "deciduous",
-"leaf_type": "broadleaved",
-"wikidata": "Q1373854"
 },
 "Betula populifolia": {
 "leaf_cycle": "deciduous",
@@ -1358,20 +1353,55 @@
 "leaf_type": "broadleaved",
 "wikidata": "Q164379"
 },
+"Fagus crenata": {
+"leaf_cycle": "deciduous",
+"leaf_type": "broadleaved",
+"wikidata": "Q1078985"
+},
+"Fagus engleriana": {
+"leaf_cycle": "deciduous",
+"leaf_type": "broadleaved",
+"wikidata": "Q1342471"
+},
 "Fagus grandifolia": {
 "leaf_cycle": "deciduous",
 "leaf_type": "broadleaved",
 "wikidata": "Q149219"
+},
+"Fagus hayatae": {
+"leaf_cycle": "deciduous",
+"leaf_type": "broadleaved",
+"wikidata": "Q4811357"
+},
+"Fagus japonica": {
+"leaf_cycle": "deciduous",
+"leaf_type": "broadleaved",
+"wikidata": "Q1683271"
+},
+"Fagus lucida": {
+"leaf_cycle": "deciduous",
+"leaf_type": "broadleaved",
+"wikidata": "Q1532567"
 },
 "Fagus orientalis": {
 "leaf_cycle": "deciduous",
 "leaf_type": "broadleaved",
 "wikidata": "Q1543749"
 },
+"Fagus sinensis": {
+"leaf_cycle": "deciduous",
+"leaf_type": "broadleaved",
+"wikidata": "Q116037245"
+},
 "Fagus sylvatica": {
 "leaf_cycle": "deciduous",
 "leaf_type": "broadleaved",
 "wikidata": "Q146149"
+},
+"Fagus × taurica": {
+"leaf_cycle": "deciduous",
+"leaf_type": "broadleaved",
+"wikidata": "Q5429471"
 },
 "Ficus carica": {
 "leaf_cycle": "deciduous",
@@ -1693,6 +1723,16 @@
 "leaf_type": "needleleaved",
 "wikidata": "Q157522"
 },
+"Koelreuteria bipinnata": {
+"leaf_cycle": "deciduous",
+"leaf_type": "broadleaved",
+"wikidata": "Q2902122"
+},
+"Koelreuteria elegans": {
+"leaf_cycle": "deciduous",
+"leaf_type": "broadleaved",
+"wikidata": "Q4116428"
+},
 "Koelreuteria paniculata": {
 "leaf_cycle": "deciduous",
 "leaf_type": "broadleaved",
@@ -1717,6 +1757,16 @@
 "leaf_cycle": "deciduous",
 "leaf_type": "broadleaved",
 "wikidata": "Q1148692"
+},
+"Lagerstroemia limii": {
+"leaf_cycle": "deciduous",
+"leaf_type": "broadleaved",
+"wikidata": "Q15239214"
+},
+"Lagerstroemia subcostata": {
+"leaf_cycle": "deciduous",
+"leaf_type": "broadleaved",
+"wikidata": "Q1028577"
 },
 "Lagunaria patersonia": {
 "leaf_cycle": "evergreen",
@@ -1802,6 +1852,11 @@
 "leaf_cycle": "evergreen",
 "leaf_type": "broadleaved",
 "wikidata": "Q699330"
+},
+"Luma chequen": {
+"leaf_cycle": "evergreen",
+"leaf_type": "broadleaved",
+"wikidata": "Q3300057"
 },
 "Maackia amurensis": {
 "leaf_cycle": "deciduous",
