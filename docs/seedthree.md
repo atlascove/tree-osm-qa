@@ -18,7 +18,7 @@ When at least one tree of the window has a detailed drawing, an icon appears in 
 
 ## Which trees
 
-Only the species with a model (the species names that the site groups with them count too; the genus alone does not), currently *Prunus avium*, *Pseudotsuga menziesii*, *Liquidambar styraciflua*, *Liriodendron tulipifera* and *Salix babylonica*. A tree stays schematic, also with the icon pressed, when:
+Only the species with a model (the species names that the site groups with them count too; the genus alone does not), currently *Prunus avium*, *Pseudotsuga menziesii*, *Liquidambar styraciflua*, *Liriodendron tulipifera*, *Salix babylonica*, *Malus domestica* and *Platanus occidentalis*. A tree stays schematic, also with the icon pressed, when:
 
 * it has no `height` (side view) or no circumference (trunk seen from above)
 * the height is outside 2–120 m, or the crown diameter outside 0.1–4 times the height

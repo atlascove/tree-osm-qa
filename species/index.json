@@ -40,6 +40,7 @@
   "pinus nigra": "pinus-nigra",
   "pinus pinea": "pinus-pinea",
   "pinus sylvestris": "pinus-sylvestris",
+  "platanus occidentalis": "platanus-occidentalis",
   "platanus orientalis": "platanus-orientalis",
   "platanus × hispanica": "platanus-x-hispanica",
   "populus alba": "populus-alba",
@@ -506,6 +507,17 @@
    "lt": "needleleaved",
    "lc": "evergreen",
    "img": "Skuleskogen_pine.jpg"
+  },
+  {
+   "name": "Platanus occidentalis",
+   "slug": "platanus-occidentalis",
+   "it": "Platano occidentale",
+   "en": "American sycamore",
+   "n": 1966,
+   "mon": 21,
+   "lt": "broadleaved",
+   "lc": "deciduous",
+   "img": "Pawling_Sycamore,_Valley_Forge_National_Historic_Park,_Pennsylvania_June_2024.jpg"
   },
   {
    "name": "Platanus orientalis",

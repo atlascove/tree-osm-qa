@@ -6,6 +6,8 @@
     "Pseudotsuga menziesii": "douglasFir",
     "Liquidambar styraciflua": "sweetgum",
     "Liriodendron tulipifera": "tulipPoplar",
-    "Salix babylonica": "weepingWillow"
+    "Salix babylonica": "weepingWillow",
+    "Malus domestica": "apple",
+    "Platanus occidentalis": "americanSycamore"
   }
 }
