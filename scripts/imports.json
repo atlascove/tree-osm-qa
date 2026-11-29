@@ -11,6 +11,7 @@
     "Ville de Bordeaux - 09/2012"
   ],
   "documented": {
-    "bcc_dec_2016": "https://wiki.openstreetmap.org/wiki/Birmingham_City_Council_trees_data"
+    "bcc_dec_2016": "https://wiki.openstreetmap.org/wiki/Birmingham_City_Council_trees_data",
+    "OGD Vienna": "https://wiki.openstreetmap.org/wiki/Austria/Import_OGD_Baumkataster_Wien"
   }
 }
