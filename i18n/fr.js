@@ -39,12 +39,16 @@ window.DENDROSM_I18N = {
     legend: "Légende", legMonument: "Arbre monumental", legSacred: "Arbre sacré", legLandmark: "Landmark", legIssues: "Avec problèmes",
     legMonSacred: "Monumental et sacré", legMasaf: "Liste MASAF", legToggle: "Cliquez pour afficher ou masquer",
     legTrunk: "Tronc", legTrunkEst: "Tronc estimé", legStump: "Souche", legRow: "Alignement",
+    // TODO check "legFruit": the English text changed and is now: "Flowers and fruits (seasonal)"
     legStems: "Plusieurs troncs", legIvy: "Couvert de lierre", legFruit: "Fruits (saisonniers)", legXmas: "Sapin de Noël", legMart: "Martenitsa",
     legColors: "Couleurs des espèces (activées)", legColorsOff: "Couleurs des espèces (désactivées)",
     legSeasons: "Caducifolié (saisons)",
     legSeasonsToggle: "Cliquez pour désactiver ou réactiver les saisons (désactivées, les caducifoliés ont des feuilles toute l'année)",
     legColorsToggle: "Cliquez pour désactiver ou réactiver les couleurs des espèces (désactivées, les houppiers prennent la couleur du cycle foliaire)",
+    // TODO check "legFruitAlways": the English text changed and is now: "Flowers and fruits (always)"
+    // TODO check "legFruitOff": the English text changed and is now: "Flowers and fruits (hidden)"
     legFruitAlways: "Fruits (toujours)", legFruitOff: "Fruits (masqués)",
+    // TODO check "legFruitToggle": the English text changed and is now: "Click to switch: flowers and fruits only in their season, always, or hidden"
     legFruitToggle: "Cliquez pour changer : fruits seulement pendant leur saison, toujours, ou masqués",
     legTips: {
       legMonument: "denotation=natural_monument ou monument=tree, ou membre d'une relation avec ref:masaf (ensemble homogène de la liste MASAF)",
@@ -61,6 +65,7 @@ window.DENDROSM_I18N = {
       legTrunkEst: "Estimé d'après height ou diameter_crown",
       legStems: "multi_stemmed=*",
       legIvy: "ivyclad=yes",
+      // TODO check "legTips/legFruit": the English text changed and is now: "Fruits: species=Malus domestica · Juglans regia · Citrus limon · Citrus sinensis · Citrus × aurantium · Olea europaea · Diospyros kaki. Flowers: 22 species with showy flowers (Aesculus, Cercis siliquastrum, Prunus avium, Jacaranda mimosifolia…), with the colour of flower:colour if present"
       legFruit: "species=Malus domestica · Juglans regia · Citrus limon · Citrus sinensis · Citrus × aurantium · Olea europaea · Diospyros kaki",
       legStump: "natural=tree_stump",
       legRow: "natural=tree_row sans arbres cartographiés parmi ses nœuds : arbres dessinés le long de la ligne, un tous les 7 m environ, avec le leaf_type et le leaf_cycle de l'alignement ou estimés d'après l'espèce. Ce ne sont pas des arbres d'OpenStreetMap : ils ne sont pas comptés et on ne peut pas les ouvrir (à partir du zoom 16)",
@@ -110,6 +115,7 @@ window.DENDROSM_I18N = {
         height: k => `${k("height")} : en mètres, du sol au point le plus haut du houppier (ex. height=12). Se mesure avec un hypsomètre, un clinomètre ou un télémètre laser.`,
         circumference: k => `${k("circumference")} : circonférence du tronc en mètres, mesurée à 1,30 m du sol avec un mètre ruban (ex. circumference=2.4). Un arbre avec ${k("diameter")} compte aussi.`,
         diameter_crown: k => `${k("diameter_crown")} : diamètre du houppier en mètres (ex. diameter_crown=8). Se mesure au sol, d'un bord à l'autre du houppier en passant par le tronc.`,
+        // TODO check "cp/tips/photo": the English text changed and is now: k => `A photo of the tree: ${k("wikimedia_commons")} (File:… or Category:…), ${k("panoramax")}, image:fotoshi=* (or fotoshi=*) or ${k("image")}. The photo (P18) of the Wikidata item of ${k("wikidata")} counts too, and an iNaturalist photo with an open licence (CC0, CC BY or CC BY-SA) of an observation in ref:inaturalist.org=* or linked to the tree on iNaturalist.`
         photo: k => `Une photo de l'arbre : ${k("wikimedia_commons")} (File:… ou Category:…), ${k("panoramax")}, image:fotoshi=* ou ${k("image")}. La photo (P18) de l'élément Wikidata de ${k("wikidata")} compte aussi.` } },
     rec: "Arbres de record",
     rc: { names: { height: "Le plus haut", trunk: "Tronc le plus épais", slender: "Le plus élancé", stocky: "Le plus trapu", crown: "Houppier le plus large", oldest: "Le plus vieux", elevation: "Altitude la plus haute", isolated: "Le plus isolé" },
@@ -676,7 +682,7 @@ window.DENDROSM_I18N = {
     // TODO translate
     "cmp/st/planNote": "Scale drawing seen from above, side by side.",
     // TODO translate
-    "why/photo_shared": "The same photo (Commons file in wikimedia_commons or image, address in image, mapillary, panoramax or image:fotoshi) is also on another tree or tree stump of the region, more than 500 m from this one. A photo can show several nearby trees, such as a row: under 500 m it is not reported.",
+    "why/photo_shared": "The same photo (Commons file in wikimedia_commons or image, address in image, mapillary, panoramax, image:fotoshi or fotoshi) is also on another tree or tree stump of the region, more than 500 m from this one. A photo can show several nearby trees, such as a row: under 500 m it is not reported.",
     // TODO translate
     "why/ref_shared": "The same item of wikidata=* (which indicates the single tree) or the same observation of ref:inaturalist.org is also on another tree or tree stump of the region, more than 500 m from this one. Items that are a taxon already have their own error and are not compared.",
     // TODO translate
@@ -692,4 +698,36 @@ window.DENDROSM_I18N = {
     // ---- Added in English on 2026-11-29 by scripts/i18n_missing.py: replace the English text with the translation ----
     // TODO translate
     "hint/synonymSsp": (n, b, s) => `${n} is a synonym of ${s}: species=${b} + taxon:subspecies=${s}`,
+
+    // ---- Added in English on 2026-11-29 by scripts/i18n_missing.py: replace the English text with the translation ----
+    // TODO translate
+    "keysBtn": "Keyboard shortcuts (? key)",
+    // TODO translate
+    "keysTitle": "Keyboard shortcuts",
+    // TODO translate
+    "keyZ": "With a card open: centres the map on the tree; pressed again, goes back to the view from before",
+    // TODO translate
+    "keyC": "With a card open: trunk comparison, if the tree has it",
+    // TODO translate
+    "keyB": "OpenStreetMap or grayscale background",
+    // TODO translate
+    "keyD": "The card of a random tree with errors",
+    // TODO translate
+    "keyJ": "With a region open, from zoom 17: passes to JOSM the fixes of the trees in view (up to 25)",
+    // TODO translate
+    "keyE": "Expert mode: rings the trees in view with a hint and no errors; J works from zoom 10 with up to 100 trees",
+    // TODO translate
+    "keyEnter": "On a row of the legend or of the records, on ♂ / ♀ and on the photos: opens or highlights it",
+    // TODO translate
+    "keyEsc": "Closes a pop-up or a window",
+    // TODO translate
+    "keyMove": "Moves the map and zooms in and out",
+    // TODO translate
+    "keyNote": "The keys do nothing while typing in a field.",
+    // TODO translate
+    "issueOpts/lang_name_caps": "Name in a language in all caps",
+    // TODO translate
+    "why/lang_name_caps": "Common names follow the capitalisation of the language, usually only the initial.",
+    // TODO translate
+    "issue/lang_name_caps": kv => `${kv} is all in capital letters`,
 };

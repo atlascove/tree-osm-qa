@@ -1754,6 +1754,7 @@ def photo_shared_cases(build, has):
                 at(9225, 0, tree(**{"ref:inaturalist.org": "12345"})),
                 at(9226, 0.01, tree(**{"ref:inaturalist.org": "777;12345"})),
                 at(9227, 0, tree(wikidata="Q999902")), at(9228, 0.003, tree(wikidata="Q999902"))])
+    ff = build([at(9214, 0, tree(fotoshi="xyz")), at(9215, 0.01, tree(image__fotoshi="xyz"))])
     saved, ft.PHOTO_SHARED_LIST = ft.PHOTO_SHARED_LIST, 1
     try:
         fb_cap = build([at(9209, 0, tree(image__fotoshi="abc")), at(9210, 0.01, tree(image__fotoshi="abc")),
@@ -1772,6 +1773,8 @@ def photo_shared_cases(build, has):
             ("photo_shared: non entro 500 m (filare)", not has(fb[9212], "photo_shared") and not has(fb[9213], "photo_shared")),
             ("photo_shared: elenco limitato ai più lontani, gli altri contati",
              fb_cap[9209].get("phs") == "2|9211:2780|image:fotoshi=abc" and fb_cap[9210].get("phs") == "2|9211:1668|image:fotoshi=abc"),
+            ("photo_shared: fotoshi=* vale come image:fotoshi=*",
+             ff[9214].get("phs") == "1|9215:1112|fotoshi=xyz" and ff[9215].get("phs") == "1|9214:1112|image:fotoshi=xyz"),
             ("ref_shared: stesso wikidata, anche su un ceppo", fr[9221].get("rsh") == "1|9222:1112|wikidata=Q999901"
              and fr[9222].get("rsh") == "1|9221:1112|wikidata=Q999901" and not has(fr[9221], "photo_shared")),
             ("ref_shared: non per un elemento che è un taxon", not has(fr[9223], "ref_shared") and not has(fr[9224], "ref_shared")),

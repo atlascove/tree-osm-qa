@@ -436,7 +436,7 @@ if (WORLD) document.body.classList.add("world");
 // LANGS_READY: le lingue con il link in alto, scelte dalla lingua del browser o dalla scelta salvata: italiano, inglese e
 // quelle con almeno LANG_MIN % di frasi tradotte, tranne LANGS_HIDDEN (es. in attesa di rilettura). Le altre si
 // vedono solo con #lang=fr nell'indirizzo, per chi traduce.
-const LANG_DONE = { fr: 97 };
+const LANG_DONE = { fr: 95 };
 const LANG_MIN = 70, LANGS_HIDDEN = ["fr"];
 const LANGS = ["it", "en", ...Object.keys(LANG_DONE)];
 const LANGS_READY = ["it", "en", ...Object.keys(LANG_DONE).filter(l => LANG_DONE[l] >= LANG_MIN && !LANGS_HIDDEN.includes(l))];
@@ -616,7 +616,7 @@ const I18N = {
         height: k => `${k("height")}: in metri, dal suolo al punto più alto della chioma (es. height=12). Si misura con un ipsometro, un clinometro o un telemetro laser.`,
         circumference: k => `${k("circumference")}: circonferenza del tronco in metri, misurata a 1,30 m da terra con un metro a nastro (es. circumference=2.4). Conta anche un albero con ${k("diameter")}.`,
         diameter_crown: k => `${k("diameter_crown")}: diametro della chioma in metri (es. diameter_crown=8). Si misura a terra, da un bordo all'altro della chioma passando per il tronco.`,
-        photo: k => `Una foto dell'albero: ${k("wikimedia_commons")} (File:… o Category:…), ${k("panoramax")}, image:fotoshi=* o ${k("image")}. Conta anche la foto (P18) dell'elemento Wikidata di ${k("wikidata")}, e una foto di iNaturalist con licenza aperta (CC0, CC BY o CC BY-SA) di un'osservazione in ref:inaturalist.org=* o collegata all'albero su iNaturalist.` } },
+        photo: k => `Una foto dell'albero: ${k("wikimedia_commons")} (File:… o Category:…), ${k("panoramax")}, image:fotoshi=* (o fotoshi=*) o ${k("image")}. Conta anche la foto (P18) dell'elemento Wikidata di ${k("wikidata")}, e una foto di iNaturalist con licenza aperta (CC0, CC BY o CC BY-SA) di un'osservazione in ref:inaturalist.org=* o collegata all'albero su iNaturalist.` } },
     // scheda Alberi da record (issue #15). how: come si calcola ogni primato (al passaggio del mouse sul nome)
     rec: "Alberi da record",
     rc: { names: { height: "Più alto", trunk: "Tronco più spesso", slender: "Più slanciato", stocky: "Più tozzo", crown: "Chioma più larga", oldest: "Più vecchio", elevation: "Quota più alta", isolated: "Più isolato" },
@@ -1022,7 +1022,7 @@ const I18N = {
       website_wikipedia: "website=* o url=* con l'indirizzo di una voce di Wikipedia: per le voci c'è il tag wikipedia=*, che indica la voce del singolo albero.",
       broken_link: "Segnalati: pagine 404 o 410, siti che non esistono più e file assenti su Commons. Non sono segnalati 403, 429, errori del server e timeout, che spesso sono blocchi verso i programmi automatici.",
       commons_far: "Le coordinate del file di Commons collegato (wikimedia_commons o image) distano più di 500 m dall'albero. Si usa la posizione del soggetto se il file la indica, altrimenti la posizione di scatto.",
-      photo_shared: "La stessa foto (file di Commons in wikimedia_commons o image, indirizzo in image, mapillary, panoramax o image:fotoshi) è anche su un altro albero o ceppo della regione, a più di 500 m da questo. Una foto può mostrare più alberi vicini, come un filare: sotto i 500 m non è segnalata.",
+      photo_shared: "La stessa foto (file di Commons in wikimedia_commons o image, indirizzo in image, mapillary, panoramax, image:fotoshi o fotoshi) è anche su un altro albero o ceppo della regione, a più di 500 m da questo. Una foto può mostrare più alberi vicini, come un filare: sotto i 500 m non è segnalata.",
       ref_shared: "Lo stesso elemento di wikidata=* (che indica il singolo albero) o la stessa osservazione di ref:inaturalist.org è anche su un altro albero o ceppo della regione, a più di 500 m da questo. Gli elementi che sono un taxon hanno già il loro errore e non sono confrontati.",
       monument_denotation: "ref:masaf, ref:rami, ref:monumentaltrees, ref:CRFOP, ref:gid, ref:usop, heritage:operator=icnf o anf, le schede di monumentaltrees.com e gli elementi Wikidata con l'id di monumentaltrees.com (P9704) o istanza di pianta monumentale (Q811534) o con una tutela (P1435) indicano un albero monumentale, che in OSM ha denotation=natural_monument. È segnalato anche monument=tree senza denotation=natural_monument, da solo o con un'altra fonte. Sui ceppi ref:CRFOP e ref:gid non sono segnalati.",
       register_country: "Tag dei registri nazionali degli alberi monumentali: ref:masaf, masaf:criteria e ref:rami (Italia), ref:icnf e heritage:operator=icnf (Portogallo), heritage:operator=anf (Lussemburgo), ref:CRFOP e ref:gid (Polonia), ref:usop (Cechia). Segnalati sugli alberi delle regioni di altre nazioni.",
@@ -1352,7 +1352,7 @@ const I18N = {
         height: k => `${k("height")}: in metres, from the ground to the highest point of the crown (e.g. height=12). It is measured with a hypsometer, a clinometer or a laser rangefinder.`,
         circumference: k => `${k("circumference")}: trunk circumference in metres, measured 1.30 m above the ground with a tape measure (e.g. circumference=2.4). A tree with ${k("diameter")} counts too.`,
         diameter_crown: k => `${k("diameter_crown")}: crown diameter in metres (e.g. diameter_crown=8). It is measured on the ground, from one edge of the crown to the other through the trunk.`,
-        photo: k => `A photo of the tree: ${k("wikimedia_commons")} (File:… or Category:…), ${k("panoramax")}, image:fotoshi=* or ${k("image")}. The photo (P18) of the Wikidata item of ${k("wikidata")} counts too, and an iNaturalist photo with an open licence (CC0, CC BY or CC BY-SA) of an observation in ref:inaturalist.org=* or linked to the tree on iNaturalist.` } },
+        photo: k => `A photo of the tree: ${k("wikimedia_commons")} (File:… or Category:…), ${k("panoramax")}, image:fotoshi=* (or fotoshi=*) or ${k("image")}. The photo (P18) of the Wikidata item of ${k("wikidata")} counts too, and an iNaturalist photo with an open licence (CC0, CC BY or CC BY-SA) of an observation in ref:inaturalist.org=* or linked to the tree on iNaturalist.` } },
     rec: "Record trees",
     rc: { names: { height: "Tallest", trunk: "Thickest trunk", slender: "Most slender", stocky: "Stockiest", crown: "Widest crown", oldest: "Oldest", elevation: "Highest elevation", isolated: "Most isolated" },
       how: { height: "The highest value of height=*.",
@@ -1725,7 +1725,7 @@ const I18N = {
       website_wikipedia: "website=* or url=* with the address of a Wikipedia article: articles have their own tag, wikipedia=*, which gives the article about the single tree.",
       broken_link: "Reported: 404 or 410 pages, sites that no longer exist and files missing on Commons. 403, 429, server errors and timeouts are not reported, as they are often blocks against automated tools.",
       commons_far: "The coordinates of the linked Commons file (wikimedia_commons or image) are more than 500 m from the tree. The object location is used if the file gives one, otherwise the camera location.",
-      photo_shared: "The same photo (Commons file in wikimedia_commons or image, address in image, mapillary, panoramax or image:fotoshi) is also on another tree or tree stump of the region, more than 500 m from this one. A photo can show several nearby trees, such as a row: under 500 m it is not reported.",
+      photo_shared: "The same photo (Commons file in wikimedia_commons or image, address in image, mapillary, panoramax, image:fotoshi or fotoshi) is also on another tree or tree stump of the region, more than 500 m from this one. A photo can show several nearby trees, such as a row: under 500 m it is not reported.",
       ref_shared: "The same item of wikidata=* (which indicates the single tree) or the same observation of ref:inaturalist.org is also on another tree or tree stump of the region, more than 500 m from this one. Items that are a taxon already have their own error and are not compared.",
       monument_denotation: "ref:masaf, ref:rami, ref:monumentaltrees, ref:CRFOP, ref:gid, ref:usop, heritage:operator=icnf or anf, monumentaltrees.com pages and Wikidata items with a monumentaltrees.com ID (P9704) or instance of monumental tree (Q811534) or with a heritage designation (P1435) indicate a monumental tree, which in OSM has denotation=natural_monument. monument=tree without denotation=natural_monument is reported too, alone or with another source. On tree stumps ref:CRFOP and ref:gid are not reported.",
       register_country: "Tags of the national registers of monumental trees: ref:masaf, masaf:criteria and ref:rami (Italy), ref:icnf and heritage:operator=icnf (Portugal), heritage:operator=anf (Luxembourg), ref:CRFOP and ref:gid (Poland), ref:usop (Czechia). Reported on trees of regions in other countries.",
@@ -3577,7 +3577,7 @@ map.on("load", async () => {
   // eachInView, lo stesso del conteggio «Alberi in vista» (zoom e filtri dei menu). Per ogni voce: has(p) dice se
   // l'albero ha il dato, miss è il filtro di MapLibre degli alberi a cui manca (per evidenziarli sulla mappa).
   // La circonferenza conta anche con diameter=*, da cui la mappa ricava il tronco. La foto: le stesse fonti di
-  // has_photo in fetch_world.py (wikimedia_commons, panoramax, image:fotoshi, image con un indirizzo o File:…, wd_img,
+  // has_photo in fetch_world.py (wikimedia_commons, panoramax, image:fotoshi o fotoshi, image con un indirizzo o File:…, wd_img,
   // la foto di iNaturalist solo con una licenza aperta: inat_lic in INAT_OPEN).
   // punto dentro un Polygon o MultiPolygon GeoJSON (ray casting; i buchi interni escludono)
   const inRing = ([x, y], ring) => {
@@ -3606,9 +3606,9 @@ map.on("load", async () => {
     height: { has: hasTag("height"), miss: noTag("height") },
     circumference: { has: p => hasTag("circumference")(p) || hasTag("diameter")(p), miss: ["all", noTag("circumference"), noTag("diameter")] },
     diameter_crown: { has: hasTag("diameter_crown"), miss: noTag("diameter_crown") },
-    photo: { has: p => !!(p.wikimedia_commons || p.panoramax || p["image:fotoshi"] || p.wd_img || INAT_OPEN.includes(p.inat_lic)
+    photo: { has: p => !!(p.wikimedia_commons || p.panoramax || p["image:fotoshi"] || p.fotoshi || p.wd_img || INAT_OPEN.includes(p.inat_lic)
         || /^(https?:\/\/|File:)/.test(p.image || "")),
-      miss: ["all", noTag("wikimedia_commons"), noTag("panoramax"), noTag("image:fotoshi"), noTag("wd_img"),
+      miss: ["all", noTag("wikimedia_commons"), noTag("panoramax"), noTag("image:fotoshi"), noTag("fotoshi"), noTag("wd_img"),
         ["!", ["in", ["to-string", ["coalesce", ["get", "inat_lic"], ""]], ["literal", INAT_OPEN]]],
         ["!=", ["slice", ["to-string", ["coalesce", ["get", "image"], ""]], 0, 4], "http"],
         ["!=", ["slice", ["to-string", ["coalesce", ["get", "image"], ""]], 0, 5], "File:"]] },
@@ -5660,7 +5660,11 @@ function recognitions(p) {
 const panoramaxIds = p => String(p.panoramax || "").split(";").filter(x => /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(x));
 
 const commonsFile = name => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(name) + "?width=400";
-const fotoshiId = p => /^[A-Za-z0-9_-]{10,}$/.test(String(p["image:fotoshi"] || "").trim()) ? p["image:fotoshi"].trim() : null;
+// foto di Fotoshi: image:fotoshi=*, se no fotoshi=* (come fotoshi_tag in fetch_trees.py)
+const fotoshiId = p => {
+  const v = String(p["image:fotoshi"] || p.fotoshi || "").trim();
+  return /^[A-Za-z0-9_-]{10,}$/.test(v) ? v : null;
+};
 
 // Immagine della scheda, in ordine: wikimedia_commons=File:…, panoramax, image:fotoshi, image (anche link a Commons),
 // immagine dell'elemento Wikidata (wd_img, P18, da fetch_trees.py; d'inverno la veduta invernale wd_img_w, P5252, se

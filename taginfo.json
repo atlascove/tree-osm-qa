@@ -158,6 +158,7 @@
     {"key": "panoramax", "object_types": ["node"], "description": "Used for QA checks, the info panel and statistics."},
     {"key": "image", "object_types": ["node"], "description": "Used for QA checks, hints, the info panel and statistics."},
     {"key": "image:fotoshi", "object_types": ["node"], "description": "Used for QA checks, the info panel and statistics."},
+    {"key": "fotoshi", "object_types": ["node"], "description": "Same use as image:fotoshi."},
     {"key": "tree", "object_types": ["node"], "description": "Used for QA checks."},
     {"key": "type", "object_types": ["node"], "description": "Used for QA checks."},
     {"key": "source", "object_types": ["node"], "description": "Used for hints."},

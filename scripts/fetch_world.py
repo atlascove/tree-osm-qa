@@ -67,10 +67,10 @@ BAD_HEIGHT = {"height", "height_species", "number_invalid", "comma", "too_slende
 
 def has_photo(p):
     """Vero se la scheda dell'albero mostra una foto: le stesse fonti di imageInfo in index.html (wikimedia_commons,
-    panoramax, image:fotoshi, image con un indirizzo o con un file di Commons (File:…), immagine dell'elemento
+    panoramax, image:fotoshi o fotoshi, image con un indirizzo o con un file di Commons (File:…), immagine dell'elemento
     Wikidata), più la foto di iNaturalist solo con una licenza aperta (inat_lic in INAT_OPEN), come «Foto» in
     Completezza."""
-    return bool(p.get("wikimedia_commons") or ft.panoramax_ids(p) or p.get("image:fotoshi")
+    return bool(p.get("wikimedia_commons") or ft.panoramax_ids(p) or ft.fotoshi_tag(p)[0]
                 or str(p.get("image", "")).startswith(("http://", "https://", "File:")) or p.get("wd_img")
                 or p.get("inat_lic") in ft.INAT_OPEN)
 

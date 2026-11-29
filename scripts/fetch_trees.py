@@ -1420,12 +1420,22 @@ FOTOSHI_FILE = DATA / "fotoshi.json"
 FOTOSHI = load_json(FOTOSHI_FILE)
 FOTOSHI_ID = re.compile(r"^[A-Za-z0-9_-]{10,}$")
 FOTOSHI_CREDIT = re.compile(r"Photo by\s+([^·<\"]+?)\s*·\s*([^<\"]+?)\s*\"")
+# chiavi della foto di Fotoshi, nell'ordine in cui valgono: fotoshi=* vale come image:fotoshi=* (fotoshiId in index.html)
+FOTOSHI_KEYS = ("image:fotoshi", "fotoshi")
+
+
+def fotoshi_tag(t):
+    """(chiave, valore) della foto di Fotoshi dell'albero (image:fotoshi=*, se no fotoshi=*), o (None, "")."""
+    for k in FOTOSHI_KEYS:
+        if v := str(t.get(k, "")).strip():
+            return k, v
+    return None, ""
 
 
 def update_fotoshi_cache(elements):
     """Legge autore e licenza delle foto di Fotoshi non ancora in cache; aggiorna e salva data/fotoshi.json."""
-    ids = sorted({t["image:fotoshi"].strip() for t in (el.get("tags", {}) for el in elements)
-                  if FOTOSHI_ID.match(t.get("image:fotoshi", "").strip())} - FOTOSHI.keys())
+    ids = sorted({v for v in (fotoshi_tag(el.get("tags", {}))[1] for el in elements)
+                  if FOTOSHI_ID.match(v)} - FOTOSHI.keys())
     for pid in ids:
         try:
             r = requests.get(f"https://fotoshi.com/photo/{pid}", headers=HEADERS, timeout=30)
@@ -3471,7 +3481,7 @@ KNOWN_KEYS = ("natural", "species", "genus", "taxon", "leaf_type", "leaf_cycle",
               "genus:wikipedia", "taxon:wikidata", "taxon:wikipedia", "ref:masaf", "masaf:criteria", "ref:rami",
               "ref:monumentaltrees", "heritage:operator", "panoramax", "website", "multi_stemmed", "sex",
               "sacred_tree", "religion", "operator", "source", "description", "check_date", "survey:date",
-              "source:date", "protected", "image:fotoshi", "ref:zapis", "ref:icnf", "ref:CRFOP", "ref:gid", "ref:usop",
+              "source:date", "protected", "image:fotoshi", "fotoshi", "ref:zapis", "ref:icnf", "ref:CRFOP", "ref:gid", "ref:usop",
               "ref:TROBI", "division:champion", "champion", "monument", "ref:baumkunde", "ref:mbreg",
               "ref:inaturalist.org")
 KNOWN_KEY_SET = set(KNOWN_KEYS)
@@ -4031,7 +4041,7 @@ KEEP = ["name", "species", "genus", "taxon", "taxon:subspecies", "taxon:variety"
         "taxon:variety:wikidata", "taxon:cultivar:wikidata",
         "denotation", "leaf_type", "leaf_cycle", "circumference", "height",
         "diameter_crown", "image", "wikimedia_commons", "wikidata", "start_date", "planted_date",
-        "ref:masaf", "masaf:criteria", "ref:rami", "website", "url", "diameter", "image:fotoshi", "ref:zapis", "sacred_tree", "religion", "multi_stemmed",
+        "ref:masaf", "masaf:criteria", "ref:rami", "website", "url", "diameter", "image:fotoshi", "fotoshi", "ref:zapis", "sacred_tree", "religion", "multi_stemmed",
         "heritage:operator", "ref:icnf", "ref:CRFOP", "ref:gid", "ref:usop", "sex",
         # Tree Register of Britain and Ireland e champion trees: riga ★ nella scheda (recognitions in index.html).
         # ref:trobi non è sulla wiki ma ha circa 50 usi: vale come ref:TROBI
@@ -4279,7 +4289,7 @@ def to_feature(el, fast=True):
             p["wd_img_w"] = wd_img_w
     if (gl := gphotos_link(t)) and (gi := GPHOTOS.get(gl, {}).get("i")):   # foto di Google Foto (gphotos.json)
         p["gp_img"] = gi
-    if (fs := FOTOSHI.get(t.get("image:fotoshi", "").strip())) and fs.get("author"):   # crediti della foto
+    if (fs := FOTOSHI.get(fotoshi_tag(t)[1])) and fs.get("author"):   # crediti della foto
         p["fs_author"], p["fs_license"] = fs["author"], fs.get("license", "")
     p.update(inat_props(t, el["id"]))   # osservazioni e foto di iNaturalist (inaturalist.json)
     iss, props = checks(t, [el["lon"], el["lat"]], el["id"])
@@ -4435,8 +4445,8 @@ PHOTO_SHARED_LIST = 10   # altri alberi scritti nella scheda per ogni foto (i pi
 def photo_keys(t):
     """[(chiave di confronto, tag dell'albero)] delle foto collegate: file di Commons (gli stessi di
     commons_photo_files; trattini bassi e prima lettera del nome non contano), altri indirizzi in image=* (senza http(s)://, www. e la / finale), foto di Mapillary
-    (mapillary=*, o la pagina della foto in image=*), Panoramax (panoramax_ids) e Fotoshi (image:fotoshi=*)."""
-    if not ({"image", "wikimedia_commons", "mapillary", "panoramax", "image:fotoshi"} & t.keys()):
+    (mapillary=*, o la pagina della foto in image=*), Panoramax (panoramax_ids) e Fotoshi (image:fotoshi=* o fotoshi=*)."""
+    if not ({"image", "wikimedia_commons", "mapillary", "panoramax", *FOTOSHI_KEYS} & t.keys()):
         return []
     cm = lambda name: "c:" + (n := name.replace("_", " ").strip())[:1].upper() + n[1:]   # come in commons_photo_files
     out = [(cm(f[5:]), "wikimedia_commons=" + f) for f in commons_files(t)]
@@ -4456,8 +4466,9 @@ def photo_keys(t):
             m = MAPILLARY_PAGE.match(v)
             out.append(("m:" + ((m.group(1) or m.group(2)) if m else v), "mapillary=" + v))
     out += [("p:" + i, "panoramax=" + i) for i in panoramax_ids(t)]
-    if fs := str(t.get("image:fotoshi", "")).strip():
-        out.append(("f:" + fs, "image:fotoshi=" + fs))
+    for k in FOTOSHI_KEYS:
+        if fs := str(t.get(k, "")).strip():
+            out.append(("f:" + fs, f"{k}={fs}"))
     seen = set()   # una riga per foto: vale il primo tag che la collega
     return [(k, tag) for k, tag in out if not (k in seen or seen.add(k))]
 
