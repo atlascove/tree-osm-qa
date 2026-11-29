@@ -4829,7 +4829,10 @@ map.on("load", async () => {
     // velo sopra tutti i livelli degli alberi (aggiunti prima di questo punto), poi linee, alberi della specie, osservazioni
     map.addSource("inat-veil", { type: "geojson", data: fc([{ type: "Feature", properties: {},
       geometry: { type: "Polygon", coordinates: [[[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]]] } }]) });
-    map.addLayer({ id: "inat-veil", type: "fill", source: "inat-veil", paint: { "fill-color": "#ffffff", "fill-opacity": 0.6 } });
+    // il velo solo dove servono gli alberi schiariti: con una regione aperta e da ALL_Z (zoom 10, tutti gli alberi);
+    // nella vista d'insieme coprirebbe nazioni e regioni
+    map.addLayer({ id: "inat-veil", type: "fill", source: "inat-veil", minzoom: ALL_Z, layout: { visibility: "none" },
+      paint: { "fill-color": "#ffffff", "fill-opacity": 0.6 } });
     for (const s of ["inat-links", "inat-trees", "inat-obs"]) map.addSource(s, { type: "geojson", data: EMPTY });
     map.addLayer({ id: "inat-links", type: "line", source: "inat-links",
       paint: { "line-color": "#ef6c00", "line-width": 1.5, "line-dasharray": [2, 2] } });
@@ -4858,6 +4861,7 @@ map.on("load", async () => {
     };
     const load = async () => {
       const changed = refreshTrees(), z = map.getZoom();
+      map.setLayoutProperty("inat-veil", "visibility", current ? "visible" : "none");
       const open = current && boundaries ? boundaries.features.find(f => f.properties.key === current) : null;
       if (!current || z < INAT_Z) {
         obs = []; lastKey = ""; seq++;
