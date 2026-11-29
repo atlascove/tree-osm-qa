@@ -2,6 +2,11 @@ name: Update reference lists
 
 on:
   workflow_dispatch:
+    inputs:
+      seedthree:
+        description: "Also check the SeedThree species"
+        type: boolean
+        default: false
   # una volta al mese, da sola, solo il controllo delle specie di SeedThree (le liste si aggiornano solo a mano)
   schedule:
     - cron: "17 5 1 * *"
@@ -30,8 +35,9 @@ jobs:
           git diff --cached --quiet || (git commit -m "Update reference lists" && git pull --rebase && git push)
       # specie dei modelli di SeedThree (versione più recente su GitHub) con alberi nei dati ma senza disegni
       # dettagliati, e se c'è una versione più recente di quella usata: solo nel riepilogo, non cambia nulla
+      # a mano solo con la casella «seedthree»; da sola (schedule) sempre
       - name: Check the SeedThree species
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && (github.event_name == 'schedule' || inputs.seedthree) }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
           PYTHONUNBUFFERED: "1"
