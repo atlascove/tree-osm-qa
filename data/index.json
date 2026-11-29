@@ -262,13 +262,13 @@
    "updated": "2026-11-27T00:37:16Z"
   },
   "cile": {
-   "count": 231998,
-   "errors": 4873,
+   "count": 232061,
+   "errors": 4711,
    "name": "Cile",
-   "osm_base": "2026-11-28T13:34:32Z",
-   "sha1": "1bc0e68790f8f0e64cba5c6d2722fad87fefc736",
-   "tried": "2026-11-28",
-   "updated": "2026-11-28T13:36:51Z"
+   "osm_base": "2026-11-29T21:45:51Z",
+   "sha1": "c1f08150ecdc1863916daa1eaaf5fce6d9a5482a",
+   "tried": "2026-11-29",
+   "updated": "2026-11-29T21:49:11Z"
   },
   "comunita-di-madrid": {
    "count": 149040,
