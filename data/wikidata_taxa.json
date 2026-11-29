@@ -102,6 +102,11 @@
 ],
 "taxon": true
 },
+"Q101073520": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q101680": {
 "alias": {
 "en": [
@@ -236,6 +241,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q1026300": {
+"en": "Calbitz",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q1028577": {
 "alias": {
@@ -581,6 +592,25 @@
 ],
 "taxon": true
 },
+"Q1046948": {
+"en": "percent-encoding",
+"it": "Codifica URL",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q104812219": {
+"en": "Natural monument Hannover Kapellenbrink 10",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q104813259": {
+"en": "Natural monument Hannover Kapellenbrink 22",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q104819": {
 "alias": {
 "en": [
@@ -621,6 +651,12 @@
 ],
 "taxon": true
 },
+"Q104919716": {
+"en": "Natural monument Hannover Groß-Bucholzer Kirchweg 66",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q10497720": {
 "alias": {
 "en": [],
@@ -636,12 +672,29 @@
 ],
 "taxon": true
 },
+"Q10498456": {
+"en": "Framtidsträdet",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q105021294": {
 "alias": {
 "en": [],
 "it": []
 },
 "en": "Olea europaea",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q105026933": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q105029668": {
+"en": "Natural monuments in Halbe",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -660,6 +713,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q10512329": {
+"en": "Gällstaöeken",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q10527903": {
 "alias": {
@@ -698,6 +757,30 @@
 ],
 "taxon": true
 },
+"Q105626658": {
+"en": "Hochzeitseiche Bothfeld",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q105628249": {
+"en": "Maercheneiche Tiergarten",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q105731025": {
+"en": "Natural monument Quercus robur Misburger Wald ND-H 220",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q105743038": {
+"en": "Natural monument Quercus robur Misburger Wald ND-H 222",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q106094": {
 "alias": {
 "en": [
@@ -724,6 +807,30 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q1061704": {
+"en": "Chandelier Tree",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q106230427": {
+"en": "Naturdenkmal ND-H 258",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q106239131": {
+"en": "Natural monument Quercus robur im Gutspark Bemerode",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q106312121": {
+"en": "Astabuche, Hugobuche",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q106488309": {
 "en": "Takezaki no Katsura",
@@ -783,6 +890,18 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q106612858": {
+"en": "Prangerlinde Großpörthen",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q106676469": {
+"en": "Natural monument Aesculus hippocastanum Limmerstraße",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q10683963": {
 "alias": {
@@ -845,8 +964,28 @@
 ],
 "taxon": true
 },
+"Q106907517": {
+"basionyms": [
+"Cereus nudiflorus"
+],
+"en": "Leptocereus nudiflorus",
+"it": "Leptocereus nudiflorus",
+"names": [
+"Leptocereus nudiflorus"
+],
+"ranks": [
+"Q7432"
+],
+"taxon": true
+},
 "Q106910580": {
 "en": "Yamanokami no Fuji",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q106947313": {
+"en": "Natural monument Tilia Empelder Straße",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -1079,6 +1218,11 @@
 ],
 "taxon": true
 },
+"Q107416848": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q1074201": {
 "alias": {
 "en": [
@@ -1139,6 +1283,12 @@
 ],
 "it": []
 },
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q107485056": {
+"en": "Natural monuments im Landkreis Erlangen-Höchstadt",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -1317,6 +1467,17 @@
 ],
 "taxon": true
 },
+"Q108167614": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q108182655": {
+"en": "Natural monuments in Landkreis Bad Tölz-Wolfratshausen",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q1082365": {
 "alias": {
 "en": [
@@ -1344,6 +1505,11 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q108310668": {
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q108472384": {
 "names": [],
@@ -1426,6 +1592,11 @@
 "Q4886"
 ],
 "taxon": true
+},
+"Q108603268": {
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q10860801": {
 "en": "Jindai Zakura",
@@ -1571,6 +1742,11 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q10882517": {
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q1088271": {
 "alias": {
@@ -1964,6 +2140,11 @@
 ],
 "taxon": true
 },
+"Q110045279": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q11035651": {
 "alias": {
 "en": [],
@@ -2040,6 +2221,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q110653510": {
+"en": "Linden am Augustusweg",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q11066834": {
 "en": "Beethovenův platan",
@@ -2432,6 +2619,12 @@
 "ranks": [],
 "taxon": false
 },
+"Q111497047": {
+"en": "Natural monuments in Landkreis Eichstätt",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q111539323": {
 "alias": {
 "en": [],
@@ -2551,6 +2744,12 @@
 "ranks": [],
 "taxon": false
 },
+"Q112057419": {
+"en": "Waldtraut vom Mühlwald",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q112080442": {
 "en": "Hagurosan Jijisugi",
 "names": [],
@@ -2664,6 +2863,11 @@
 "Q767728"
 ],
 "taxon": true
+},
+"Q113018547": {
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q11302429": {
 "en": "Prunus spachiana 'Komatsu-otome'",
@@ -3153,6 +3357,18 @@
 "ranks": [],
 "taxon": false
 },
+"Q114810": {
+"en": "Neuhaus Oak",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q114840216": {
+"en": "The Tree That Saw It All",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q114854806": {
 "alias": {
 "en": [],
@@ -3442,6 +3658,16 @@
 "ranks": [],
 "taxon": false
 },
+"Q116871846": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q116871956": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q11695784": {
 "names": [],
 "ranks": [],
@@ -3462,6 +3688,24 @@
 "names": [],
 "ranks": [],
 "taxon": false
+},
+"Q11700799": {
+"alias": {
+"en": [],
+"it": []
+},
+"basionyms": [
+"Ceratonia chilensis"
+],
+"en": "Prosopis chilensis",
+"it": "Prosopis chilensis",
+"names": [
+"Prosopis chilensis"
+],
+"ranks": [
+"Q7432"
+],
+"taxon": true
 },
 "Q11706326": {
 "en": "Bystrcká lípa",
@@ -3539,6 +3783,11 @@
 "Q34740"
 ],
 "taxon": true
+},
+"Q118215822": {
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q11823674": {
 "names": [],
@@ -3626,6 +3875,17 @@
 "taxon": false
 },
 "Q11834641": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q118396114": {
+"en": "Eibe Lochmühlenweg Oberwartha",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q118558910": {
 "names": [],
 "ranks": [],
 "taxon": false
@@ -4037,6 +4297,12 @@
 "ranks": [],
 "taxon": false
 },
+"Q12034637": {
+"en": "Tilia of King Matthias Corvinus in Bojnice",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q12034644": {
 "en": "Lípa na Purku",
 "names": [],
@@ -4309,6 +4575,24 @@
 ],
 "taxon": true
 },
+"Q1209904": {
+"en": "Eiche von Berteroda",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q1209907": {
+"en": "Dicke Linde",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q1209920": {
+"en": "Fat Marie",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q1209922": {
 "alias": {
 "en": [],
@@ -4330,8 +4614,25 @@
 ],
 "taxon": true
 },
+"Q12102587": {
+"en": "Dub zvychainyi",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q12102588": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q12102590": {
 "en": "Oak of Stephen the Great in Cobîlea",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q12128910": {
+"en": "Old pear tree",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -4365,6 +4666,11 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q12172931": {
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q121749": {
 "alias": {
@@ -4551,6 +4857,11 @@
 "ranks": [],
 "taxon": false
 },
+"Q123483116": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q12359501": {
 "en": "Arbimäe pine",
 "names": [],
@@ -4670,12 +4981,30 @@
 "ranks": [],
 "taxon": false
 },
+"Q1243983": {
+"en": "Dorfeiche Dötlingen",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q124420664": {
 "names": [],
 "ranks": [],
 "taxon": false
 },
 "Q124420712": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q1244858": {
+"en": "Dorflinde",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q1244865": {
+"en": "Dorflinde Hollenbach",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -4783,6 +5112,11 @@
 ],
 "taxon": true
 },
+"Q1252509": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q125337": {
 "alias": {
 "en": [
@@ -4830,6 +5164,18 @@
 ],
 "taxon": true
 },
+"Q1257472": {
+"en": "Schöne Eiche",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q1257600": {
+"en": "Dreifaltigkeitseiche bei Aschach",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q1259309": {
 "alias": {
 "en": [
@@ -4868,6 +5214,30 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q12601127": {
+"en": "Seoul Jaedong Baeksong",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q12601128": {
+"en": "Seoul Jogyesa Baeksong",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q12606443": {
+"en": "Yangpyeong Yongmunsa Ginkgo Tree",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q12614513": {
+"en": "Jangseong Danjeon-ri Zelkova tree",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q12646464": {
 "en": "Sorbus subg. Sorbus",
@@ -4928,6 +5298,35 @@
 },
 "Q12679491": {
 "en": "Šaravai oak",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q126923526": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q12762198": {
+"en": "Alvinczyho agát",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q12766343": {
+"en": "Ginko on Masarykova street",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q12767911": {
+"en": "Jaseň pri Angeline",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q12778091": {
+"en": "University sophora",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -5093,6 +5492,12 @@
 ],
 "taxon": true
 },
+"Q1284602": {
+"en": "Edignalinde",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q12849297": {
 "alias": {
 "en": [],
@@ -5126,6 +5531,12 @@
 "Q34740"
 ],
 "taxon": true
+},
+"Q1285575": {
+"en": "Giant sequoias near Kölpin",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q128887": {
 "alias": {
@@ -5303,8 +5714,26 @@
 ],
 "taxon": true
 },
+"Q130054179": {
+"en": "Cathay Life banyan",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q1301101": {
 "en": "Henryków Yew",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q1301310": {
+"en": "Oak at Emmertshof",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q1301313": {
+"en": "Eiche von Barmstedt",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -5328,6 +5757,13 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q1301863": {
+"en": "Old Tjikko",
+"it": "Old Tjikko",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q130230174": {
 "alias": {
@@ -6359,6 +6795,12 @@
 ],
 "taxon": true
 },
+"Q1309971": {
+"en": "Grabeiche",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q13102411": {
 "names": [],
 "ranks": [],
@@ -6510,6 +6952,11 @@
 ],
 "taxon": true
 },
+"Q131284068": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q131290583": {
 "en": "Noguera dels Jardins del Mil·lenari",
 "names": [],
@@ -6573,6 +7020,11 @@
 "Q4886"
 ],
 "taxon": true
+},
+"Q131392365": {
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q131419900": {
 "alias": {
@@ -6987,6 +7439,12 @@
 "Q4886"
 ],
 "taxon": true
+},
+"Q132116094": {
+"en": "Árbol de la Amistad",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q1321268": {
 "alias": {
@@ -7491,6 +7949,12 @@
 ],
 "taxon": true
 },
+"Q134347392": {
+"en": "Kannimara Teak",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q134375795": {
 "names": [],
 "ranks": [],
@@ -7638,6 +8102,24 @@
 "ranks": [],
 "taxon": false
 },
+"Q135127": {
+"alias": {
+"en": [],
+"it": []
+},
+"basionyms": [
+"Mimosa cyclocarpa"
+],
+"en": "Enterolobium cyclocarpum",
+"it": "Enterolobium cyclocarpum",
+"names": [
+"Enterolobium cyclocarpum"
+],
+"ranks": [
+"Q7432"
+],
+"taxon": true
+},
 "Q135222195": {
 "alias": {
 "en": [],
@@ -7678,6 +8160,12 @@
 ],
 "taxon": true
 },
+"Q1353780": {
+"en": "Reinberg Lime",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q1353893": {
 "alias": {
 "en": [],
@@ -7693,11 +8181,21 @@
 ],
 "taxon": true
 },
+"Q135415902": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q135475770": {
 "alias": {
 "en": [],
 "it": []
 },
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q135481315": {
 "names": [],
 "ranks": [],
 "taxon": false
@@ -7802,6 +8300,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q1367071": {
+"en": "Eschersheimer Linde",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q1367359": {
 "alias": {
@@ -8049,6 +8553,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q137708580": {
+"en": "Zhanghu Bischofia javanica",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q1377319": {
 "alias": {
@@ -8301,6 +8811,11 @@
 "ranks": [],
 "taxon": false
 },
+"Q139672493": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q13986342": {
 "en": "Bratronická lípa",
 "names": [],
@@ -8421,6 +8936,12 @@
 ],
 "taxon": true
 },
+"Q1404476": {
+"en": "Femeiche",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q1405636": {
 "alias": {
 "en": [
@@ -8537,6 +9058,12 @@
 ],
 "taxon": true
 },
+"Q1421130": {
+"en": "Tree That Owns Itself",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q142268058": {
 "it": "Albero di Garibaldi",
 "names": [],
@@ -8578,6 +9105,12 @@
 ],
 "taxon": true
 },
+"Q1428852": {
+"en": "Flintbeker Eibe",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q142912": {
 "alias": {
 "en": [
@@ -8593,6 +9126,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q1429460": {
+"en": "Florentine-Eiche",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q1429751": {
 "alias": {
@@ -8623,6 +9162,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q1438277": {
+"en": "Forster Linde",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q1439079": {
 "alias": {
@@ -8730,6 +9275,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q1457860": {
+"en": "Friedrich-Wilhelm-Eiche",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q1458175": {
 "alias": {
@@ -9079,6 +9630,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q14683400": {
+"en": "Moreton Bay Fig Tree (Santa Barbara, California)",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q146911": {
 "alias": {
@@ -10015,6 +10572,15 @@
 ],
 "taxon": true
 },
+"Q149335": {
+"names": [
+"Sequoioideae"
+],
+"ranks": [
+"Q164280"
+],
+"taxon": true
+},
 "Q149372": {
 "alias": {
 "en": [
@@ -10259,6 +10825,12 @@
 ],
 "taxon": true
 },
+"Q1498887": {
+"en": "Geisenfeldwinden",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q1499168": {
 "alias": {
 "en": [
@@ -10432,8 +11004,26 @@
 ],
 "taxon": true
 },
+"Q15107422": {
+"en": "Baum-Hasel am Herdentor",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q15109818": {
 "en": "Dorflinde in Faistenau",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q15110153": {
+"en": "Eiche Klostersee",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q15110910": {
+"en": "Franzosenlinden",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -10714,11 +11304,34 @@
 ],
 "taxon": true
 },
+"Q152482": {
+"en": "General Sherman",
+"it": "generale Sherman",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q1526536": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q15275098": {
 "en": "Bischofia",
 "it": "Bischofia",
 "names": [
 "Bischofia"
+],
+"ranks": [
+"Q34740"
+],
+"taxon": true
+},
+"Q15281786": {
+"en": "Tetrameles",
+"it": "Tetrameles",
+"names": [
+"Tetrameles"
 ],
 "ranks": [
 "Q34740"
@@ -10856,6 +11469,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q1532464": {
+"en": "Linde bei Hildrizhausen",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q15336985": {
 "alias": {
@@ -11127,7 +11746,19 @@
 ],
 "taxon": true
 },
+"Q1540200": {
+"en": "Te Matua Ngahere",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q15406841": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q1542275": {
+"en": "Tree of Life",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -11210,6 +11841,13 @@
 ],
 "taxon": true
 },
+"Q1546418": {
+"en": "Tanzlinde",
+"it": "Tanzlinde",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q1546541": {
 "alias": {
 "en": [
@@ -11258,6 +11896,21 @@
 ],
 "taxon": true
 },
+"Q15472876": {
+"alias": {
+"en": [],
+"it": []
+},
+"en": "Ficus crassinervia",
+"it": "Ficus crassinervia",
+"names": [
+"Ficus crassinervia"
+],
+"ranks": [
+"Q7432"
+],
+"taxon": true
+},
 "Q15476310": {
 "alias": {
 "en": [
@@ -11279,6 +11932,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q1548169": {
+"en": "Große Eiche bei Ottersdorf",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q1548207": {
 "alias": {
@@ -11320,6 +11979,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q1548268": {
+"en": "Große Linde bei Teuchatz",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q1548337": {
 "alias": {
@@ -11437,6 +12102,20 @@
 ],
 "taxon": true
 },
+"Q15530082": {
+"basionyms": [
+"Copaiva officinalis"
+],
+"en": "Copaifera officinalis",
+"it": "Copaifera officinalis",
+"names": [
+"Copaifera officinalis"
+],
+"ranks": [
+"Q7432"
+],
+"taxon": true
+},
 "Q15536316": {
 "alias": {
 "en": [],
@@ -11496,6 +12175,21 @@
 ],
 "taxon": true
 },
+"Q15538234": {
+"alias": {
+"en": [],
+"it": []
+},
+"en": "Hymenolobium flavum",
+"it": "Hymenolobium flavum",
+"names": [
+"Hymenolobium flavum"
+],
+"ranks": [
+"Q7432"
+],
+"taxon": true
+},
 "Q15539916": {
 "alias": {
 "en": [],
@@ -11508,6 +12202,21 @@
 "it": "Eriolobus trilobatus",
 "names": [
 "Eriolobus trilobatus"
+],
+"ranks": [
+"Q7432"
+],
+"taxon": true
+},
+"Q15541904": {
+"alias": {
+"en": [],
+"it": []
+},
+"en": "Cedrela angustifolia",
+"it": "Cedrela angustifolia",
+"names": [
+"Cedrela angustifolia"
 ],
 "ranks": [
 "Q7432"
@@ -11936,6 +12645,18 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q1562258": {
+"en": "Linde (Schenklengsfeld)",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q1562342": {
+"en": "Kaisereiche",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q15623638": {
 "alias": {
@@ -12444,6 +13165,12 @@
 ],
 "taxon": true
 },
+"Q1573933": {
+"en": "Hammundeseiche",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q157417": {
 "alias": {
 "en": [
@@ -12577,6 +13304,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q1575919": {
+"en": "Hanneloreneiche",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q157624": {
 "alias": {
@@ -12913,6 +13646,15 @@
 "taxon": true
 },
 "Q157991": {
+"alias": {
+"en": [
+"baobabs",
+"adansonias"
+],
+"it": [
+"Baobab"
+]
+},
 "en": "Adansonia",
 "it": "Adansonia",
 "names": [
@@ -13003,6 +13745,12 @@
 ],
 "taxon": true
 },
+"Q15815777": {
+"en": "Hohenbodmaner Linde",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q158178": {
 "alias": {
 "en": [
@@ -13044,6 +13792,66 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q15828140": {
+"en": "list of natural monuments in Baruth/Mark",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q15828545": {
+"en": "list of natural monuments in Jüterbog",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q15828633": {
+"en": "list of natural monuments in Laufeld",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q15828778": {
+"en": "list of natural monuments in Niederer Fläming",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q15828781": {
+"en": "list of natural monuments in Niedergörsdorf",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q15828805": {
+"en": "list of natural monuments in Nuthe-Urstromtal",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q15828877": {
+"en": "list of natural monuments in Rammenau",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q15828909": {
+"en": "list of natural monuments in Rodenbach, Rhineland-Palatinate",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q15829051": {
+"en": "list of natural monuments in Trebbin",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q15829053": {
+"en": "list of natural monuments in Trier",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q15829169": {
 "en": "list of natural monuments in Bezirk Bruck-Mürzzuschlag",
@@ -13220,6 +14028,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q15846834": {
+"en": "Schwedenlinde",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q158482": {
 "alias": {
@@ -13426,6 +14240,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q15872847": {
+"en": "Sisters Olive Trees of Noah",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q158742": {
 "alias": {
@@ -13818,6 +14638,23 @@
 "it": "Eucalyptus diversicolor",
 "names": [
 "Eucalyptus diversicolor"
+],
+"ranks": [
+"Q7432"
+],
+"taxon": true
+},
+"Q159165": {
+"alias": {
+"en": [],
+"it": [
+"Boab"
+]
+},
+"en": "Adansonia gregorii",
+"it": "Adansonia gregorii",
+"names": [
+"Adansonia gregorii"
 ],
 "ranks": [
 "Q7432"
@@ -14278,6 +15115,12 @@
 ],
 "taxon": true
 },
+"Q16094269": {
+"en": "Wonju Bangye-ri ginkgo tree",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q161040": {
 "alias": {
 "en": [
@@ -14524,6 +15367,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q1612974": {
+"en": "Sulzeiche",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q161360": {
 "alias": {
@@ -14987,6 +15836,12 @@
 ],
 "taxon": true
 },
+"Q1619113": {
+"en": "Himmelgeister Kastanie",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q161920": {
 "alias": {
 "en": [],
@@ -15004,6 +15859,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q1619291": {
+"en": "Hindenburglinde",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q161931": {
 "alias": {
@@ -15099,6 +15960,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q1624015": {
+"en": "Hohle Linde",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q162403": {
 "alias": {
@@ -15212,6 +16079,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q16293222": {
+"en": "Röth-Linde",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q163004": {
 "en": "Cedrela odorata",
@@ -15979,6 +16852,13 @@
 "ranks": [],
 "taxon": false
 },
+"Q16459": {
+"en": "König-Ludwig-Eiche",
+"it": "König-Ludwig-Eiche",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q16464600": {
 "names": [],
 "ranks": [],
@@ -16112,6 +16992,12 @@
 "ranks": [],
 "taxon": false
 },
+"Q1648171": {
+"en": "list of natural monuments in Braunschweig",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q165063": {
 "alias": {
 "en": [
@@ -16237,6 +17123,12 @@
 "Q34740"
 ],
 "taxon": true
+},
+"Q1652526": {
+"en": "Hüter des Feldes",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q165258": {
 "en": "Diospyros",
@@ -16394,12 +17286,84 @@
 "ranks": [],
 "taxon": false
 },
+"Q16684700": {
+"en": "Pan Oak",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q16693301": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q16694066": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q16697033": {
+"en": "Adamivka Pear",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q16698400": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q16698450": {
+"en": "Try Braty",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q16698460": {
+"en": "Ancient Oak",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q16698722": {
+"en": "Dido",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q1669886": {
 "alias": {
 "en": [],
 "it": []
 },
 "en": "Melrose",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q16715641": {
+"en": "Dub Kosachivskyi",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q16717297": {
+"en": "Gogol Pine",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q16717298": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q16717302": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q16718616": {
 "names": [],
 "ranks": [],
 "taxon": false
@@ -16511,6 +17475,12 @@
 ],
 "taxon": true
 },
+"Q16833016": {
+"en": "list of natural monuments in Amt Brück",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q1683340": {
 "alias": {
 "en": [
@@ -16575,6 +17545,12 @@
 ],
 "taxon": true
 },
+"Q16856716": {
+"en": "castle lime Augustusburg",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q16880920": {
 "alias": {
 "en": [],
@@ -16603,6 +17579,13 @@
 },
 "Q16896192": {
 "en": "One Tree Hill, Honor Oak",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q16897747": {
+"en": "Lone Cypress",
+"it": "Lone Cypress",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -16687,6 +17670,17 @@
 ],
 "taxon": true
 },
+"Q17047352": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q17092160": {
+"en": "Sunland Baobab",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q1711441": {
 "alias": {
 "en": [
@@ -16730,6 +17724,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q17127407": {
+"en": "Silkebuche",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q1713601": {
 "alias": {
@@ -16798,6 +17798,12 @@
 "ranks": [],
 "taxon": false
 },
+"Q1721534": {
+"en": "Kaiser-Lothar-Linde",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q17216": {
 "alias": {
 "en": [],
@@ -16805,6 +17811,12 @@
 },
 "en": "rootstock",
 "it": "portinnesto",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q1721636": {
+"en": "Kaisereiche",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -17020,6 +18032,12 @@
 ],
 "taxon": true
 },
+"Q17272667": {
+"en": "Treskow-Platane",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q17275256": {
 "alias": {
 "en": [],
@@ -17054,6 +18072,13 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q1731528": {
+"en": "Kasberger Linde",
+"it": "Kasberger Linde",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q17340297": {
 "en": "Chêne de Saint-Vincent-de-Paul",
@@ -17123,6 +18148,12 @@
 },
 "en": "Laurier",
 "it": "Laurier",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q1741609": {
+"en": "Kimbach",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -17387,6 +18418,12 @@
 ],
 "taxon": true
 },
+"Q1783944": {
+"en": "Kopfbuche bei Gremsheim",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q1784356": {
 "alias": {
 "en": [],
@@ -17417,6 +18454,12 @@
 ],
 "taxon": true
 },
+"Q1786847": {
+"en": "Krause Buche",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q1788044": {
 "alias": {
 "en": [],
@@ -17430,6 +18473,19 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q1789423": {
+"en": "Tane Mahuta",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q1796342": {
+"en": "Königsforst",
+"it": "Königsforst",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q179729": {
 "alias": {
@@ -17483,6 +18539,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q18023865": {
+"en": "list of natural monuments in Kreis Steinburg",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q180606": {
 "alias": {
@@ -17679,6 +18741,11 @@
 "ranks": [],
 "taxon": false
 },
+"Q18332793": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q183543": {
 "alias": {
 "en": [],
@@ -17693,6 +18760,12 @@
 "Q34740"
 ],
 "taxon": true
+},
+"Q18358030": {
+"en": "Big Tree in Chirinda Forest",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q18388116": {
 "en": "Darley Oak",
@@ -17719,6 +18792,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q18435216": {
+"en": "Tjenneboom",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q18470412": {
 "alias": {
@@ -17794,6 +18873,18 @@
 ],
 "taxon": true
 },
+"Q1847543": {
+"en": "list of natural monuments in Landkreis Bad Kissingen",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q1847546": {
+"en": "list of natural monuments in Kreis Ostholstein",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q1848856": {
 "alias": {
 "en": [
@@ -17866,6 +18957,12 @@
 "ranks": [],
 "taxon": false
 },
+"Q18624272": {
+"en": "Friederikeneiche",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q18625146": {
 "names": [],
 "ranks": [],
@@ -17885,6 +18982,12 @@
 "Q767728"
 ],
 "taxon": true
+},
+"Q18659964": {
+"en": "Keisarinmänty",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q18674606": {
 "alias": {
@@ -18043,6 +19146,11 @@
 "ranks": [],
 "taxon": false
 },
+"Q1887545": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q1891342": {
 "alias": {
 "en": [],
@@ -18167,6 +19275,12 @@
 "ranks": [],
 "taxon": false
 },
+"Q1919111": {
+"en": "Nail Linden of Olne",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q192190": {
 "alias": {
 "en": [
@@ -18206,6 +19320,24 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q19290269": {
+"en": "list of natural monuments in Biebertal",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q19290277": {
+"en": "list of natural monuments in Fernwald",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q19297013": {
+"en": "list of natural monuments in Cottbus",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q19309094": {
 "alias": {
@@ -18247,6 +19379,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q19369070": {
+"en": "Hektner",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q1938923": {
 "alias": {
@@ -18485,12 +19623,42 @@
 ],
 "taxon": true
 },
+"Q1980084": {
+"en": "Neuenschmidten",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q19802719": {
+"en": "list of natural monuments in Lübeck",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q19810267": {
 "alias": {
 "en": [],
 "it": []
 },
 "en": "Paradise apple",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q1981403": {
+"en": "Neusasser Linde",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q19826512": {
+"en": "list of natural monuments in Delmenhorst",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q19826524": {
+"en": "list of natural monuments in Landkreis Lüchow-Dannenberg",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -18510,6 +19678,18 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q19865684": {
+"en": "Banyan tree in Lahaina",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q198778": {
+"en": "Ziegeneiche",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q1989614": {
 "alias": {
@@ -18547,6 +19727,77 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q19961901": {
+"en": "list of natural monuments in Köln",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q19961906": {
+"en": "list of natural monuments in Kreis Dithmarschen",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q19963306": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q19963748": {
+"en": "list of natural monuments in Bezirk Steglitz-Zehlendorf",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q19964171": {
+"en": "list of natural monuments in Florstadt",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q19964423": {
+"en": "list of natural monuments in Dötlingen",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q19964430": {
+"en": "list of natural monuments in Ganderkesee",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q19964436": {
+"en": "list of natural monuments in Großenkneten",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q19964445": {
+"en": "list of natural monuments in Harpstedt",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q19964449": {
+"en": "list of natural monuments in Hatten",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q19964457": {
+"en": "list of natural monuments in Hude",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q19964962": {
+"en": "list of natural monuments in Wildeshausen",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q1999042": {
 "alias": {
@@ -18637,13 +19888,54 @@
 "ranks": [],
 "taxon": false
 },
+"Q20076516": {
+"en": "Lytiachi Oak",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q20076524": {
+"en": "Oak “Four Brothers”",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q20076536": {
+"en": "Pedunculate oak",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q20078273": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q20081209": {
 "en": "Dub u Hamrnického zámečku",
 "names": [],
 "ranks": [],
 "taxon": false
 },
+"Q2008815": {
+"en": "Ober-Gleen",
+"it": "Ober-Gleen",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q2008900": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q20110420": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q20184318": {
+"en": "Kandelaberlinde Dorla",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -18673,6 +19965,12 @@
 "Q4886"
 ],
 "taxon": true
+},
+"Q20204287": {
+"en": "list of natural monuments in Harz district",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q2029492": {
 "alias": {
@@ -18708,6 +20006,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q20436998": {
+"en": "London Plane near Miloš's guesthouse",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q2045958": {
 "alias": {
@@ -18871,6 +20175,12 @@
 "ranks": [],
 "taxon": false
 },
+"Q2060107": {
+"en": "Bevrijdingsboom",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q2060469": {
 "alias": {
 "en": [
@@ -18889,6 +20199,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q20617219": {
+"en": "Stallegger Tanne",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q20634": {
 "alias": {
@@ -19066,6 +20382,13 @@
 "ranks": [],
 "taxon": false
 },
+"Q2073129": {
+"en": "Tnjri",
+"it": "skhtorashen",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q2073400": {
 "names": [],
 "ranks": [],
@@ -19094,6 +20417,12 @@
 },
 "Q20755689": {
 "en": "Vetešníkův jasan v Perninku",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q20797655": {
+"en": "list of natural monuments in Kreis Herzogtum Lauenburg",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -19176,6 +20505,12 @@
 ],
 "taxon": true
 },
+"Q2083364": {
+"en": "Pfarrberg",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q2083452": {
 "alias": {
 "en": [
@@ -19211,6 +20546,17 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q20850799": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q20857822": {
+"en": "Bennett Juniper",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q20884077": {
 "alias": {
@@ -19289,6 +20635,12 @@
 ],
 "taxon": true
 },
+"Q2095088": {
+"en": "Pillnitz Camellia",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q20986069": {
 "en": "Pi de Bofarull",
 "names": [],
@@ -19303,6 +20655,12 @@
 },
 "Q21013376": {
 "en": "Plataner de Vila-sana",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q21031357": {
+"en": "list of natural monuments in Landkreis Gifhorn",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -19488,6 +20846,11 @@
 ],
 "taxon": true
 },
+"Q2115659": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q21163121": {
 "alias": {
 "en": [],
@@ -19605,6 +20968,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q21270323": {
+"en": "list of natural monuments in Hohenahr",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q212815": {
 "alias": {
@@ -19902,6 +21271,18 @@
 ],
 "taxon": true
 },
+"Q2139017": {
+"en": "Rehrenborn",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q2139449": {
+"en": "Reichseiche",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q21397599": {
 "alias": {
 "en": [],
@@ -19964,6 +21345,23 @@
 "ranks": [],
 "taxon": false
 },
+"Q214542": {
+"alias": {
+"en": [
+"tzimah tree"
+],
+"it": []
+},
+"en": "Crescentia cujete",
+"it": "Crescentia cujete",
+"names": [
+"Crescentia cujete"
+],
+"ranks": [
+"Q7432"
+],
+"taxon": true
+},
 "Q214733": {
 "alias": {
 "en": [
@@ -19983,6 +21381,17 @@
 "taxon": true
 },
 "Q21481218": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q2152403": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q2152441": {
+"en": "Riesenmammutbaum bei Schotten",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -20009,6 +21418,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q21662204": {
+"en": "Patriarch Oak",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q2176031": {
 "alias": {
@@ -20219,6 +21634,12 @@
 ],
 "taxon": true
 },
+"Q2222131": {
+"en": "Wolfgangseiche",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q2228034": {
 "alias": {
 "en": [],
@@ -20255,6 +21676,18 @@
 "ranks": [],
 "taxon": false
 },
+"Q2241990": {
+"en": "Schloss La Motte",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q2246633": {
+"en": "Schmorsdorfer Linde",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q2249201": {
 "alias": {
 "en": [],
@@ -20287,6 +21720,42 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q22693157": {
+"en": "list of natural monuments in Biebergemünd",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q22693165": {
+"en": "list of natural monuments in Bruchköbel",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q22693171": {
+"en": "list of natural monuments in Edertal",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q22693181": {
+"en": "list of natural monuments in Gründau",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q22693198": {
+"en": "list of natural monuments in Maintal",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q22693226": {
+"en": "list of natural monuments in Wetzlar",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q22694": {
 "en": "marjoram",
@@ -20412,6 +21881,17 @@
 ],
 "taxon": true
 },
+"Q2289716": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q22965565": {
+"en": "Riesenlinde zu Heede",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q2302697": {
 "alias": {
 "en": [
@@ -20505,6 +21985,60 @@
 ],
 "taxon": true
 },
+"Q23562222": {
+"en": "list of natural monuments in Felsberg, Hesse",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q23562243": {
+"en": "list of natural monuments in Fritzlar",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q23562395": {
+"en": "list of natural monuments in Hilders",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q23562415": {
+"en": "list of natural monuments in Hofbieber",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q23562474": {
+"en": "list of natural monuments in Kassel",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q23562633": {
+"en": "list of natural monuments in Landkreis Nürnberger Land",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q23562644": {
+"en": "list of natural monuments in Nüsttal",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q23562680": {
+"en": "list of natural monuments in Rasdorf",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q23562743": {
+"en": "list of natural monuments in Spangenberg",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q23707222": {
 "alias": {
 "en": [],
@@ -20522,6 +22056,13 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q2374347": {
+"en": "Legend of Legaia",
+"it": "Legend of Legaia",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q2379130": {
 "alias": {
@@ -20600,6 +22141,12 @@
 ],
 "taxon": true
 },
+"Q238540": {
+"en": "5-Mark-Oak",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q2386378": {
 "alias": {
 "en": [
@@ -20641,6 +22188,23 @@
 ],
 "taxon": true
 },
+"Q23925853": {
+"en": "list of natural monuments in Dillenburg",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q2395264": {
+"en": "Tassilolinde",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q2397376": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q24003253": {
 "en": "Javor babyka v Pisárkách",
 "names": [],
@@ -20663,6 +22227,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q2403284": {
+"en": "Linden of Conjoux",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q24055170": {
 "en": "Alzina de la Font de Can Massanet",
@@ -20710,6 +22280,24 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q24197336": {
+"en": "Candler Oak Tree",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24231856": {
+"en": "Alte Dorffer Linde",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24249372": {
+"en": "list of natural monuments in Kreis Minden-Lübbecke",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q2427077": {
 "alias": {
@@ -20773,6 +22361,12 @@
 ],
 "taxon": true
 },
+"Q245164": {
+"en": "Zwölf-Apostel-Linde",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q2452407": {
 "alias": {
 "en": [
@@ -20807,6 +22401,13 @@
 "Q34740"
 ],
 "taxon": true
+},
+"Q245835": {
+"en": "Cypress of Abarkuh",
+"it": "cipresso di Abarkuh",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q24650598": {
 "names": [],
@@ -20856,6 +22457,180 @@
 "Q767728"
 ],
 "taxon": true
+},
+"Q24846680": {
+"en": "list of natural monuments in Ahnatal",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24846681": {
+"en": "list of natural monuments in Bad Emstal",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24846682": {
+"en": "list of natural monuments in Bad Karlshafen",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24846683": {
+"en": "list of natural monuments in Baunatal",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24846684": {
+"en": "list of natural monuments in Breuna",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24846685": {
+"en": "list of natural monuments in Calden",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24846687": {
+"en": "list of natural monuments in Espenau",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24846688": {
+"en": "list of natural monuments in Fuldabrück",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24846689": {
+"en": "list of natural monuments in Fuldatal",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24846690": {
+"en": "list of natural monuments in Grebenstein",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24846691": {
+"en": "list of natural monuments in Habichtswald",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24846692": {
+"en": "list of natural monuments in Helsa",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24846694": {
+"en": "list of natural monuments in Hofgeismar",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24846695": {
+"en": "list of natural monuments in Immenhausen",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24846698": {
+"en": "list of natural monuments in Kaufungen",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24846700": {
+"en": "list of natural monuments in Liebenau (Hesse)",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24846701": {
+"en": "list of natural monuments in Lohfelden",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24846702": {
+"en": "list of natural monuments in Naumburg (Hesse)",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24846703": {
+"en": "list of natural monuments in Nieste",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24846704": {
+"en": "list of natural monuments in Niestetal",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24846705": {
+"en": "list of natural monuments in Oberweser",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24846706": {
+"en": "list of natural monuments in Reinhardshagen",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24846707": {
+"en": "list of natural monuments in Gutsbezirk Reinhardswald",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24846708": {
+"en": "list of natural monuments in Schauenburg",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24846709": {
+"en": "list of natural monuments in Söhrewald",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24846711": {
+"en": "list of natural monuments in Trendelburg",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24846712": {
+"en": "list of natural monuments in Vellmar",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24846714": {
+"en": "list of natural monuments in Wolfhagen",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q24846715": {
+"en": "list of natural monuments in Zierenberg",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q2484889": {
 "alias": {
@@ -20960,12 +22735,29 @@
 ],
 "taxon": true
 },
+"Q2500317": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q2500510": {
+"en": "Ureibe near Steibis, Germany",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q25056827": {
 "alias": {
 "en": [],
 "it": []
 },
 "en": "Winter Nelis",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q2509765": {
+"en": "The Great Banyan",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -21048,6 +22840,11 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q2515478": {
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q2520560": {
 "alias": {
@@ -21184,6 +22981,11 @@
 ],
 "taxon": true
 },
+"Q25388688": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q25403": {
 "alias": {
 "en": [
@@ -21202,6 +23004,67 @@
 "Q34740"
 ],
 "taxon": true
+},
+"Q2542260": {
+"en": "Walhausen",
+"it": "Walhausen",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q25436970": {
+"en": "Poplar Patriarch",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q25437037": {
+"en": "Magnolia Group",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q25440698": {
+"en": "Alder tree from an oak",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q25445611": {
+"en": "Ginkgo",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q25445613": {
+"en": "Group Tysiv",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q25445616": {
+"en": "Acetic Tree",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q25445617": {
+"en": "Magnolia Chinese",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q25445664": {
+"en": "Platan",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q25461165": {
+"en": "Dve tise Saborne crkve",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q2549024": {
 "en": "Dąb Warcisław",
@@ -21456,6 +23319,12 @@
 ],
 "taxon": true
 },
+"Q25824102": {
+"en": "Koca Katran",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q2583123": {
 "alias": {
 "en": [],
@@ -21470,6 +23339,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q2586647": {
+"en": "Wittekind-Linde",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q2589444": {
 "alias": {
@@ -21505,6 +23380,12 @@
 },
 "Q25906062": {
 "en": "Žlutický dub",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q2592235": {
+"en": "Wolframslinde",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -21626,6 +23507,12 @@
 ],
 "taxon": true
 },
+"Q2608223": {
+"en": "kroezeboom",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q2611816": {
 "alias": {
 "en": [
@@ -21726,6 +23613,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q2654077": {
+"en": "Holy Oak",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q2661699": {
 "alias": {
@@ -22754,6 +24647,12 @@
 ],
 "taxon": true
 },
+"Q27237340": {
+"en": "list of natural monuments in Hohen Neuendorf",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q2727171": {
 "alias": {
 "en": [],
@@ -22812,6 +24711,12 @@
 "Q34740"
 ],
 "taxon": true
+},
+"Q2738549": {
+"en": "Caesarsboom",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q2739106": {
 "alias": {
@@ -22894,6 +24799,18 @@
 ],
 "taxon": true
 },
+"Q27644138": {
+"en": "list of natural monuments in Esslingen am Neckar",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q27644173": {
+"en": "list of natural monuments in Reichenbach an der Fils",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q27657": {
 "alias": {
 "en": [
@@ -22935,6 +24852,18 @@
 ],
 "taxon": true
 },
+"Q27764141": {
+"en": "list of natural monuments in Tübingen",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q27764342": {
+"en": "list of natural monuments in Freiburg im Breisgau",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q2777832": {
 "alias": {
 "en": [],
@@ -22964,8 +24893,38 @@
 ],
 "taxon": true
 },
+"Q27860270": {
+"en": "list of natural monuments in Burladingen",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q27860320": {
+"en": "list of natural monuments in Geislingen (Zollernalbkreis)",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q27861321": {
+"en": "list of natural monuments in Tengen",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q27868535": {
 "it": "olivo dei 30 zoccoli",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q27870025": {
+"en": "list of natural monuments in Allensbach",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q27897585": {
+"en": "Hohne-Eiche",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -23004,6 +24963,28 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q28006561": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q28006566": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q28006572": {
+"en": "Pozhezhinsky tsar-oak",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q28006598": {
+"en": "Juscijanaŭski Oak",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q28112233": {
 "alias": {
@@ -23112,6 +25093,12 @@
 ],
 "taxon": true
 },
+"Q28471732": {
+"en": "list of natural monuments in Treuenbrietzen",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q284736": {
 "alias": {
 "en": [
@@ -23132,6 +25119,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q28526876": {
+"en": "list of natural monuments in Beelitz",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q285324": {
 "alias": {
@@ -23236,6 +25229,11 @@
 ],
 "taxon": true
 },
+"Q28705429": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q28706503": {
 "alias": {
 "en": [
@@ -23244,6 +25242,17 @@
 "it": []
 },
 "en": "Dub Veleten",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q28706980": {
+"en": "Dub Burhundskyi",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q28707474": {
 "names": [],
 "ranks": [],
 "taxon": false
@@ -23334,6 +25343,12 @@
 "it": []
 },
 "en": "Quercus robur",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q28922793": {
+"en": "Wufu Linmen Sacred Tree",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -23700,6 +25715,12 @@
 ],
 "taxon": true
 },
+"Q29682009": {
+"en": "Tanzlinde (Niedenstein)",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q296910": {
 "en": "Olea",
 "it": "Olea",
@@ -23969,6 +25990,12 @@
 ],
 "taxon": true
 },
+"Q3007781": {
+"en": "Curtain Fig Tree",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q3008950": {
 "alias": {
 "en": [],
@@ -24016,6 +26043,21 @@
 ],
 "taxon": true
 },
+"Q3010183": {
+"alias": {
+"en": [],
+"it": []
+},
+"en": "Scaphium macropodum",
+"it": "Scaphium macropodum",
+"names": [
+"Scaphium macropodum"
+],
+"ranks": [
+"Q7432"
+],
+"taxon": true
+},
 "Q3011274": {
 "alias": {
 "en": [
@@ -24049,6 +26091,20 @@
 ],
 "taxon": true
 },
+"Q3018022": {
+"basionyms": [
+"Morus excelsa"
+],
+"en": "Milicia excelsa",
+"it": "Milicia excelsa",
+"names": [
+"Milicia excelsa"
+],
+"ranks": [
+"Q7432"
+],
+"taxon": true
+},
 "Q3038963": {
 "alias": {
 "en": [],
@@ -24072,6 +26128,11 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q30539484": {
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q306504": {
 "en": "Eugenia uniflora",
@@ -24242,6 +26303,17 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q30960537": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q30963621": {
+"en": "T.G. Shevchenko oak",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q3100191": {
 "alias": {
@@ -24514,6 +26586,11 @@
 "ranks": [],
 "taxon": false
 },
+"Q31184651": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q311864": {
 "alias": {
 "en": [],
@@ -24685,6 +26762,11 @@
 ],
 "taxon": true
 },
+"Q31891224": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q3205552": {
 "alias": {
 "en": [],
@@ -24713,6 +26795,13 @@
 "Q1306176"
 ],
 "taxon": true
+},
+"Q321437": {
+"en": "Bodhi Tree",
+"it": "Albero della Bodhi",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q3219428": {
 "alias": {
@@ -25536,6 +27625,24 @@
 ],
 "taxon": true
 },
+"Q34007": {
+"alias": {
+"en": [
+"cashew tree",
+"Anacardium occidentale"
+],
+"it": []
+},
+"en": "Cashew",
+"it": "Anacardium occidentale",
+"names": [
+"Anacardium occidentale"
+],
+"ranks": [
+"Q7432"
+],
+"taxon": true
+},
 "Q3408620": {
 "alias": {
 "en": [],
@@ -25805,6 +27912,12 @@
 },
 "Q3528519": {
 "en": "Tilleul de Pérouges",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q3528520": {
+"en": "Monumental common lime tree in Sambeek (NL)",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -26105,6 +28218,13 @@
 "Q366359": {
 "en": "Tardets-Sorholus",
 "it": "Tardets-Sorholus",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q3664932": {
+"en": "Centurion",
+"it": "Centurion",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -27040,6 +29160,12 @@
 ],
 "taxon": true
 },
+"Q4112406": {
+"en": "Vitkoviychi",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q4112844": {
 "alias": {
 "en": [
@@ -27309,6 +29435,12 @@
 ],
 "taxon": true
 },
+"Q4169050": {
+"en": "Millennial oak tree of Maksym Zaliznyak",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q41775182": {
 "alias": {
 "en": [],
@@ -27531,6 +29663,18 @@
 "ranks": [],
 "taxon": false
 },
+"Q41798581": {
+"en": "Patriarca",
+"it": "Patriarca",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q41918573": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q4215101": {
 "alias": {
 "en": [],
@@ -27613,6 +29757,12 @@
 "en": [],
 "it": []
 },
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q42450236": {
+"en": "list of memorial trees in Dresden",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -27823,6 +29973,12 @@
 ],
 "taxon": true
 },
+"Q4331574": {
+"en": "Lone Poplar Protected Area",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q4334198": {
 "alias": {
 "en": [],
@@ -27859,6 +30015,18 @@
 "Q34740"
 ],
 "taxon": true
+},
+"Q435533": {
+"en": "Balderschwang yew",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q435536": {
+"en": "Alte Eiche",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q4383088": {
 "alias": {
@@ -27931,6 +30099,12 @@
 ],
 "taxon": true
 },
+"Q4460780": {
+"en": "Poplar on Square of Fallen Fighters in Volgograd",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q4460782": {
 "alias": {
 "en": [],
@@ -27992,6 +30166,12 @@
 "Q34740"
 ],
 "taxon": true
+},
+"Q4535952": {
+"en": "Yablunia Koloniia",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q45417383": {
 "alias": {
@@ -28445,6 +30625,12 @@
 ],
 "taxon": true
 },
+"Q46994246": {
+"en": "Vikovyi dub",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q470006": {
 "alias": {
 "en": [
@@ -28592,6 +30778,11 @@
 "ranks": [],
 "taxon": false
 },
+"Q47535911": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q4754500": {
 "alias": {
 "en": [],
@@ -28609,6 +30800,13 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q4762234": {
+"en": "Angel Oak",
+"it": "Angel Oak",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q4766037": {
 "en": "Ankerwycke Yew",
@@ -28839,6 +31037,12 @@
 "ranks": [],
 "taxon": false
 },
+"Q48790574": {
+"en": "La Pochota",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q4881246": {
 "basionyms": [
 "Cryptocarya berteroana"
@@ -28963,6 +31167,12 @@
 },
 "en": "Gala",
 "it": "Gala",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q4943345": {
+"en": "Boole",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -29119,6 +31329,12 @@
 ],
 "taxon": true
 },
+"Q5003097": {
+"en": "Buttonball Tree",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q5036084": {
 "en": "Capon Tree",
 "names": [],
@@ -29143,6 +31359,12 @@
 "Q1306176"
 ],
 "taxon": true
+},
+"Q50407806": {
+"en": "Pedunculate oak",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q504565": {
 "alias": {
@@ -29224,6 +31446,12 @@
 "Q4886"
 ],
 "taxon": true
+},
+"Q50816975": {
+"en": "Platan východný v Jelke",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q50826105": {
 "alias": {
@@ -29469,6 +31697,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q511152": {
+"en": "La Demajagua",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q51117378": {
 "alias": {
@@ -29717,6 +31951,17 @@
 "it": "Photinia serratifolia",
 "names": [
 "Photinia serratifolia"
+],
+"ranks": [
+"Q7432"
+],
+"taxon": true
+},
+"Q5225073": {
+"en": "Erythrina falcata",
+"it": "Erythrina falcata",
+"names": [
+"Erythrina falcata"
 ],
 "ranks": [
 "Q7432"
@@ -30190,6 +32435,12 @@
 ],
 "taxon": true
 },
+"Q5504407": {
+"en": "Friendship Oak",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q55100046": {
 "en": "freedom tree",
 "it": "albero della libertà",
@@ -30223,8 +32474,20 @@
 ],
 "taxon": true
 },
+"Q55419503": {
+"en": "Rumskulla oak",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q55527106": {
 "en": "Daigo zakura",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q5560390": {
+"en": "Gija Jumulu",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -30237,6 +32500,23 @@
 },
 "Q55605947": {
 "en": "Brimmon Oak",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q55608010": {
+"en": "Dva vikovi duby",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q55608014": {
+"en": "Taxus baccata",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q55608036": {
 "names": [],
 "ranks": [],
 "taxon": false
@@ -30441,6 +32721,12 @@
 "ranks": [],
 "taxon": false
 },
+"Q5609795": {
+"en": "Grizzly Giant",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q56236126": {
 "en": "Strom Olgy Havlové",
 "names": [],
@@ -30453,8 +32739,20 @@
 "ranks": [],
 "taxon": false
 },
+"Q564391": {
+"en": "St. Anna-Linde",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q56490178": {
 "en": "Sokolica Scots Pine",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q5678886": {
+"en": "banyan",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -30745,6 +33043,12 @@
 ],
 "taxon": true
 },
+"Q58021185": {
+"en": "Ahlener Eiche",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q5814115": {
 "en": "Drago de Icod de los Vinos",
 "names": [],
@@ -30753,6 +33057,11 @@
 },
 "Q58210870": {
 "en": "Chêne du Pouldu",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q58370200": {
 "names": [],
 "ranks": [],
 "taxon": false
@@ -30823,6 +33132,12 @@
 "ranks": [],
 "taxon": false
 },
+"Q584921": {
+"en": "Linner Linden",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q5851739": {
 "alias": {
 "en": [],
@@ -30853,6 +33168,12 @@
 ],
 "taxon": true
 },
+"Q58623066": {
+"en": "Chortoriiskyi Dub",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q5869075": {
 "alias": {
 "en": [
@@ -30871,6 +33192,13 @@
 },
 "Q589967": {
 "en": "Jōmon Sugi",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q590039": {
+"en": "Methuselah",
+"it": "matusalemme",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -31076,6 +33404,12 @@
 "ranks": [],
 "taxon": false
 },
+"Q6022305": {
+"en": "Ana Ardıç monumental tree",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q602322": {
 "alias": {
 "en": [],
@@ -31177,8 +33511,19 @@
 ],
 "taxon": true
 },
+"Q60720996": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q60752627": {
 "en": "Nellie's Tree",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q60764207": {
+"en": "El Sargento",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -31259,6 +33604,11 @@
 "ranks": [],
 "taxon": false
 },
+"Q61094330": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q61105": {
 "alias": {
 "en": [
@@ -31281,6 +33631,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q61117070": {
+"en": "Dub Kotliarevskoho",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q6118235": {
 "en": "Samán de Güere",
@@ -31330,6 +33686,11 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q61376607": {
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q61380003": {
 "names": [],
@@ -31484,6 +33845,18 @@
 "ranks": [],
 "taxon": false
 },
+"Q61951444": {
+"en": "Stromy vo Vojke",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q61951457": {
+"en": "Topoľ čierny v Topoľníkoch",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q61996280": {
 "alias": {
 "en": [
@@ -31550,6 +33923,17 @@
 "it": []
 },
 "en": "cherry tree",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q62568152": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q626051": {
+"en": "Natural Monument of South Korea",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -31687,6 +34071,18 @@
 ],
 "taxon": true
 },
+"Q6315436": {
+"en": "Jurupa Oak",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q63324759": {
+"en": "Tiecheng Pagoda",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q6372036": {
 "alias": {
 "en": [],
@@ -31742,7 +34138,37 @@
 ],
 "taxon": true
 },
+"Q6411414": {
+"en": "King Cypress",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q64684931": {
+"en": "Gambseiche",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q64977976": {
+"en": "Quercus robur in Ladushkin",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q65040815": {
+"en": "Al ddayer governorate",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q65234193": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q65245667": {
+"en": "Tsar poplar",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -31823,6 +34249,17 @@
 ],
 "taxon": true
 },
+"Q65682532": {
+"en": "The unique 300-year pine",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q65734878": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q657812": {
 "alias": {
 "en": [
@@ -31892,6 +34329,21 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q65923775": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q65923777": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q65931142": {
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q660569": {
 "alias": {
@@ -32003,6 +34455,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q6703503": {
+"en": "Luna",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q67188210": {
 "alias": {
@@ -32148,6 +34606,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q6818298": {
+"en": "Mercer Oak",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q6825364": {
 "alias": {
@@ -32298,6 +34762,13 @@
 ],
 "taxon": true
 },
+"Q700105": {
+"en": "Philip de Montmorency, Count of Horn",
+"it": "Philippe de Montmorency",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q702175": {
 "alias": {
 "en": [
@@ -32317,6 +34788,13 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q7050": {
+"en": "Weinheim",
+"it": "Weinheim",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q706339": {
 "alias": {
@@ -32531,6 +35009,18 @@
 },
 "Q71826359": {
 "en": "El Fadrí",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q7194121": {
+"en": "Pillalamarri",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q7194941": {
+"en": "Pinchot Sycamore",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -32894,6 +35384,12 @@
 "ranks": [],
 "taxon": false
 },
+"Q7399338": {
+"en": "Sagole Baobab",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q74068": {
 "alias": {
 "en": [
@@ -32914,6 +35410,12 @@
 ],
 "taxon": true
 },
+"Q7420358": {
+"en": "Santiago Surrender Tree",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q744244": {
 "alias": {
 "en": [
@@ -32930,6 +35432,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q7457431": {
+"en": "Seven Sisters Oak",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q747247": {
 "alias": {
@@ -33123,6 +35631,12 @@
 },
 "Q7595344": {
 "en": "St Peter, Westcheap",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q7596912": {
+"en": "Stagg",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -33399,6 +35913,18 @@
 ],
 "taxon": true
 },
+"Q7784222": {
+"en": "Thimmamma Marrimanu",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q78153349": {
+"en": "Natural monuments in Landkreis Berchtesgadener Land",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q782275": {
 "alias": {
 "en": [
@@ -33434,6 +35960,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q7840184": {
+"en": "Triarius",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q784070": {
 "alias": {
@@ -33636,6 +36168,35 @@
 "names": [],
 "ranks": [],
 "taxon": false
+},
+"Q797717": {
+"en": "Babisnauer Pappel",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q798816": {
+"en": "Badangerlinde in Gößweinstein",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q800105": {
+"en": "Kaditz Lime Tree",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q80235": {
+"en": "Tamarindus indica",
+"it": "Tamarindus indica",
+"names": [
+"Tamarindus indica"
+],
+"ranks": [
+"Q7432"
+],
+"taxon": true
 },
 "Q804139": {
 "en": "Baikushev's pine",
@@ -33983,6 +36544,12 @@
 ],
 "taxon": true
 },
+"Q84145548": {
+"en": "Tilleul du Coftice",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q844010": {
 "alias": {
 "en": [
@@ -34230,6 +36797,17 @@
 ],
 "taxon": true
 },
+"Q85192266": {
+"en": "Moquilea tomentosa",
+"it": "Moquilea tomentosa",
+"names": [
+"Moquilea tomentosa"
+],
+"ranks": [
+"Q7432"
+],
+"taxon": true
+},
 "Q852262": {
 "alias": {
 "en": [
@@ -34265,6 +36843,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q85332326": {
+"en": "grand plane",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q854714": {
 "alias": {
@@ -34561,6 +37145,12 @@
 ],
 "taxon": true
 },
+"Q860640": {
+"en": "Bildeiche bei Albertshausen",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q865771": {
 "en": "Pear tree at the Walserfeld",
 "names": [],
@@ -34600,6 +37190,12 @@
 },
 "en": "cherry blossom",
 "it": "Fiore di ciliegio",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q874553": {
+"en": "Emperor's oak (Berlin)",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -34741,6 +37337,12 @@
 ],
 "taxon": true
 },
+"Q887166": {
+"en": "Blücher-Eiche Ratekau",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q887221": {
 "alias": {
 "en": [
@@ -34827,6 +37429,24 @@
 ],
 "taxon": true
 },
+"Q89305865": {
+"en": "Dorćol chestnut",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q89414778": {
+"en": "Platan na Vračaru",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q89416516": {
+"en": "Ginko na Vračaru",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q894236": {
 "alias": {
 "en": [],
@@ -34841,6 +37461,11 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q895659": {
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q899179": {
 "alias": {
@@ -35063,6 +37688,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q911662": {
+"en": "World's Largest Cashew Tree",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q913129": {
 "alias": {
@@ -35582,6 +38213,12 @@
 "ranks": [],
 "taxon": false
 },
+"Q939238": {
+"en": "Glencoe Baobab",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q93981692": {
 "en": "Encina de la Peana",
 "it": "Encina de la Peana",
@@ -35656,6 +38293,12 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q94633288": {
+"en": "Nationalerbe-Baum",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q947016": {
 "alias": {
@@ -35954,8 +38597,18 @@
 "ranks": [],
 "taxon": false
 },
+"Q96196989": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q96247108": {
 "en": "Lípa republiky (Zahradní Město)",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q96279228": {
 "names": [],
 "ranks": [],
 "taxon": false
@@ -35983,6 +38636,12 @@
 "ranks": [],
 "taxon": false
 },
+"Q967994": {
+"en": "Ivenacker Eichen",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q97163777": {
 "it": "La Roverella di Carassai",
 "names": [],
@@ -36006,6 +38665,11 @@
 ],
 "taxon": true
 },
+"Q97198201": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q97198288": {
 "alias": {
 "en": [
@@ -36023,6 +38687,11 @@
 "Q1306176"
 ],
 "taxon": true
+},
+"Q97203167": {
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q972950": {
 "alias": {
@@ -36056,6 +38725,12 @@
 "taxon": true
 },
 "Q97372879": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q97483594": {
+"en": "Natural monuments in Dennheritz",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -36134,6 +38809,12 @@
 ],
 "taxon": true
 },
+"Q97940800": {
+"en": "Natural monuments in Crinitzberg",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q980721": {
 "alias": {
 "en": [
@@ -36203,5 +38884,17 @@
 "Q7432"
 ],
 "taxon": true
+},
+"Q995630": {
+"en": "Bridegroom's Oak",
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q999101": {
+"en": "Horner Linde",
+"names": [],
+"ranks": [],
+"taxon": false
 }
 }

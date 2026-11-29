@@ -1,13 +1,13 @@
 {
  "regions": {
   "monumental": {
-   "count": 93140,
-   "errors": 5616,
-   "implicit": 379,
-   "masaf": 3609,
+   "count": 95145,
+   "errors": 7613,
+   "implicit": 747,
+   "masaf": 3605,
    "masaf_regions": {
     "abruzzo": [
-     0,
+     1,
      323
     ],
     "basilicata": [
@@ -19,7 +19,7 @@
      140
     ],
     "campania": [
-     5,
+     6,
      387
     ],
     "emilia-romagna": [
@@ -35,7 +35,7 @@
      212
     ],
     "liguria": [
-     46,
+     47,
      145
     ],
     "lombardia": [
@@ -59,7 +59,7 @@
      282
     ],
     "sardegna": [
-     19,
+     20,
      431
     ],
     "sicilia": [
@@ -91,8 +91,8 @@
    "masaf_total": 5007,
    "masaf_version": "X Aggiornamento, D.Dir. n. 364243 del 24/07/2026",
    "name": "Alberi monumentali",
-   "sha1": "c84ceb37e3b8c0c1a009f89862fb92170903b6db",
-   "updated": "2026-11-15T05:39:23Z"
+   "sha1": "24df4c06e7427b247d87c96fa8610f930a10177e",
+   "updated": "2026-11-29T11:00:17Z"
   }
  }
 }
