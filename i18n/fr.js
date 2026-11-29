@@ -607,6 +607,7 @@ window.DENDROSM_I18N = {
       name_taxon_mismatch: (nm, k, n, tag, v, sci) => sci ? `name=${nm} est le nom scientifique ${k === "genus" ? "d'un genre" : "d'une espèce"}, mais ${tag}=${v}`
         : `name=${nm} est le nom commun de ${n}, mais ${tag}=${v}`,
       taxon_mismatch: (tx, tag, v) => `taxon=${tx}, mais ${tag}=${v}`,
+      // TODO check "issue/name_botanical": the English text changed and is now: (v, k, n, has, b, lk, mis) => mis ? `name:botanical=${v}${mis[0] ? ` (${mis[0]})` : ""} is deprecated and points to a different species or genus than ${mis[1]}` : `name:botanical=${v} is deprecated: ${!k ? "use species=* or genus=*" : has ? `${has} is already present, name:botanical can be removed` : b ? `use species=${n} (not in the wiki list: check the name, synonyms, hybrid sign ×)` : lk ? `it is the common name of ${n}: use species=${n} and ${lk}=${v}` : `use ${k}=${n}`}`
       name_botanical: (v, k, n, has, b) => `name:botanical=${v} est déprécié : ${!k ? "utiliser species=* ou genus=*"
         : has ? `il y a déjà ${has}, name:botanical peut être retiré`
         : b ? `utiliser species=${n} (absent de la liste de la wiki : le nom est à vérifier, synonymes, signe d'hybride ×)`
@@ -687,4 +688,8 @@ window.DENDROSM_I18N = {
     // TODO translate
     "issue/in_building": (el, bt, m) => `inside building ${el} (building=${bt}), ${m} from the wall`,
     "recInatAll": (n, l) => `${l(`${n} observations`)} sur iNaturalist`,
+
+    // ---- Added in English on 2026-11-29 by scripts/i18n_missing.py: replace the English text with the translation ----
+    // TODO translate
+    "hint/synonymSsp": (n, b, s) => `${n} is a synonym of ${s}: species=${b} + taxon:subspecies=${s}`,
 };
