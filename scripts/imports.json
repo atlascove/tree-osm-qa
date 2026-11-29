@@ -2,17 +2,23 @@
   "_note": "Valori di source=* che indicano un import di alberi (issue #2), per i consigli della scheda. Il confronto ignora maiuscole, spazi ai lati e la barra finale; con più valori separati da ';' basta uno. undocumented: import senza documentazione; documented: valore -> pagina della wiki OSM che documenta l'import.",
   "undocumented": [
     "Comune Bolzano SIT - Stadtgemeinde Bozen GI",
+    "Comune di Firenze",
     "data.strasbourg.eu - patrimoine_arbore",
     "Data Toulouse Métropole",
+    "geoportale Provincia di Lodi, License IODL-2.0 (http://sdi.provincia.lodi.it/)",
     "GLMB Tilburg",
     "Grand Lyon Data",
+    "http://www.bakersfieldcity.us/gis/downloads/gis_spatial_data.htm",
+    "https://data.metropolegrenoble.fr/ckan/dataset/les-arbres-de-grenoble",
     "https://www.treebaltimore.org/",
     "London Borough of Southwark",
+    "opendata.paris.fr",
     "urbanism.pmb.ro",
     "Ville de Bordeaux - 09/2012"
   ],
   "documented": {
     "bcc_dec_2016": "https://wiki.openstreetmap.org/wiki/Birmingham_City_Council_trees_data",
+    "data.gov.au:Hobsons Bay City Council": "https://wiki.openstreetmap.org/wiki/Import/Catalogue/Hobsons_Bay_City_Council",
     "OGD Vienna": "https://wiki.openstreetmap.org/wiki/Austria/Import_OGD_Baumkataster_Wien"
   }
 }
