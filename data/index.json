@@ -388,13 +388,13 @@
    "updated": "2026-11-28T00:07:38Z"
   },
   "giappone": {
-   "count": 306806,
-   "errors": 7913,
+   "count": 306827,
+   "errors": 7784,
    "name": "Giappone",
-   "osm_base": "2026-11-28T00:16:02Z",
-   "sha1": "479bb79b4a4ddf7f991cb36572b505d87ba2f53c",
-   "tried": "2026-11-28",
-   "updated": "2026-11-28T00:17:55Z"
+   "osm_base": "2026-11-29T02:57:36Z",
+   "sha1": "ec895d0c39b5fac25a1f95fb9dc006853474a34f",
+   "tried": "2026-11-29",
+   "updated": "2026-11-29T02:59:39Z"
   },
   "grand-est": {
    "count": 255541,
@@ -1108,13 +1108,13 @@
    "updated": "2026-11-28T13:35:49Z"
   },
   "vienna": {
-   "count": 173305,
-   "errors": 7348,
+   "count": 173324,
+   "errors": 7347,
    "name": "Vienna",
-   "osm_base": "2026-11-28T15:30:22Z",
-   "sha1": "f5ca419cebd4181ed5dfd2174251d6ab37fa2377",
-   "tried": "2026-11-28",
-   "updated": "2026-11-28T15:33:16Z"
+   "osm_base": "2026-11-29T02:58:30Z",
+   "sha1": "c67d21fdf2604dab0c73e32b3ae936938cd71152",
+   "tried": "2026-11-29",
+   "updated": "2026-11-29T03:00:19Z"
   },
   "vorarlberg": {
    "count": 12309,
@@ -1144,13 +1144,13 @@
    "updated": "2026-11-27T00:55:15Z"
   },
   "wielkopolskie": {
-   "count": 109621,
-   "errors": 5205,
+   "count": 109675,
+   "errors": 5218,
    "name": "Grande Polonia",
-   "osm_base": "2026-11-27T00:28:13Z",
-   "sha1": "58e7f78b337da942a3b7694655e16598b19b1801",
-   "tried": "2026-11-27",
-   "updated": "2026-11-27T00:30:26Z"
+   "osm_base": "2026-11-29T02:55:30Z",
+   "sha1": "5e9ec7c791cc8dbe60347ec8fa6f2a2d3f8b8304",
+   "tried": "2026-11-29",
+   "updated": "2026-11-29T02:58:31Z"
   },
   "yorkshire-e-humber": {
    "count": 76434,
