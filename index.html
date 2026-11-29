@@ -16,7 +16,9 @@
      centrata sull'Italia, la posizione con cui nasce, e poi salterebbe altrove */
   #map.wait .maplibregl-canvas{visibility:hidden}
   /* pulsante dello sfondo in grigio (issue #72), sotto + e −: contorno scuro come le loro icone, pieno quando è attivo */
-  .gray-bg{display:flex;align-items:center;justify-content:center}
+  /* più specifico dello stile dei pulsanti di MapLibre (display:block), che lascerebbe l'icona 2 px più in alto */
+  .maplibregl-ctrl-group button.gray-bg{display:flex;align-items:center;justify-content:center}
+  .gray-bg svg{display:block}
   .gray-bg svg{stroke:#333;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}
   .gray-bg[aria-pressed="true"] svg path:first-child{fill:#999}
   .dice svg rect{stroke:#333;stroke-width:1.8;fill:none}
