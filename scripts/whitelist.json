@@ -10,6 +10,11 @@
   "single_species_genera": {"Cydonia": "Cydonia oblonga", "Nerium": "Nerium oleander"},
   "genera": ["Adenocarpus", "Chimonanthus", "Evodia", "Micromeles", "Sciadopitys"],
   "genus_names": {
+    "de": {"Ahorn": "Acer", "Apfel": "Malus", "Apfelbaum": "Malus", "Birke": "Betula", "Birnbaum": "Pyrus",
+           "Birne": "Pyrus", "Eiche": "Quercus", "Esche": "Fraxinus", "Hibiskus": "Hibiscus", "Lärche": "Larix",
+           "Lebensbaum": "Thuja", "Linde": "Tilia", "Magnolie": "Magnolia", "Pappel": "Populus", "Platane": "Platanus",
+           "Rosskastanie": "Aesculus", "Rosskastanien": "Aesculus", "Tamariske": "Tamarix", "Ulme": "Ulmus",
+           "Zierapfel": "Malus"},
     "en": {"Alder": "Alnus", "Beech": "Fagus", "Birch": "Betula", "Elm": "Ulmus", "Fir": "Abies", "Hazel": "Corylus",
            "Hickory": "Carya", "Holly": "Ilex", "Hornbeam": "Carpinus", "Juniper": "Juniperus", "Larch": "Larix",
            "Maple": "Acer", "Oak": "Quercus", "Pear": "Pyrus", "Pine": "Pinus", "Plane": "Platanus", "Poplar": "Populus", "Quince": "Cydonia", "Sassafras": "Sassafras",
@@ -47,7 +52,10 @@
                             "Pino bianco": "Pinus", "Viburno lucido": "Viburnum"}},
   "genus_names_except": {"en": {"Plane": ["GB-SCT"]}},
   "species_names": {
-    "en": {"American Chestnut": "Castanea dentata", "Bur Oak": "Quercus macrocarpa", "Carob": "Ceratonia siliqua","Northern Red Oak": "Quercus rubra", "Southern Red Oak": "Quercus falcata"},
+    "de": {"Baumhasel": "Corylus colurna", "Eberesche": "Sorbus aucuparia", "Hainbuche": "Carpinus betulus",
+           "Holländische Ulme": "Ulmus × hollandica", "Lederhülsenbaum": "Gleditsia triacanthos",
+           "Marillenbaum": "Prunus armeniaca", "Schnurbaum": "Styphnolobium japonicum"},
+    "en": {"American Chestnut": "Castanea dentata", "Apricot tree": "Prunus armeniaca", "Bur Oak": "Quercus macrocarpa", "Carob": "Ceratonia siliqua","Northern Red Oak": "Quercus rubra", "Southern Red Oak": "Quercus falcata"},
     "es": {"Acebuche": "Olea europaea", "Alcornoque": "Quercus suber", "Falsa acacia": "Robinia pseudoacacia",
            "Higuera": "Ficus carica", "Limonero": "Citrus × limon", "Morera blanca": "Morus alba",
            "Naranjo amargo": "Citrus × aurantium", "Olivo": "Olea europaea", "Pino carrasco": "Pinus halepensis"},
