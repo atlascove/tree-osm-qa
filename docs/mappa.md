@@ -72,6 +72,8 @@ The tabs of the panel (Legend, Error ranking, Trends, Completeness, Record trees
 
 They do nothing while typing in a field; C, B, D and J also do nothing with a window open.
 
+The **?** button at the top right, between the background button and the die (or the **?** key), opens a window that lists these keys, expert mode included; on the monumental trees map it leaves out D, J and E. The button is hidden on touch screens without a mouse.
+
 The **B** key ("Background", [issue #72](https://github.com/ivanbranco/tree-osm-qa/issues/72)), or the small button with two stacked sheets under + and − (its top sheet is filled with grey while the grayscale background is on), switches the background between the standard OpenStreetMap tiles (the default) and the grayscale [Positron](https://openfreemap.org/quick_start/) style of OpenFreeMap (vector tiles), on which the colours of the trees stand out. The Positron style is downloaded only the first time the key is pressed; its layers are placed under those of the trees, and each background shows its own credit only while it is visible. The choice is not saved: on reload the map starts with the OpenStreetMap tiles. It works on both maps (regions and monumental trees).
 
 Other keys:

@@ -288,6 +288,22 @@
     width:440px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);box-sizing:border-box;padding:0;border:0;border-radius:8px;
     background:var(--cmp-bg);color:var(--cmp-text);box-shadow:0 4px 24px #0006;overflow-x:hidden;overflow-y:auto;outline:none}
   #cmp::backdrop{background:#0006}
+  /* finestra delle scorciatoie da tastiera (pulsante ?, anche tasto ?): non c'è sugli schermi senza mouse */
+  #keys{width:440px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);box-sizing:border-box;padding:0;border:0;border-radius:8px;
+    background:#fff;color:#222;box-shadow:0 4px 24px #0006;overflow-y:auto;outline:none}
+  #keys::backdrop{background:#0006}
+  #keys .in{padding:10px 12px 12px}
+  #keys header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  #keys h2{font-size:15px;margin:0}
+  #keys-x{font:20px/1 system-ui,sans-serif;width:28px;height:28px;border:0;border-radius:4px;background:none;color:#666;cursor:pointer}
+  #keys-x:hover{background:#f2f2f2;color:#222}
+  #keys table{border-collapse:collapse;margin-top:6px;font-size:13px;line-height:1.4}
+  #keys td{padding:4px 0;vertical-align:top}
+  #keys td:first-child{width:110px;padding-right:12px}
+  #keys td:first-child kbd{margin:0 0 3px}
+  #keys kbd{display:inline-block;min-width:1.4em;padding:1px 5px;border:1px solid #bbb;border-bottom-width:2px;border-radius:4px;
+    background:#f6f6f6;font:12px/1.4 system-ui,sans-serif;text-align:center}
+  @media (hover:none) and (pointer:coarse){ .keys-ctrl{display:none} }
   #cmp .in{padding:10px 12px 12px}
   #cmp header{display:flex;justify-content:space-between;align-items:center;gap:8px}
   #cmp h2{font-size:15px;margin:0}
@@ -397,6 +413,10 @@
     <path d="M4.9 19.1L19.1 4.9" stroke="#fff" stroke-width="1.2"/></svg></button><button id="cmp-x" type="button">×</button></span></header>
   <div id="cmp-body"></div>
 </div></dialog>
+<dialog id="keys" aria-labelledby="keys-title" tabindex="-1"><div class="in">
+  <header><h2 id="keys-title"></h2><button id="keys-x" type="button">×</button></header>
+  <table id="keys-body"></table>
+</div></dialog>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
 // ---- Lingua: #lang=it|en|fr nell'indirizzo, poi la scelta salvata, poi la lingua del browser (fra LANGS_READY; altrimenti
@@ -476,6 +496,17 @@ const I18N = {
     grayBg: "Sfondo in scala di grigi (tasto B)",
     colorBg: "Sfondo a colori (tasto B)",
     dice: "Un errore a caso (tasto D)",
+    keysBtn: "Scorciatoie da tastiera (tasto ?)", keysTitle: "Scorciatoie da tastiera",
+    keyZ: "Con una scheda aperta: centra la mappa sull'albero; premuto di nuovo, torna alla vista di prima",
+    keyC: "Con una scheda aperta: confronto del tronco, se l'albero ce l'ha",
+    keyB: "Sfondo OpenStreetMap o in scala di grigi",
+    keyD: "La scheda di un albero con errori preso a caso",
+    keyJ: "Con una regione aperta, da zoom 17: passa a JOSM le correzioni degli alberi in vista (fino a 25)",
+    keyE: "Modalità esperto: cerchia gli alberi in vista con un consiglio e senza errori; J funziona da zoom 10 con fino a 100 alberi",
+    keyEnter: "Su una riga della legenda o dei record, su ♂ / ♀ e sulle foto: la apre o la evidenzia",
+    keyEsc: "Chiude un riquadro o una finestra",
+    keyMove: "Sposta la mappa e cambia lo zoom",
+    keyNote: "I tasti non fanno niente mentre si scrive in un campo.",
     locate: "Vai alla mia posizione", locateOff: "Posizione non disponibile",
     locateError: "posizione non disponibile",
     editMenu: "Modifica", osmPage: "Pagina su OpenStreetMap", editId: "Modifica con iD", editJosm: "Apri in JOSM", editMapComplete: "Apri in MapComplete",
@@ -1202,6 +1233,17 @@ const I18N = {
     grayBg: "Grayscale background (B key)",
     colorBg: "Colour background (B key)",
     dice: "A random error (D key)",
+    keysBtn: "Keyboard shortcuts (? key)", keysTitle: "Keyboard shortcuts",
+    keyZ: "With a card open: centres the map on the tree; pressed again, goes back to the view from before",
+    keyC: "With a card open: trunk comparison, if the tree has it",
+    keyB: "OpenStreetMap or grayscale background",
+    keyD: "The card of a random tree with errors",
+    keyJ: "With a region open, from zoom 17: passes to JOSM the fixes of the trees in view (up to 25)",
+    keyE: "Expert mode: rings the trees in view with a hint and no errors; J works from zoom 10 with up to 100 trees",
+    keyEnter: "On a row of the legend or of the records, on ♂ / ♀ and on the photos: opens or highlights it",
+    keyEsc: "Closes a pop-up or a window",
+    keyMove: "Moves the map and zooms in and out",
+    keyNote: "The keys do nothing while typing in a field.",
     locate: "Go to my location", locateOff: "Location not available",
     locateError: "location not available",
     editMenu: "Edit", osmPage: "OpenStreetMap page", editId: "Edit with iD", editJosm: "Open in JOSM", editMapComplete: "Open in MapComplete",
@@ -2377,14 +2419,42 @@ diceBtn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden
   + [[8.3, 8.3], [15.7, 8.3], [12, 12], [8.3, 15.7], [15.7, 15.7]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6"/>`).join("") + `</svg>`;
 diceBtn.onclick = () => rollDice();
 if (!WORLD) {
-  map.addControl({ onAdd() { const d = document.createElement("div"); d.className = "maplibregl-ctrl maplibregl-ctrl-group"; d.append(diceBtn); return d; },
-    onRemove() {} }, "top-right");
   addEventListener("keydown", e => {
     if (e.key.toLowerCase() !== "d" || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.target.closest?.("input, select, textarea, [contenteditable], dialog") || document.querySelector("dialog[open]")) return;
     rollDice();
   });
 }
+// Pulsante ? (anche tasto ?): la finestra con le scorciatoie da tastiera, sotto lo sfondo e sopra il dado. Sugli schermi
+// touch senza mouse è nascosto (CSS .keys-ctrl). Sulla mappa dei monumentali mancano D, J ed E, che lì non funzionano
+const keysBtn = document.createElement("button");
+keysBtn.type = "button"; keysBtn.className = "gray-bg"; keysBtn.title = L.keysBtn; keysBtn.setAttribute("aria-label", L.keysBtn);
+keysBtn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><text x="12" y="17.5" text-anchor="middle" `
+  + `style="font:bold 16px system-ui,sans-serif;stroke:none;fill:#333">?</text></svg>`;
+function openKeys() {
+  const dlg = document.getElementById("keys"), k = (...a) => a.map(x => `<kbd>${esc(x)}</kbd>`).join(" ");
+  const rows = [[k("Z"), L.keyZ], [k("C"), L.keyC], [k("B"), L.keyB], !WORLD && [k("D"), L.keyD], !WORLD && [k("J"), L.keyJ],
+    !WORLD && [k("E"), L.keyE], [k("Enter") + " " + k("Space"), L.keyEnter], [k("Esc"), L.keyEsc], [k("←", "↑", "→", "↓", "+", "−"), L.keyMove]];
+  document.getElementById("keys-title").textContent = L.keysTitle;
+  document.getElementById("keys-body").innerHTML = rows.filter(Boolean).map(([a, b]) => `<tr><td>${a}</td><td>${esc(b)}</td></tr>`).join("")
+    + `<tr><td colspan="2" style="color:#666;font-size:12px;padding-top:8px">${esc(L.keyNote)}</td></tr>`;
+  dlg.showModal(); dlg.focus();
+}
+{ const dlg = document.getElementById("keys");
+  document.getElementById("keys-x").onclick = () => dlg.close();
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });   // clic fuori dalla finestra
+  dlg.addEventListener("close", () => keysBtn.focus()); }
+keysBtn.onclick = openKeys;
+map.addControl({ onAdd() { const d = document.createElement("div"); d.className = "maplibregl-ctrl maplibregl-ctrl-group keys-ctrl"; d.append(keysBtn); return d; },
+  onRemove() {} }, "top-right");
+// il dado si aggiunge dopo il ?, così sta sotto
+if (!WORLD) map.addControl({ onAdd() { const d = document.createElement("div"); d.className = "maplibregl-ctrl maplibregl-ctrl-group"; d.append(diceBtn); return d; },
+  onRemove() {} }, "top-right");
+addEventListener("keydown", e => {
+  if (e.key !== "?" || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target.closest?.("input, select, textarea, [contenteditable], dialog") || document.querySelector("dialog[open]")) return;
+  openKeys();
+});
 addEventListener("keydown", e => {
   if (e.key.toLowerCase() !== "b" || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.target.closest?.("input, select, textarea, [contenteditable], dialog") || document.querySelector("dialog[open]")) return;
