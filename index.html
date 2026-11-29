@@ -61,6 +61,17 @@
   #comp h4:first-child{margin-top:0}
   #comp h4 small{font-weight:400;color:#777;text-transform:none;letter-spacing:0}
   #comp [hidden]{display:none}
+  /* osservazioni di iNaturalist da collegare (?inat=<specie>) */
+  #inat{margin-top:8px;font-size:13px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+  #inat h4{margin:10px 0 2px;font-size:12px;font-weight:600;color:#444;text-transform:uppercase;letter-spacing:.03em}
+  #inat ul{margin:0;padding-left:16px}
+  #inat p{margin:8px 0}
+  .inat-leg{margin:6px 0;line-height:1.6}
+  .inat-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+  .inat-card img{display:block;width:100%;max-height:180px;object-fit:cover;border-radius:4px;margin-bottom:4px}
+  .inat-card h4{margin:8px 0 2px;font-size:12px}
+  .inat-cand{border-top:1px solid #eee;padding:4px 0}
+  .inat-cand button{font-size:11px;margin-top:2px}
   .cp-row{padding:4px 6px;border-radius:4px;cursor:pointer}
   .cp-row:hover{background:#f2f2f2}
   .cp-row:focus-visible{outline:2px solid #1a5fb4;outline-offset:-2px}
@@ -399,6 +410,11 @@
     <summary data-i18n="comp">Completezza</summary>
     <div id="comp"></div>
   </details>
+  <!-- Osservazioni di iNaturalist da collegare (?inat=<specie>, INAT_SP): al posto di Completezza; riempita da renderInat -->
+  <details id="inat-box" class="box" hidden>
+    <summary data-i18n="inatBox">Osservazioni iNaturalist</summary>
+    <div id="inat"></div>
+  </details>
   <!-- Alberi da record (issue #15): l'albero con il valore più alto (o più basso) per sei misure; riempita da renderRec -->
   <details id="rec-box" class="box">
     <summary data-i18n="rec">Alberi da record</summary>
@@ -432,6 +448,12 @@
 // (data/world/), senza regioni né parte QA. BASE: dalla sottocartella i file stanno una cartella più su.
 const MODE = window.DENDROSM_MODE || "qa", WORLD = MODE !== "qa", BASE = WORLD ? "../" : "";
 if (WORLD) document.body.classList.add("world");
+// ---- Osservazioni di iNaturalist da collegare: ?inat=<nome della scheda della specie> (link dalla scheda in species/)
+// apre il tool QA con sopra le osservazioni di quella specie senza il campo «OpenStreetMap (OSM)» (vedi renderInat).
+// Solo le specie di INAT_TAXA: name = species, genus, taxon = numero del taxon su iNaturalist.
+const INAT_TAXA = { "ginkgo-biloba": { name: "Ginkgo biloba", genus: "Ginkgo", taxon: 64350 } };
+const INAT_SP = (!WORLD && INAT_TAXA[new URLSearchParams(location.search).get("inat")]) || null;
+const INAT_FIELD = "OpenStreetMap (OSM)";
 // LANG_DONE: % di frasi tradotte di ogni lingua della comunità, la riga la riscrive scripts/i18n_missing.py (non a mano).
 // LANGS_READY: le lingue con il link in alto, scelte dalla lingua del browser o dalla scelta salvata: italiano, inglese e
 // quelle con almeno LANG_MIN % di frasi tradotte, tranne LANGS_HIDDEN (es. in attesa di rilettura). Le altre si
@@ -671,6 +693,29 @@ const I18N = {
     ageRange: (a, b) => `${a.toLocaleString(LOC)}–${b.toLocaleString(LOC)} anni`,
     worldTitle: { monumental: "Mappa degli alberi monumentali" },
     worldLink: { monumental: "Mappa mondiale degli alberi monumentali" },
+    // osservazioni di iNaturalist da collegare (?inat=<specie>, renderInat)
+    inatBox: "Osservazioni iNaturalist",
+    inat: {
+      title: sp => `Osservazioni iNaturalist da collegare: ${sp}`,
+      intro: (sp, field, acc) => `Osservazioni di <i>${sp}</i> su iNaturalist senza il campo «${field}», con la posizione pubblica e un'accuratezza nota fino a ${acc} m. Un'osservazione non compare più quando il campo contiene il link del nodo.`,
+      noRegion: "Scegli una regione: le osservazioni si vedono solo nelle regioni coperte.",
+      zoomIn: z => `Avvicina la mappa (zoom ${z}) per vedere le osservazioni.`,
+      loading: "Caricamento da iNaturalist…",
+      error: "iNaturalist non risponde.",
+      tooMany: (n, max) => `Nella vista ci sono ${n} osservazioni, se ne mostrano ${max}: avvicina la mappa per vederle tutte.`,
+      none: "Nessuna osservazione da collegare nella vista.",
+      near: "Da collegare", far: "Senza alberi vicini",
+      legTree: sp => `${sp} su OSM (o solo il genere)`, legNear: "osservazione con alberi vicini", legFar: "osservazione senza alberi vicini",
+      cand: (n, d) => n === 1 ? `1 albero a ${d} m` : `${n} alberi, il più vicino a ${d} m`,
+      noCandShort: "nessun albero vicino",
+      by: (user, date) => `di ${user}${date ? ", " + date : ""}`,
+      acc: m => `accuratezza ${m} m`,
+      candTitle: (sp, r) => `${sp} su OSM entro ${r} m`,
+      noCand: "Nessun albero di questa specie (o del solo genere) su OSM entro questa distanza.",
+      genusOnly: "senza species",
+      copy: "Copia il link del nodo", copied: "Copiato", card: "Scheda",
+      howTo: field => `Sull'osservazione, nel campo «${field}», va il link del nodo.`,
+    },
     backToQa: "← Torna al tool QA", seeInQa: "vedi nel tool QA",
     implicitMon: s => `Su OSM non è segnato come monumentale, ma lo è secondo ${s}`,
     implicitMonTip: s => `Su OSM manca denotation=natural_monument; fonti: ${s}`,
@@ -1403,6 +1448,28 @@ const I18N = {
     ageRange: (a, b) => `${a.toLocaleString(LOC)}–${b.toLocaleString(LOC)} years`,
     worldTitle: { monumental: "Map of monumental trees" },
     worldLink: { monumental: "World map of monumental trees" },
+    inatBox: "iNaturalist observations",
+    inat: {
+      title: sp => `iNaturalist observations to link: ${sp}`,
+      intro: (sp, field, acc) => `Observations of <i>${sp}</i> on iNaturalist without the field “${field}”, with a public location and a known accuracy of up to ${acc} m. An observation no longer appears when the field contains the link of the node.`,
+      noRegion: "Choose a region: the observations are shown only in the covered regions.",
+      zoomIn: z => `Zoom in (zoom ${z}) to see the observations.`,
+      loading: "Loading from iNaturalist…",
+      error: "iNaturalist does not respond.",
+      tooMany: (n, max) => `There are ${n} observations in view, ${max} are shown: zoom in to see them all.`,
+      none: "No observations to link in view.",
+      near: "To link", far: "No trees nearby",
+      legTree: sp => `${sp} on OSM (or only the genus)`, legNear: "observation with trees nearby", legFar: "observation without trees nearby",
+      cand: (n, d) => n === 1 ? `1 tree at ${d} m` : `${n} trees, the nearest at ${d} m`,
+      noCandShort: "no trees nearby",
+      by: (user, date) => `by ${user}${date ? ", " + date : ""}`,
+      acc: m => `accuracy ${m} m`,
+      candTitle: (sp, r) => `${sp} on OSM within ${r} m`,
+      noCand: "No tree of this species (or only of the genus) on OSM within this distance.",
+      genusOnly: "without species",
+      copy: "Copy the link of the node", copied: "Copied", card: "Card",
+      howTo: field => `On the observation, the field “${field}” takes the link of the node.`,
+    },
     backToQa: "← Back to the QA tool", seeInQa: "see in the QA tool",
     implicitMon: s => `Not marked as monumental on OSM, but it is according to ${s}`,
     implicitMonTip: s => `denotation=natural_monument is missing on OSM; sources: ${s}`,
@@ -1952,8 +2019,9 @@ document.querySelectorAll(".leg li").forEach(li => {
 document.getElementById("gh").title = L.github;
 // schede richiudibili del pannello (legenda, classifica, andamento, completezza): una aperta alla volta, così il
 // pannello non diventa più alto della finestra; la disposizione (chiuse in riga, aperta sotto) è nel CSS di #tabs
-const SIDE_BOXES = ["legend-box", "rank-box", "chart-box", "comp-box", "rec-box"].map(id => document.getElementById(id));
+const SIDE_BOXES = ["legend-box", "rank-box", "chart-box", "comp-box", "rec-box", "inat-box"].map(id => document.getElementById(id));
 let onCompToggle = () => {};   // scheda Completezza aperta o chiusa (renderComp, definita quando la mappa è pronta)
+let onInatToggle = () => {};   // scheda delle osservazioni di iNaturalist aperta o chiusa (renderInat)
 let onRecToggle = () => {};    // scheda Alberi da record aperta o chiusa (renderRec)
 // Età delle misure (issue #94), rispetto a oggi: prima di AGE_CUT[1] più di 10 anni, da AGE_CUT[1] ad AGE_CUT[0] da 5
 // a 10 anni, dopo (o senza data) meno di 5. La data di una misura (measDate, issue #99) è quella di check_date:<misura>
@@ -1980,13 +2048,14 @@ SIDE_BOXES.forEach(b => b.addEventListener("toggle", () => {
   if (b.open) SIDE_BOXES.forEach(o => { if (o !== b) o.open = false; });
   if (b.id === "comp-box") onCompToggle();
   if (b.id === "rec-box") onRecToggle();
+  if (b.id === "inat-box") onInatToggle();
   fitSideLists();
 }));
 // elenchi lunghi del pannello (legenda, classifica): alti quanto lo spazio che resta nella finestra, così scorre
 // l'elenco e mai il pannello intero (un'altezza fissa non tiene conto di quanto occupa il resto del pannello)
 function fitSideLists() {
   const side = document.getElementById("side");
-  for (const el of [document.querySelector(".leg"), document.getElementById("rank"), document.getElementById("comp"), document.getElementById("rec")]) {
+  for (const el of [document.querySelector(".leg"), document.getElementById("rank"), document.getElementById("comp"), document.getElementById("rec"), document.getElementById("inat")]) {
     if (!el || !el.closest("details").open) continue;
     el.style.maxHeight = "none";
     const rest = side.scrollHeight - el.offsetHeight;          // tutto il pannello tranne l'elenco
@@ -2005,6 +2074,14 @@ if (WORLD) {
   document.getElementById("rank-box").hidden = true;
   document.getElementById("subtitle").textContent = L.worldTitle[MODE];
   document.title = `DendrOSM – ${L.worldTitle[MODE]}`;   // come il tool: "DendrOSM – …"
+}
+// osservazioni di iNaturalist: la loro scheda al posto di Completezza, aperta; il titolo della mappa nel sottotitolo
+if (INAT_SP) {
+  document.getElementById("comp-box").hidden = true;
+  document.getElementById("inat-box").hidden = false;
+  document.getElementById("inat-box").open = true;
+  document.getElementById("subtitle").textContent = L.inat.title(INAT_SP.name);
+  document.title = `DendrOSM – ${L.inat.title(INAT_SP.name)}`;
 }
 document.querySelectorAll("#lang a[data-lang]").forEach(a => {
   a.classList.toggle("on", a.dataset.lang === LANG);
@@ -4730,6 +4807,139 @@ map.on("load", async () => {
     // cursore fuori dalla mappa (anche sopra i pulsanti in alto a destra, che stanno sopra la mappa ma fuori dal suo
     // canvas): il mouseleave dei livelli non arriva, e il riquadro della regione resterebbe aperto
     map.on("mouseout", () => { hover(null); tip.style.display = "none"; map.getCanvas().style.cursor = ""; });
+  }
+
+  // ---- Osservazioni di iNaturalist da collegare (INAT_SP, ?inat=<specie>). Sopra gli alberi della regione, schiariti
+  // da un velo bianco, gli alberi della specie (o del solo genere, senza species) e le osservazioni della specie su
+  // iNaturalist senza il campo INAT_FIELD, con la posizione pubblica e un'accuratezza nota fino a INAT_ACC m (le altre
+  // non indicano l'albero con abbastanza precisione). Arancio: almeno un albero della specie entro il raggio (l'accuratezza,
+  // almeno INAT_MIN_R m), con una linea verso ognuno; rosso: nessuno. Solo dentro il confine della regione caricata.
+  // Richieste: da zoom INAT_Z una ricerca all'API v2 per vista (riquadro visibile, al massimo INAT_MAX, solo i campi che
+  // servono), mezzo secondo dopo che la mappa si ferma; iNaturalist chiede di restare sotto le 60 richieste al minuto.
+  if (INAT_SP) {
+    const sp = INAT_SP, INAT_Z = 13, INAT_ACC = 20, INAT_MIN_R = 15, INAT_MAX = 200;
+    const isSp = p => !p.stump && ((p.sp_key || p.species) === sp.name || (!p.species && (p.genus === sp.genus || p.taxon === sp.name)));
+    const distM = (a, b) => {   // metri, approssimazione equirettangolare (bastano per distanze di qualche decina di metri)
+      const k = Math.PI / 180, x = (b[0] - a[0]) * k * Math.cos((a[1] + b[1]) / 2 * k), y = (b[1] - a[1]) * k;
+      return Math.hypot(x, y) * 6371000;
+    };
+    const rOf = o => Math.max(o.acc, INAT_MIN_R);
+    const fc = features => ({ type: "FeatureCollection", features });
+    const pt = (c, properties) => ({ type: "Feature", geometry: { type: "Point", coordinates: c }, properties });
+    // velo sopra tutti i livelli degli alberi (aggiunti prima di questo punto), poi linee, alberi della specie, osservazioni
+    map.addSource("inat-veil", { type: "geojson", data: fc([{ type: "Feature", properties: {},
+      geometry: { type: "Polygon", coordinates: [[[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]]] } }]) });
+    map.addLayer({ id: "inat-veil", type: "fill", source: "inat-veil", paint: { "fill-color": "#ffffff", "fill-opacity": 0.6 } });
+    for (const s of ["inat-links", "inat-trees", "inat-obs"]) map.addSource(s, { type: "geojson", data: EMPTY });
+    map.addLayer({ id: "inat-links", type: "line", source: "inat-links",
+      paint: { "line-color": "#ef6c00", "line-width": 1.5, "line-dasharray": [2, 2] } });
+    map.addLayer({ id: "inat-trees", type: "circle", source: "inat-trees", paint: { "circle-radius": radius("cr", 4),
+      "circle-color": "#2e7d32", "circle-opacity": 0.75, "circle-stroke-color": "#1b5e20", "circle-stroke-width": 1.5,
+      "circle-pitch-alignment": "map" } });
+    map.addLayer({ id: "inat-obs", type: "circle", source: "inat-obs", paint: { "circle-radius": 7,
+      "circle-color": ["case", ["get", "near"], "#ef6c00", "#c62828"], "circle-stroke-color": "#ffffff", "circle-stroke-width": 1.5 } });
+    const box = document.getElementById("inat-box"), el = document.getElementById("inat");
+    let obs = [], spTrees = [], treesOf = null, state = "", total = 0, lastKey = "", seq = 0, timer, popup = null;
+    // alberi della specie della regione caricata: si ricalcolano quando cambiano i dati (ALL)
+    const refreshTrees = () => {
+      if (treesOf === ALL) return false;
+      treesOf = ALL;
+      spTrees = ALL.filter(f => isSp(f.properties));
+      map.getSource("inat-trees").setData(fc(spTrees.map(f => pt(f.geometry.coordinates, { id: f.properties.id, cr: f.properties.cr }))));
+      return true;
+    };
+    const classify = () => {
+      for (const o of obs) o.cand = spTrees.map(f => ({ f, d: distM(o.c, f.geometry.coordinates) }))
+        .filter(x => x.d <= rOf(o)).sort((a, b) => a.d - b.d);
+      map.getSource("inat-obs").setData(fc(obs.map(o => pt(o.c, { id: o.id, near: o.cand.length > 0 }))));
+      map.getSource("inat-links").setData(fc(obs.flatMap(o => o.cand.map(x => ({ type: "Feature", properties: {},
+        geometry: { type: "LineString", coordinates: [o.c, x.f.geometry.coordinates] } })))));
+      renderInat();
+    };
+    const load = async () => {
+      const changed = refreshTrees(), z = map.getZoom();
+      const open = current && boundaries ? boundaries.features.find(f => f.properties.key === current) : null;
+      if (!current || z < INAT_Z) {
+        obs = []; lastKey = ""; seq++;
+        state = !current ? "noRegion" : "zoomIn"; classify(); return;
+      }
+      const b = map.getBounds(), key = current + ":" + [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()].map(v => v.toFixed(4)).join(",");
+      if (key === lastKey) { if (changed) classify(); return; }
+      lastKey = key;
+      const my = ++seq;
+      state = "loading"; renderInat();
+      const q = new URLSearchParams({ taxon_id: sp.taxon, without_field: INAT_FIELD, geoprivacy: "open", taxon_geoprivacy: "open",
+        acc_below: INAT_ACC + 1, swlat: b.getSouth(), swlng: b.getWest(), nelat: b.getNorth(), nelng: b.getEast(),
+        per_page: INAT_MAX, order_by: "id", order: "desc",
+        fields: "(id:!t,location:!t,positional_accuracy:!t,observed_on:!t,user:(login:!t),photos:(url:!t))" });
+      let r = null;
+      try { r = await fetch("https://api.inaturalist.org/v2/observations?" + q).then(x => x.ok ? x.json() : null); } catch (e) {}
+      if (my !== seq) return;                          // nel frattempo la mappa si è spostata
+      if (!r) { obs = []; lastKey = ""; state = "error"; classify(); return; }
+      total = r.total_results || 0;
+      obs = (r.results || []).filter(o => o.location && o.positional_accuracy != null).map(o => {
+        const [lat, lon] = o.location.split(",").map(Number);
+        return { id: o.id, c: [lon, lat], acc: o.positional_accuracy, date: o.observed_on || "", user: o.user?.login || "",
+          photo: o.photos?.[0]?.url || "" };
+      }).filter(o => !open || inGeometry(o.c, open.geometry));   // fuori dalla regione non ci sono alberi da confrontare
+      state = "";
+      classify();
+    };
+    const schedule = () => { clearTimeout(timer); timer = setTimeout(load, 500); };
+    map.on("moveend", schedule);
+    map.on("idle", () => { if (treesOf !== ALL) schedule(); });   // regione caricata, cambiata o tolta
+    const obsLink = id => `https://www.inaturalist.org/observations/${id}`;
+    const nodeUrl = id => `https://www.openstreetmap.org/node/${id}`;
+    // scheda di un'osservazione, sopra il suo punto: foto, autore, accuratezza e gli alberi candidati, ognuno con il link
+    // del nodo da copiare e la sua scheda
+    const openObs = o => {
+      closeCard();
+      if (popup) popup.remove();
+      const cands = o.cand.map(x => { const p = x.f.properties;
+        return `<div class="inat-cand"><b>${Math.round(x.d)} m</b> · ${link(nodeUrl(p.id), String(p.id))}${p.species ? "" : ` · ${esc(L.inat.genusOnly)}`}
+          ${p.circumference ? `<br>${esc(L.rows.circumference)} ${esc(p.circumference)} m` : ""}${p.height ? ` · ${esc(L.rows.height)} ${esc(p.height)} m` : ""}
+          <div><button type="button" data-copy="${p.id}">${esc(L.inat.copy)}</button> <button type="button" data-card="${p.id}">${esc(L.inat.card)}</button></div></div>`; }).join("");
+      popup = new maplibregl.Popup({ maxWidth: "280px", focusAfterOpen: false }).setLngLat(o.c).setHTML(`<div class="card inat-card">
+        ${o.photo ? `<a href="${obsLink(o.id)}" target="_blank" rel="noopener"><img src="${esc(o.photo.replace("/square.", "/small."))}" alt=""></a>` : ""}
+        <h3>${link(obsLink(o.id), "iNaturalist " + o.id)}</h3>
+        <div>${esc(L.inat.by(o.user, o.date))} · ${esc(L.inat.acc(o.acc))}</div>
+        <h4>${esc(L.inat.candTitle(sp.name, rOf(o)))}</h4>${cands || `<div class="note">${esc(L.inat.noCand)}</div>`}
+        <div class="note">${esc(L.inat.howTo(INAT_FIELD))}</div></div>`).addTo(map);
+      const pe = popup.getElement();
+      pe.querySelectorAll("[data-copy]").forEach(bt => bt.onclick = () => {
+        navigator.clipboard.writeText(nodeUrl(bt.dataset.copy)).then(() => { bt.textContent = L.inat.copied; }, () => {}); });
+      pe.querySelectorAll("[data-card]").forEach(bt => bt.onclick = () => {
+        const f = spTrees.find(t => String(t.properties.id) === bt.dataset.card);
+        if (f) { popup.remove(); openCard(f.properties, f.geometry.coordinates); } });
+    };
+    // il clic su un'osservazione vale più di quello sulla chioma sotto (la scheda dell'albero, aperta prima, si chiude)
+    map.on("click", "inat-obs", e => { const o = obs.find(x => x.id === e.features[0].properties.id); if (o) openObs(o); });
+    map.on("mouseenter", "inat-obs", () => map.getCanvas().style.cursor = "pointer");
+    map.on("mouseleave", "inat-obs", () => map.getCanvas().style.cursor = "");
+    // scheda del pannello: spiegazione, legenda, stato o i due elenchi (con alberi vicini / senza)
+    const dot = c => `<span class="inat-dot" style="background:${c}"></span>`;
+    function renderInat() {
+      if (!box.open) return;
+      const item = o => `<li><a href="#" data-obs="${o.id}">${o.id}</a> <span class="note">${esc(o.cand.length
+        ? L.inat.cand(o.cand.length, Math.round(o.cand[0].d)) : L.inat.noCandShort)}</span></li>`;
+      const near = obs.filter(o => o.cand.length), far = obs.filter(o => !o.cand.length);
+      const msg = state ? (state === "zoomIn" ? L.inat.zoomIn(INAT_Z) : L.inat[state]) : !obs.length ? L.inat.none : "";
+      el.innerHTML = `<div class="note">${L.inat.intro(esc(sp.name), esc(INAT_FIELD), INAT_ACC)}</div>
+        <div class="inat-leg">${dot("#2e7d32")}${esc(L.inat.legTree(sp.name))}<br>${dot("#ef6c00")}${esc(L.inat.legNear)}<br>${dot("#c62828")}${esc(L.inat.legFar)}</div>`
+        + (msg ? `<p>${esc(msg)}</p>` : (total > INAT_MAX ? `<p class="note">${esc(L.inat.tooMany(fmtN(total), INAT_MAX))}</p>` : "")
+          + `<h4>${esc(L.inat.near)} (${fmtN(near.length)})</h4><ul>${near.map(item).join("")}</ul>`
+          + `<h4>${esc(L.inat.far)} (${fmtN(far.length)})</h4><ul>${far.map(item).join("")}</ul>`);
+      el.querySelectorAll("[data-obs]").forEach(a => a.onclick = ev => {
+        ev.preventDefault();
+        const o = obs.find(x => String(x.id) === a.dataset.obs);
+        if (!o) return;
+        map.once("moveend", () => openObs(o));
+        map.easeTo({ center: o.c, zoom: Math.max(map.getZoom(), 18) });
+      });
+      fitSideLists();
+    }
+    onInatToggle = renderInat;
+    schedule();
   }
 
   // Vista d'insieme: un clic fuori dalle regioni coperte chiede il nome del paese a Nominatim e propone di chiederne

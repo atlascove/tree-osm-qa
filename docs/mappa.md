@@ -88,6 +88,16 @@ The relations are read at every update of a region (see [Data and updates](dati.
 
 The tabs of the panel (Legend, Error ranking, Trends, Completeness, Record trees) are described in [The panel tabs](pannello.md), the card of a tree in [The tree card](scheda.md).
 
+## iNaturalist observations to link
+
+`index.html?inat=<species page>` (for now only `?inat=ginkgo-biloba`, linked from the "On iNaturalist" section at the bottom of the [species page](https://ivanbranco.github.io/tree-osm-qa/species/ginkgo-biloba.html)) opens the map with the iNaturalist observations of that species that do not have the observation field "OpenStreetMap (OSM)". Only observations with a public location and a known positional accuracy of up to 20 m are shown. When the field contains the link of the node, the observation no longer appears, without waiting for an update of the region.
+
+* The other trees of the region stay on the map, behind a white veil; above it, the trees of the species in green (also the trees with only the genus, without `species`)
+* Each observation is a dot: orange when at least one tree of the species is within its accuracy (at least 15 m), with a dashed line to each of them; red when there are none
+* A click on an observation opens a popup with its photo, author, date and accuracy, and the nearby trees: distance, node, circumference and height, a button that copies the link of the node (`https://www.openstreetmap.org/node/<id>`, the value for the field) and one that opens the tree card
+* The "iNaturalist observations" tab takes the place of Completeness: the observations in view, split into "To link" and "No trees nearby"; a click on one zooms to it and opens its popup
+* The observations are loaded only with a region open, from zoom 13, and only inside the boundary of the region: one request to the iNaturalist API for each view, half a second after the map stops, with up to 200 observations (beyond that, a note asks to zoom in)
+
 ## Keyboard shortcuts
 
 | Key | When | What it does |
@@ -112,7 +122,7 @@ Other keys:
 
 ## Address parameters
 
-Parameters go after `#` in the address, joined by `&` (for example `#region=lombardia&season=autumn&lang=en`). Details are in the sections linked in the table.
+Parameters go after `#` in the address, joined by `&` (for example `#region=lombardia&season=autumn&lang=en`). Details are in the sections linked in the table. The only parameter before `#` is `?inat=<species page>` ([iNaturalist observations to link](#inaturalist-observations-to-link)).
 
 | Parameter | What it does | Kept when the map moves |
 |---|---|---|
