@@ -85,5 +85,6 @@
   "Betula utilis": {"height": 22.8, "circumference": 2.33, "height_circ_ratio": 18.52, "crown_circ_ratio": 8.90},
   "Cinnamomum camphora": {"height": 46.4, "circumference": 24.22, "height_circ_ratio": 10.62},
   "Ficus macrophylla": {"height": 33, "height_circ_ratio": 2.69, "crown_circ_ratio": 3.62},
-  "Ulmus davidiana": {"height": 22}
+  "Ulmus davidiana": {"height": 22},
+  "Salix babylonica": {"height": 26.27, "circumference": 8.33, "height_circ_ratio": 10.40, "crown_circ_ratio": 10.53}
 }

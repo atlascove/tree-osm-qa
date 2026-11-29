@@ -56,6 +56,7 @@
   "quercus rubra": "quercus-rubra",
   "robinia pseudoacacia": "robinia-pseudoacacia",
   "salix alba": "salix-alba",
+  "salix babylonica": "salix-babylonica",
   "sequoiadendron giganteum": "sequoiadendron-giganteum",
   "sorbus aucuparia": "sorbus-aucuparia",
   "taxus baccata": "taxus-baccata",
@@ -691,6 +692,17 @@
    "lt": "broadleaved",
    "lc": "deciduous",
    "img": "Salix_alba_leaves.jpg"
+  },
+  {
+   "name": "Salix babylonica",
+   "slug": "salix-babylonica",
+   "it": "Salice piangente",
+   "en": "Babylon willow",
+   "n": 2662,
+   "mon": 19,
+   "lt": "broadleaved",
+   "lc": "deciduous",
+   "img": "Château_de_Chenonceau_-_jardin_Russell-Page_(01).jpg"
   },
   {
    "name": "Sequoiadendron giganteum",

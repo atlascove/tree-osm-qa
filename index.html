@@ -197,6 +197,8 @@
   #updated .old{color:#b35c00}   /* dati vecchi di almeno OLD_DAYS giorni (issue #59) */
   #updated .req-upd{color:#1a5fb4;display:inline-flex;vertical-align:-2px;padding:1px;border-radius:3px}
   #updated .req-upd:hover{background:#eef3fb}
+  #updated .req-upd.fresh{color:#9a9a9a}
+  #updated .req-upd.fresh:hover{color:#1a5fb4}
   #subtitle{font-size:12px;color:#666;margin:-4px 0 8px}
   #panel h1{font-size:15px;margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline}
   /* modalità Expert (tasto E) attiva: il nome DendrOSM diventa rosso, come gli anelli dei consigli */
@@ -5486,10 +5488,14 @@ const oldNote = (name, updated) => {
   const u = new Date(updated), now = new Date();
   const days = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())
     - Date.UTC(u.getFullYear(), u.getMonth(), u.getDate())) / 86400000);
-  if (!(days >= OLD_DAYS)) return "";
+  const old = days >= OLD_DAYS;
+  // l'iconcina c'è sempre (anche per chiedere un aggiornamento dopo una sessione di mappatura): tenue se i dati sono
+  // recenti, evidenziata con l'avviso se sono vecchi. Nelle note della issue la data dei dati attuali
   const url = `${ISSUE_URL}&kind=${encodeURIComponent("Update of an existing region")}&region=${encodeURIComponent(name)}`
-    + `&title=${encodeURIComponent("Region: " + name)}`;
-  return ` · <span class="old">⚠ ${esc(L.oldData(days))}</span> <a class="req-upd" href="${esc(url)}" target="_blank" rel="noopener"`
+    + `&title=${encodeURIComponent("Region: " + name)}`
+    + `&notes=${encodeURIComponent("Current data: " + `${u.getFullYear()}-${String(u.getMonth() + 1).padStart(2, "0")}-${String(u.getDate()).padStart(2, "0")}`)}`;
+  return (old ? ` · <span class="old">⚠ ${esc(L.oldData(days))}</span>` : "")
+    + ` <a class="req-upd${old ? "" : " fresh"}" href="${esc(url)}" target="_blank" rel="noopener"`
     + ` title="${esc(L.requestUpdate)}" aria-label="${esc(L.requestUpdate)}">${UPDATE_ICON}</a>`;
 };
 // tipi di albero sacro: nome e voce di Wikipedia in inglese (in italiano non ci sono). Per i rag tree non c'è una

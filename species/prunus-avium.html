@@ -613,7 +613,7 @@ function elevation() {
 // ---------- distribuzione ----------
 const PALETTE = ["#d9f0d3", "#a6dba0", "#5aae61", "#1b7837", "#00441b"];
 const ABSENT = "#e4e4e4";
-let mapMode = "share", mapGroup = "reg", map = null, BOUNDS = null;
+let mapMode = "share", mapGroup = "nat", map = null, BOUNDS = null;
 let heatOn = false, monOn = false;              // densità e monumentali: spenti all'apertura
 const vis = on => on ? "visible" : "none";
 // monumentali della specie ([lon, lat, id, nome]): un file a parte (<slug>.mon.json), scaricato la prima volta che
@@ -644,7 +644,7 @@ function mapSection() {
     `<tr><td><a href="../index.html#region=${encodeURIComponent(k)}">${esc(regName(k))}</a></td><td class="num">${fmt(s.n)}</td><td class="num">${fmt(100 * s.n / s.sp, 1)}%</td><td class="num">${s.km2 ? sig(s.n / s.km2) : "–"}</td></tr>`).join("")}</tbody></table>`;
   return `<section><h2>${T.mapTitle}</h2><p class="lead">${T.mapLead}</p>
     <div class="controls">${seg("mode", [["share", T.mShare], ["count", T.mCount], ["dens", T.mDens]], mapMode)}
-      ${seg("group", [["reg", T.gReg], ["nat", T.gNat]], mapGroup)}
+      ${seg("group", [["nat", T.gNat], ["reg", T.gReg]], mapGroup)}
       <label><input type="checkbox" id="heat"${heatOn ? " checked" : ""}> ${T.heat}</label>
       <label><input type="checkbox" id="monck"${monOn ? " checked" : ""}> <span style="color:#9a6a00">●</span> ${T.monL} (${fmt(D.mon_n)})</label></div>
     <div id="map"></div><div class="legend" id="legend"></div>
