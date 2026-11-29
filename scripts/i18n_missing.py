@@ -1,9 +1,11 @@
 """Frasi da tradurre per le lingue della comunità (issue #103).
 
-Confronta i testi inglesi dell'oggetto I18N di index.html con il file di ogni lingua in i18n/ (i18n/fr.js...) e
-scrive i18n/<lingua>-missing.md: le frasi che mancano, già nel formato del file della lingua (con il testo inglese
-da sostituire e quello italiano come confronto), quelle uguali all'inglese e quelle che il sito non usa più.
-Le frasi uguali in italiano e in inglese (DendrOSM, JOSM...) non si contano: senza traduzione resta lo stesso testo.
+Confronta i testi inglesi dell'oggetto I18N di index.html con il file di ogni lingua in i18n/ (i18n/fr.js...).
+Le frasi che mancano le aggiunge in fondo al file della lingua, in inglese, sotto una riga «// TODO translate»: il
+traduttore le trova già lì e sostituisce il testo. Una frase conta come da tradurre finché è uguale all'inglese e ha
+il segno TODO; uguale all'inglese senza segno = lasciata così di proposito. Le frasi uguali in italiano e in inglese
+(DendrOSM, JOSM...) non si contano. Stampa le frasi del file che il sito non usa più (da cancellare a mano).
+Prima di lanciarlo, scaricare le modifiche del traduttore (pull), perché lo script riscrive il suo file.
 Scrive anche la percentuale di frasi tradotte nella riga «const LANG_DONE» di index.html: sotto LANG_MIN (70%) la
 lingua non ha il link in alto sul sito.
 
@@ -31,6 +33,7 @@ class Parser:
 
     def __init__(self, src, pos):
         self.s, self.i = src, pos
+        self.last_end = self.last_comma = self.close = None
 
     def ws(self):
         s = self.s
@@ -145,6 +148,7 @@ class Parser:
         while True:
             self.ws()
             if self.s[self.i] == "}":
+                self.close = self.i   # l'ultimo a scriverlo è l'oggetto più esterno
                 self.i += 1
                 return out
             if self.s.startswith("...", self.i):
@@ -164,9 +168,12 @@ class Parser:
                 out[name] = (k, line)
             else:
                 raise JSError(f"atteso ':' dopo {k!r} alla riga {line}")
+            # fine dell'ultimo valore e se ha la virgola: servono per aggiungere frasi in fondo (add_missing)
+            self.last_end, self.last_comma = self.i, False
             self.ws()
             if self.s[self.i] == ",":
                 self.i += 1
+                self.last_comma = True
 
 
 def read_index():
@@ -189,68 +196,71 @@ def read_index():
     return langs
 
 
+TODO = "TODO translate"   # segno sulla riga prima di una frase aggiunta in inglese dallo script
+
+
 def read_lang(path):
-    """i18n/<lingua>.js: window.DENDROSM_I18N = { "nome": valore, ... }; i nomi sono già appiattiti."""
-    src = path.read_text(encoding="utf-8")
+    """i18n/<lingua>.js: window.DENDROSM_I18N = { "nome": valore, ... }; i nomi sono già appiattiti.
+    Restituisce le frasi, il testo del file e il Parser (dove finisce l'oggetto, per add_missing)."""
+    with path.open(encoding="utf-8", newline="") as f:   # così gli a capo del file restano quelli che sono
+        src = f.read()
     m = re.search(r"DENDROSM_I18N\s*=\s*\{", src)
     if not m:
         raise JSError("manca «window.DENDROSM_I18N = {»")
     # un blocco annidato nel file ("cmp: { ... }") vale come i nomi con "/", come in index.html (vedi withFallback)
-    return Parser(src, m.end() - 1).obj("", {})
+    p = Parser(src, m.end() - 1)
+    return p.obj("", {}), src, p
 
 
-def block(names, en, it, fr=None):
-    """Righe da incollare nel file della lingua: nome, valore (inglese da sostituire), italiano come confronto."""
-    out = []
+def add_missing(path, src, p, names, en):
+    """Aggiunge in fondo al file della lingua le frasi che mancano, con il testo inglese e il segno TODO:
+    il traduttore le trova lì e scrive la traduzione al posto dell'inglese. Restituisce il testo nuovo."""
+    nl = "\r\n" if "\r\n" in src else "\n"
+    today = datetime.date.today().isoformat()
+    lines = ["", f"    // ---- Added in English on {today} by scripts/i18n_missing.py: replace the English text with "
+                 "the translation ----"]
     for n in names:
-        out.append(f"  // IT: {it[n][0]}" if n in it else "  // (solo in inglese)")
-        val = fr[n][0] if fr else en[n][0]
-        out.append(f"  {quote(n)}: {val},")
-    return out
+        lines += [f"    // {TODO}", f"    {quote(n)}: {en[n][0]},"]
+    # prima della "}" finale, dopo l'ultima frase (con la virgola, se mancava)
+    head = src[:p.close]
+    if p.last_end is not None and not p.last_comma:
+        head = src[:p.last_end] + "," + src[p.last_end:p.close]
+    new = head.rstrip() + nl + nl.join(lines) + nl + src[p.close:]
+    path.write_text(new, encoding="utf-8", newline="")
+    return new
 
 
 def quote(n):
     return '"' + n.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+def marked(src, line):
+    """La frase che inizia alla riga `line` ha il segno TODO sulla riga prima?"""
+    lines = src.split("\n")
+    return line >= 2 and TODO in lines[line - 2]
+
+
 def report(lang, idx):
     path = ROOT / "i18n" / f"{lang}.js"
     en, it = idx["en"], idx.get("it", {})
-    tr = read_lang(path)
+    tr, src, p = read_lang(path)
     same_it_en = {n for n in en if n in it and it[n][0] == en[n][0]}
     needed = [n for n in en if n not in same_it_en]
     missing = [n for n in needed if n not in tr]
-    same = [n for n in needed if n in tr and tr[n][0] == en[n][0]]
-    stale = [n for n in tr if n not in en]
-    done = len(needed) - len(missing) - len(same)
-    today = datetime.date.today().isoformat()
-    md = [f"# Texts to translate: `{lang}`", "",
-          f"Generated on {today} by `scripts/i18n_missing.py`, comparing `i18n/{lang}.js` with the English texts of "
-          f"`index.html`. **{done} of {len(needed)}** texts are translated"
-          f" ({100 * done // max(len(needed), 1)}%). Texts that are missing appear in English on the site.", "",
-          "How to use this file:", "",
-          f"1. Copy the lines of a block below into `i18n/{lang}.js`, before the last `}};` (or send them back in the "
-          "issue, filled in, and they will be copied there).",
-          "2. Replace the English text with the translation. Keep everything that is not text: the quotes, "
-          "`${…}`, the parts before `=>`, HTML tags such as `<b>` or `<a href=…>`, and the comma at the end of the line.",
-          "3. The `// IT:` line is the Italian text, only for comparison: it can stay or be deleted.", ""]
+    added = len(missing)
     if missing:
-        md += [f"## Missing ({len(missing)})", "", "```js", *block(missing, en, it), "```", ""]
-    if same:
-        md += [f"## Same as English ({len(same)})", "",
-               "These texts are in the file but identical to English. If they are meant to stay so, nothing to do.",
-               "", "```js", *block(same, en, it, tr), "```", ""]
-    if stale:
-        md += [f"## No longer used ({len(stale)})", "",
-               f"The site no longer has these texts (or they were renamed): they can be deleted from `i18n/{lang}.js`.",
-               "", *[f"* `{n}` (line {tr[n][1]})" for n in stale], ""]
-    if not (missing or same or stale):
-        md += ["Everything is translated.", ""]
-    out = ROOT / "i18n" / f"{lang}-missing.md"
-    out.write_text("\n".join(md), encoding="utf-8", newline="\n")
-    print(f"{lang}: {done}/{len(needed)} tradotte, {len(missing)} mancanti, {len(same)} uguali all'inglese, "
-          f"{len(stale)} non più usate -> {out.relative_to(ROOT)}")
-    return 100 * done // max(len(needed), 1)
+        src = add_missing(path, src, p, missing, en)
+        tr, src, p = read_lang(path)
+    # da tradurre: ancora uguali all'inglese e con il segno TODO; uguali senza segno = lasciate così di proposito
+    todo = [n for n in needed if n in tr and tr[n][0] == en[n][0] and marked(src, tr[n][1])]
+    stale = [n for n in tr if n not in en]
+    done = len(needed) - len(todo)
+    pct = 100 * done // max(len(needed), 1)
+    print(f"{lang}: {done}/{len(needed)} tradotte ({pct}%), {len(todo)} da tradurre"
+          f" ({added} aggiunte ora in inglese in fondo a i18n/{lang}.js)")
+    if stale:   # di solito frasi rinominate in index.html: si possono cancellare dal file della lingua
+        print(f"  non più usate dal sito: " + ", ".join(f"{n} (riga {tr[n][1]})" for n in stale))
+    return pct
 
 
 LANG_DONE = re.compile(r"^const LANG_DONE = \{(.*)\};(?=\r?$)", re.M)

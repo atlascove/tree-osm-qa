@@ -11,9 +11,9 @@ complete.
 
 ## Languages
 
-| Language | File | Translated | Status |
-|---|---|---|---|
-| French | [`i18n/fr.js`](../i18n/fr.js) | see [`i18n/fr-missing.md`](../i18n/fr-missing.md) | being proofread ([issue #103](https://github.com/ivanbranco/tree-osm-qa/issues/103)) |
+| Language | File | Status |
+|---|---|---|
+| French | [`i18n/fr.js`](../i18n/fr.js) | being proofread ([issue #103](https://github.com/ivanbranco/tree-osm-qa/issues/103)) |
 
 A language appears among the choices at the top of the panel (IT · EN · …) only when at least **70%** of its texts are
 translated. If it drops below 70% (because new texts were added and not translated), it is removed from the choices
@@ -23,22 +23,25 @@ English. Any language can still be opened from the address, for example
 
 ## How to translate
 
-Each language has a file of its own in the `i18n` folder (`i18n/fr.js`), and next to it a list of what is missing
-(`i18n/fr-missing.md`). The list is updated from time to time by the maintainer; each entry is already written in
-the format of the language file, with the English text to replace and the Italian one for comparison:
+Each language has a file of its own in the `i18n` folder (`i18n/fr.js`). From time to time the maintainer adds to it,
+at the end, the new texts of the site, still in English, each one below a `// TODO translate` line. To find the texts
+still to translate, search the file for `TODO`.
 
 ```js
-  // IT: "Vai alla mia posizione"
-  "locate": "Go to my location",
+    // TODO translate
+    "locate": "Go to my location",
 ```
 
-becomes, in `i18n/fr.js`:
+becomes:
 
 ```js
-  "locate": "Aller à ma position",
+    "locate": "Aller à ma position",
 ```
 
 * Only the text between the quotes changes. The name before the colon stays as it is.
+* The `// TODO translate` line can be deleted once the text is translated (or left: a text that is no longer the
+  same as English counts as translated anyway). If a text is right as it is in English (a brand name, a word that is
+  the same in both languages), delete its `// TODO translate` line, and it counts as translated.
 * Some texts have variable parts: keep `${…}`, the letters before `=>` and everything around them exactly as they
   are, and move them where they fit in the sentence. For example
   `` agoDays: n => `${n} days ago` `` becomes `` agoDays: n => `il y a ${n} jours` ``.
@@ -48,9 +51,7 @@ becomes, in `i18n/fr.js`:
 * Names with `/` are texts inside a group: `"josmMulti/zoom"` is the text `zoom` of the group `josmMulti`. In the file
   they can be written either way, as a single line with `/` or inside a block `josmMulti: { zoom: … }`.
 
-The section "Same as English" of the list shows texts that are in the file but identical to English: if they are
-meant to stay so (a brand name, a word that is the same in both languages), there is nothing to do. The section
-"No longer used" shows texts the site does not have any more: they can be deleted.
+Texts the site does not have any more are deleted from the file by the maintainer.
 
 ## How to send a translation
 
@@ -59,7 +60,7 @@ There are two ways, whichever is easier:
 1. **On GitHub, without installing anything.** Open [`i18n/fr.js`](../i18n/fr.js), press the pencil ("Edit this
    file"), make the changes and press "Propose changes". GitHub makes a copy of the project for you and sends the
    change as a *pull request*: the maintainer sees what changed, line by line, and adds it to the site.
-2. **In an issue.** Copy the filled-in lines of `i18n/fr-missing.md` (or the whole file) into a comment of the
+2. **In an issue.** Copy the translated lines of `i18n/fr.js` into a comment of the
    language's issue, or open a [new issue](https://github.com/ivanbranco/tree-osm-qa/issues/new). The maintainer
    copies them into the language file.
 
@@ -77,9 +78,12 @@ translate. The maintainer creates `i18n/<code>.js` and its list of missing texts
 
 ## For the maintainer
 
-`python -I scripts/i18n_missing.py` compares every `i18n/<code>.js` with the English texts in `index.html`, rewrites
-`i18n/<code>-missing.md` and writes the percentage of each language in the line `const LANG_DONE` of `index.html`,
+`python -I scripts/i18n_missing.py` compares every `i18n/<code>.js` with the English texts in `index.html`, adds the
+missing texts at the end of the language file (in English, below a `// TODO translate` line), lists the texts of the
+file that the site no longer uses (to delete) and writes the percentage of each language in the line `const LANG_DONE` of `index.html`,
 which decides whether the language is shown (`LANG_MIN`, 70). `LANGS_HIDDEN` keeps a language hidden even above the
 threshold, for example while it is being proofread. Texts that are the same in Italian and English (DendrOSM, JOSM…)
-are not counted. A new language needs only its file in `i18n/` and a run of the script; for dates and numbers,
+are not counted. Since the script changes the language files, run it after getting the translators' latest changes
+(pull), so that they and the new lines do not overlap. A new language needs only its file in `i18n/` (it can start
+as `window.DENDROSM_I18N = {};`: the script fills it with all the texts in English) and a run of the script; for dates and numbers,
 `LOCALES` in `index.html` gives its locale (`fr-FR`).

@@ -411,7 +411,7 @@ if (WORLD) document.body.classList.add("world");
 // LANGS_READY: le lingue con il link in alto, scelte dalla lingua del browser o dalla scelta salvata: italiano, inglese e
 // quelle con almeno LANG_MIN % di frasi tradotte, tranne LANGS_HIDDEN (es. in attesa di rilettura). Le altre si
 // vedono solo con #lang=fr nell'indirizzo, per chi traduce.
-const LANG_DONE = { fr: 99 };
+const LANG_DONE = { fr: 97 };
 const LANG_MIN = 70, LANGS_HIDDEN = ["fr"];
 const LANGS = ["it", "en", ...Object.keys(LANG_DONE)];
 const LANGS_READY = ["it", "en", ...Object.keys(LANG_DONE).filter(l => LANG_DONE[l] >= LANG_MIN && !LANGS_HIDDEN.includes(l))];

@@ -1,6 +1,6 @@
 // DendrOSM – French texts (issue #103). How to translate: docs/translating.md
-// The texts still to translate are listed in i18n/fr-missing.md, already in the format of this file: copy them
-// here, before the last "};", and replace the English text. Texts missing here appear in English on the site.
+// The texts still to translate are already in this file, in English, each below a "// TODO translate" line (new
+// ones are added at the end): replace the English text with the translation. To find them, search for "TODO".
 // Names with "/" are texts inside a group (for example "josmMulti/zoom"); groups can also be written as blocks, as below.
 // First version: machine translation (Mistral) by sylvain-m, to be proofread.
 window.DENDROSM_I18N = {
@@ -642,4 +642,49 @@ window.DENDROSM_I18N = {
     recMt: l => `Recensé sur ${l}`,
     recInat: (l, n) => `${n > 1 ? "Observations" : "Observation"} sur ${l}`,
     stump: "Souche", stumpOf: b => `${b} (souche)`, unknownSpecies: "Espèce inconnue",
+
+    // ---- Added in English on 2026-11-29 by scripts/i18n_missing.py: replace the English text with the translation ----
+    // TODO translate
+    "issueOpts/photo_shared": "Same photo as a tree more than 500 m away",
+    // TODO translate
+    "issueOpts/ref_shared": "Same wikidata or ref:inaturalist.org as a tree more than 500 m away",
+    // TODO translate
+    "issueOpts/in_building": "Inside a building, without covered, indoor or location",
+    // TODO translate
+    "cmp/st/on": "Detailed drawing",
+    // TODO translate
+    "cmp/st/off": "Schematic drawing",
+    // TODO translate
+    "cmp/st/note": sp => `Detailed drawing: a model of ${sp} generated with SeedThree and brought to the mapped measurements; it does not reproduce the shape of the real tree.`,
+    // TODO translate
+    "cmp/st/noCrown": "The crown diameter is not mapped: the crown is the typical one of the model.",
+    // TODO translate
+    "cmp/st/typCrown": (w, rc) => `The typical tree also has the typical crown for its trunk: diameter ${w} (crown diameter/circumference = ${rc}, median of OSM data for the species).`,
+    // TODO translate
+    "cmp/st/typCrownModel": "The typical tree has the typical crown of the model.",
+    // TODO translate
+    "cmp/st/mixed": "Trees of species without a model, or with measurements the model cannot represent, stay schematic.",
+    // TODO translate
+    "cmp/st/refsNote": "The trunk has the circumference mapped at 1.3 m above the ground and the bark of the species; the height includes the crown.",
+    // TODO translate
+    "cmp/st/cut": "The wood-coloured circle is the mapped circumference, at 1.3 m above the ground; around it, the bark of the model below that height (the flare at the base).",
+    // TODO translate
+    "cmp/st/cuts": "Trunks cut at 1.3 m above the ground: the wood-coloured circle is the mapped circumference; around it, the bark of the model below that height.",
+    // TODO translate
+    "cmp/st/crowns": "Crowns seen from above: the circle is the mapped crown diameter.",
+    // TODO translate
+    "cmp/st/planNote": "Scale drawing seen from above, side by side.",
+    // TODO translate
+    "why/photo_shared": "The same photo (Commons file in wikimedia_commons or image, address in image, mapillary, panoramax or image:fotoshi) is also on another tree or tree stump of the region, more than 500 m from this one. A photo can show several nearby trees, such as a row: under 500 m it is not reported.",
+    // TODO translate
+    "why/ref_shared": "The same item of wikidata=* (which indicates the single tree) or the same observation of ref:inaturalist.org is also on another tree or tree stump of the region, more than 500 m from this one. Items that are a taxon already have their own error and are not compared.",
+    // TODO translate
+    "why/in_building": "The node is inside a building (a way or relation with building=*), at least 1 m from the wall, and the tree has no covered=*, indoor=* or location=*. A tree under a roof has covered=yes, one inside (a greenhouse, an atrium) indoor=yes, one on a roof location=roof. building=no and buildings mapped as nodes do not count. The comparison with buildings is computed separately and can be a few weeks behind: a tree moved since then is not flagged.",
+    // TODO translate
+    "issue/photo_shared": (tag, nodes, more) => `${tag}: the same photo is also on ${nodes.length + more > 1 ? "nodes" : "node"} ${nodes.join(", ")}${more ? ` and ${more} more` : ""}`,
+    // TODO translate
+    "issue/ref_shared": (tag, nodes, more) => `${tag} is also on ${nodes.length + more > 1 ? "nodes" : "node"} ${nodes.join(", ")}${more ? ` and ${more} more` : ""}`,
+    // TODO translate
+    "issue/in_building": (el, bt, m) => `inside building ${el} (building=${bt}), ${m} from the wall`,
+    "recInatAll": (n, l) => `${l(`${n} observations`)} sur iNaturalist`,
 };
