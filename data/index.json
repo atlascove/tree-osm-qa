@@ -145,13 +145,13 @@
    "updated": "2026-11-27T00:05:17Z"
   },
   "bulgaria": {
-   "count": 29420,
+   "count": 29929,
    "errors": 55,
    "name": "Bulgaria",
-   "osm_base": "2026-11-26T23:28:19Z",
-   "sha1": "ee274cca778b1077f2bc1f8383de911be1b349d4",
-   "tried": "2026-11-26",
-   "updated": "2026-11-26T23:29:48Z"
+   "osm_base": "2026-11-29T15:10:00Z",
+   "sha1": "f90a2244504b036a3ae3e5f6eeaf8ce1724564c0",
+   "tried": "2026-11-29",
+   "updated": "2026-11-29T15:12:07Z"
   },
   "burgenland": {
    "count": 15021,
@@ -514,13 +514,13 @@
    "updated": "2026-11-28T15:38:49Z"
   },
   "lettonia": {
-   "count": 104992,
+   "count": 105026,
    "errors": 39,
    "name": "Lettonia",
-   "osm_base": "2026-11-26T23:28:19Z",
-   "sha1": "06178c14f0dbd2a3a4db3e989aac7d5ce5817b48",
-   "tried": "2026-11-26",
-   "updated": "2026-11-26T23:30:35Z"
+   "osm_base": "2026-11-29T15:11:01Z",
+   "sha1": "7cf59985864b6d5a86d52c92f8d7a018ea33c62b",
+   "tried": "2026-11-29",
+   "updated": "2026-11-29T15:12:52Z"
   },
   "liechtenstein": {
    "count": 11887,
@@ -541,13 +541,13 @@
    "updated": "2026-11-26T21:31:54Z"
   },
   "lituania": {
-   "count": 89419,
+   "count": 89425,
    "errors": 117,
    "name": "Lituania",
-   "osm_base": "2026-11-26T23:29:21Z",
-   "sha1": "3a6f1609eb1978bb15c097c7cbb87ebac625f4ea",
-   "tried": "2026-11-26",
-   "updated": "2026-11-26T23:31:20Z"
+   "osm_base": "2026-11-29T15:12:01Z",
+   "sha1": "41a2bfb756a31c73543da00fc66792971a47e260",
+   "tried": "2026-11-29",
+   "updated": "2026-11-29T15:13:38Z"
   },
   "lodzkie": {
    "count": 106066,
