@@ -5986,7 +5986,10 @@
 ],
 "heritage": [],
 "image": "Omiya no Matsu.JPG",
-"taxa": [],
+"mon": true,
+"taxa": [
+"Q59668787"
+],
 "taxon": false,
 "wp": {}
 },
@@ -84828,7 +84831,10 @@
 ],
 "heritage": [],
 "image": "千葉市羽衣の松.jpg",
-"taxa": [],
+"mon": true,
+"taxa": [
+"Q59668787"
+],
 "taxon": false,
 "wp": {}
 },
