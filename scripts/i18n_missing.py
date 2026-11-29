@@ -5,17 +5,19 @@ Le frasi che mancano le aggiunge in fondo al file della lingua, in inglese, sott
 traduttore le trova già lì e sostituisce il testo. Una frase conta come da tradurre finché è uguale all'inglese e ha
 il segno TODO; uguale all'inglese senza segno = lasciata così di proposito. Le frasi uguali in italiano e in inglese
 (DendrOSM, JOSM...) non si contano. Stampa le frasi del file che il sito non usa più (da cancellare a mano).
+Salva i testi inglesi in i18n/en-last.json: al lancio dopo, sopra una frase già tradotta il cui inglese è cambiato
+mette «// TODO check: the English text changed and is now: …», e la frase conta come da tradurre finché il segno c'è
+(sul sito resta la traduzione vecchia). Una frase ancora in inglese con TODO translate prende il testo nuovo.
 Prima di lanciarlo, scaricare le modifiche del traduttore (pull), perché lo script riscrive il suo file.
 Scrive anche la percentuale di frasi tradotte nella riga «const LANG_DONE» di index.html: sotto LANG_MIN (70%) la
 lingua non ha il link in alto sul sito.
 
-Uso: python -I scripts/i18n_missing.py          (tutte le lingue di i18n/)
-     python -I scripts/i18n_missing.py fr       (una sola)
+Uso: python -I scripts/i18n_missing.py          (sempre tutte le lingue di i18n/)
 """
 import datetime
+import json
 import pathlib
 import re
-import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SEP = "/"   # separatore dei nomi delle frasi annidate ("josmMulti/zoom"): alcuni nomi contengono il punto ("a2.1")
@@ -162,10 +164,11 @@ class Parser:
                 self.ws()
                 if self.s[self.i] == "{":
                     self.obj(name + SEP, out)
-                else:
-                    out[name] = (self.raw(",}"), line)
+                else:   # (testo, riga del nome, posizione del valore nel file)
+                    start = self.i
+                    out[name] = (self.raw(",}"), line, start)
             elif self.s[self.i] in ",}":   # forma breve { nome }
-                out[name] = (k, line)
+                out[name] = (k, line, None)
             else:
                 raise JSError(f"atteso ':' dopo {k!r} alla riga {line}")
             # fine dell'ultimo valore e se ha la virgola: servono per aggiungere frasi in fondo (add_missing)
@@ -197,6 +200,9 @@ def read_index():
 
 
 TODO = "TODO translate"   # segno sulla riga prima di una frase aggiunta in inglese dallo script
+CHECK = "TODO check"      # segno sulla riga prima di una frase tradotta il cui inglese è cambiato dopo
+# I testi inglesi dell'ultimo lancio: al lancio dopo, una frase inglese diversa da qui è stata cambiata
+LAST = ROOT / "i18n" / "en-last.json"
 
 
 def read_lang(path):
@@ -234,30 +240,86 @@ def quote(n):
     return '"' + n.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
-def marked(src, line):
-    """La frase che inizia alla riga `line` ha il segno TODO sulla riga prima?"""
+def marked(src, line, mark):
+    """La frase che inizia alla riga `line` ha il segno `mark` sulla riga prima?"""
     lines = src.split("\n")
-    return line >= 2 and TODO in lines[line - 2]
+    return line >= 2 and mark in lines[line - 2]
 
 
-def report(lang, idx):
+def check_line(src, line, name):
+    """Numero della riga «// TODO check "nome": …» nei commenti subito sopra la riga `line`, o None. Il nome serve
+    perché su una riga possono esserci più frasi (pageTitle: …, title: …)."""
+    lines, tag = src.split("\n"), f"// {CHECK} {quote(name)}:"
+    k = line - 1
+    while k >= 1 and lines[k - 1].strip().startswith("//"):
+        if tag in lines[k - 1]:
+            return k
+        k -= 1
+    return None
+
+
+def line_start(src, line):
+    """Posizione nel testo dell'inizio della riga `line` (contando da 1)."""
+    pos = 0
+    for _ in range(line - 1):
+        pos = src.index("\n", pos) + 1
+    return pos
+
+
+def mark_changed(path, src, tr, names, en, last):
+    """Frasi il cui inglese è cambiato dall'ultimo lancio. Se nel file c'è ancora l'inglese vecchio con TODO translate,
+    lo sostituisce con il nuovo; se è tradotta (o lasciata in inglese di proposito), le mette sopra una riga
+    «// TODO check: …» con il testo inglese nuovo, al posto di quella che c'era già. Restituisce quante ne ha segnate."""
+    nl = "\r\n" if "\r\n" in src else "\n"
+    edits, checked = [], 0   # (posizione, quanti caratteri togliere, testo da mettere)
+    for n in names:
+        if n not in tr or tr[n][2] is None:
+            continue
+        val, line, start = tr[n]
+        if val == last[n] and marked(src, line, TODO):
+            edits.append((start, len(val), en[n][0]))
+            continue
+        pos = line_start(src, line)
+        indent = re.match(r"[ \t]*", src[pos:]).group(0)
+        note = f"{indent}// {CHECK} {quote(n)}: the English text changed and is now: {' '.join(en[n][0].split())}"
+        old = check_line(src, line, n)
+        if old:   # già segnata a un lancio di prima: vale l'inglese di adesso
+            a, b = line_start(src, old), line_start(src, old + 1)
+            edits.append((a, b - a, note + nl))
+        else:
+            edits.append((pos, 0, note + nl))
+        checked += 1
+    for pos, cut, text in sorted(edits, reverse=True):   # dal fondo, così le posizioni prima restano giuste
+        src = src[:pos] + text + src[pos + cut:]
+    if edits:
+        path.write_text(src, encoding="utf-8", newline="")
+    return checked
+
+
+def report(lang, idx, last):
     path = ROOT / "i18n" / f"{lang}.js"
     en, it = idx["en"], idx.get("it", {})
     tr, src, p = read_lang(path)
     same_it_en = {n for n in en if n in it and it[n][0] == en[n][0]}
     needed = [n for n in en if n not in same_it_en]
+    changed = [n for n in needed if n in last and last[n] != en[n][0]]
+    checked = mark_changed(path, src, tr, changed, en, last) if changed else 0
+    tr, src, p = read_lang(path)
     missing = [n for n in needed if n not in tr]
     added = len(missing)
     if missing:
         src = add_missing(path, src, p, missing, en)
         tr, src, p = read_lang(path)
-    # da tradurre: ancora uguali all'inglese e con il segno TODO; uguali senza segno = lasciate così di proposito
-    todo = [n for n in needed if n in tr and tr[n][0] == en[n][0] and marked(src, tr[n][1])]
+    # da tradurre: ancora uguali all'inglese e con il segno TODO translate (uguali senza segno = lasciate così di
+    # proposito), oppure con il segno TODO check (l'inglese è cambiato dopo la traduzione)
+    todo = [n for n in needed if n in tr and (tr[n][0] == en[n][0] and marked(src, tr[n][1], TODO)
+                                              or check_line(src, tr[n][1], n))]
     stale = [n for n in tr if n not in en]
     done = len(needed) - len(todo)
     pct = 100 * done // max(len(needed), 1)
-    print(f"{lang}: {done}/{len(needed)} tradotte ({pct}%), {len(todo)} da tradurre"
-          f" ({added} aggiunte ora in inglese in fondo a i18n/{lang}.js)")
+    print(f"{lang}: {done}/{len(needed)} tradotte ({pct}%), {len(todo)} da tradurre o controllare"
+          f" ({added} aggiunte ora in inglese in fondo a i18n/{lang}.js, {checked} segnate ora perché l'inglese è"
+          " cambiato)")
     if stale:   # di solito frasi rinominate in index.html: si possono cancellare dal file della lingua
         print(f"  non più usate dal sito: " + ", ".join(f"{n} (riga {tr[n][1]})" for n in stale))
     return pct
@@ -289,8 +351,14 @@ def write_done(pct):
 
 def main():
     idx = read_index()
-    langs = sys.argv[1:] or sorted(p.stem for p in (ROOT / "i18n").glob("*.js"))
-    write_done({lang: report(lang, idx) for lang in langs})
+    # sempre tutte le lingue: la fotografia dell'inglese è una sola, e una lingua saltata perderebbe i cambiamenti
+    langs = sorted(p.stem for p in (ROOT / "i18n").glob("*.js"))
+    last = json.loads(LAST.read_text(encoding="utf-8")) if LAST.exists() else {}
+    if not last:
+        print(f"{LAST.relative_to(ROOT)} non c'è ancora: i cambiamenti dell'inglese si vedranno dal prossimo lancio")
+    write_done({lang: report(lang, idx, last) for lang in langs})
+    LAST.write_text(json.dumps({n: v[0] for n, v in idx["en"].items()}, ensure_ascii=False, indent=1) + "\n",
+                    encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

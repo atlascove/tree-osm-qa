@@ -51,6 +51,17 @@ becomes:
 * Names with `/` are texts inside a group: `"josmMulti/zoom"` is the text `zoom` of the group `josmMulti`. In the file
   they can be written either way, as a single line with `/` or inside a block `josmMulti: { zoom: … }`.
 
+When the English text of a sentence already translated changes, the sentence gets a line above it with the new
+English text:
+
+```js
+    // TODO check "locate": the English text changed and is now: "Go to my current location"
+    "locate": "Aller à ma position",
+```
+
+Update the translation if needed, then delete the `// TODO check` line: until then the sentence counts as not
+translated (the site keeps showing the old translation).
+
 Texts the site does not have any more are deleted from the file by the maintainer.
 
 ## How to send a translation
@@ -81,7 +92,9 @@ translate. The maintainer creates `i18n/<code>.js` and its list of missing texts
 `python -I scripts/i18n_missing.py` compares every `i18n/<code>.js` with the English texts in `index.html`, adds the
 missing texts at the end of the language file (in English, below a `// TODO translate` line), lists the texts of the
 file that the site no longer uses (to delete) and writes the percentage of each language in the line `const LANG_DONE` of `index.html`,
-which decides whether the language is shown (`LANG_MIN`, 70). `LANGS_HIDDEN` keeps a language hidden even above the
+which decides whether the language is shown (`LANG_MIN`, 70). It also saves the English texts in `i18n/en-last.json`:
+at the next run, a translated sentence whose English text changed in the meantime gets the `// TODO check` line (a
+sentence still in English below `// TODO translate` simply gets the new English text). `LANGS_HIDDEN` keeps a language hidden even above the
 threshold, for example while it is being proofread. Texts that are the same in Italian and English (DendrOSM, JOSM…)
 are not counted. Since the script changes the language files, run it after getting the translators' latest changes
 (pull), so that they and the new lines do not overlap. A new language needs only its file in `i18n/` (it can start
