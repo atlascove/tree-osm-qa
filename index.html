@@ -784,6 +784,7 @@ const I18N = {
       species_unidentified: "Species non identificata (sp., spp.)", species_parentheses: "Parentesi in species", species_genus_abbr: "Species con il genere abbreviato", species_author: "Species con l'autore del nome",
       underscore: "Trattino basso (_) in species o genus", multiple_values: "Più valori (;) in species o genus", tag_in_value: "Tag scritto nel valore (=)",
       not_latin: "Species o genus in alfabeto non latino",
+      lang_name_caps: "Nome in una lingua tutto in maiuscolo",
       species_lang_only: "species:xx senza species", taxon_lang_only: "taxon:xx senza taxon",
       not_a_tree: "Pianta che non è un albero (Agave, Rosa)",
       too_slender: "Albero troppo slanciato (altezza > 100 × circonferenza)",
@@ -1007,6 +1008,7 @@ const I18N = {
       multiple_values: "Un nodo natural=tree è un solo albero, con un solo genere e una sola specie.",
       tag_in_value: "Questi tag non contengono «=»: il valore ha la forma di un tag (chiave=valore).",
       not_latin: "I nomi scientifici si scrivono in alfabeto latino.",
+      lang_name_caps: "I nomi comuni si scrivono con le maiuscole della lingua, di solito solo l'iniziale.",
       genus_mismatch: "La prima parola di species=* è il genere, e deve coincidere con genus=*.",
       name_taxon_missing: "La specie o il genere vanno in species=* o genus=* (il nome scientifico); name=* può restare.",
       name_taxon_mismatch: "name=* è il nome comune o scientifico di una specie o di un genere, e species=* o genus=* indicano un'altra cosa.",
@@ -1080,6 +1082,7 @@ const I18N = {
       underscore: kv => `${kv} contiene un trattino basso (_) al posto dello spazio`,
       multiple_values: kv => `${kv} contiene più valori separati da «;»`,
       tag_in_value: kv => `${kv} contiene "=": probabilmente un tag scritto nel valore`,
+      lang_name_caps: kv => `${kv} è tutto in maiuscolo`,
       not_latin: kv => `${kv} non è in alfabeto latino, come i nomi scientifici: il nome nella lingua locale va in species:xx (es. species:bg)`,
       species_lang_only: kv => `c'è ${kv} ma manca species=* (il nome scientifico)`,
       taxon_lang_only: kv => `c'è ${kv} ma manca taxon=*`,
@@ -1495,6 +1498,7 @@ const I18N = {
       species_unidentified: "Unidentified species (sp., spp.)", species_parentheses: "Parentheses in species", species_genus_abbr: "Species with the genus abbreviated", species_author: "Species with the author name",
       underscore: "Underscore (_) in species or genus", multiple_values: "Multiple values (;) in species or genus", tag_in_value: "Tag written in the value (=)",
       not_latin: "Species or genus in a non-Latin script",
+      lang_name_caps: "Name in a language in all caps",
       species_lang_only: "species:xx without species", taxon_lang_only: "taxon:xx without taxon",
       not_a_tree: "Plant that is not a tree (Agave, Rosa)",
       too_slender: "Tree too slender (height > 100 × circumference)",
@@ -1707,6 +1711,7 @@ const I18N = {
       multiple_values: "A natural=tree node is a single tree, with a single genus and a single species.",
       tag_in_value: "These tags never contain \"=\": the value has the form of a tag (key=value).",
       not_latin: "Scientific names are written in the Latin script.",
+      lang_name_caps: "Common names follow the capitalisation of the language, usually only the initial.",
       genus_mismatch: "The first word of species=* is the genus, and it must match genus=*.",
       name_taxon_missing: "The species or genus goes in species=* or genus=* (the scientific name); name=* can stay.",
       name_taxon_mismatch: "name=* is the common or scientific name of a species or genus, and species=* or genus=* point to something else.",
@@ -1777,6 +1782,7 @@ const I18N = {
       underscore: kv => `${kv} contains an underscore (_) instead of a space`,
       multiple_values: kv => `${kv} contains multiple values separated by ";"`,
       tag_in_value: kv => `${kv} contains "=": probably a tag written in the value`,
+      lang_name_caps: kv => `${kv} is all in capital letters`,
       not_latin: kv => `${kv} is not in the Latin script, unlike scientific names: the name in the local language goes in species:xx (e.g. species:bg)`,
       species_lang_only: kv => `${kv} is present but species=* (the scientific name) is missing`,
       taxon_lang_only: kv => `${kv} is present but taxon=* is missing`,
@@ -3394,7 +3400,7 @@ map.on("load", async () => {
     ["size", ["circumference", "height", "crown", "comma", "diameter_unit", "unit_format", "circ_diam_mismatch", "trunk_overlap", "number_invalid", "circumference_species", "height_species",
       "too_slender", "too_slender_species", "too_stocky", "date_too_recent", "small_monument", "stump_crown"]],
     ["name", ["species", "species_lowercase", "species_typo", "species_epithet_case", "species_hybrid_end", "species_common_name",
-      "species_unidentified", "species_truncated", "species_author", "species_parentheses", "species_genus_abbr", "species_lang_only", "taxon_lang_only", "not_a_tree", "underscore", "multiple_values", "tag_in_value",
+      "species_unidentified", "species_truncated", "species_author", "species_parentheses", "species_genus_abbr", "species_lang_only", "taxon_lang_only", "lang_name_caps", "not_a_tree", "underscore", "multiple_values", "tag_in_value",
       "not_latin", "placeholder_value", "stump_taxon", "genus", "genus_lowercase", "genus_typo", "genus_family", "genus_common_name", "genus_mismatch", "name_taxon_missing", "name_taxon_mismatch", "taxon_mismatch", "name_botanical"]],
     ["wikidata", ["wikidata_mismatch", "wikidata_name_mismatch", "wikidata_rank", "wikidata_not_taxon",
       "wikidata_redirect", "wikidata_deleted", "wikidata_is_taxon", "wikipedia_is_taxon", "wikidata_tree_species", "wikidata_far", "wikidata_photo_far"]],
@@ -5325,6 +5331,7 @@ const issueBase = (i, p) => {
     case "underscore": return String(p.und_keys || "").split(";").map(k => T[i](`${k}=${p[k]}`)).join("\n");
     case "multiple_values": return String(p.mv_keys || "").split(";").map(k => T[i](`${k}=${p[k]}`)).join("\n");   // mv_keys: fetch_trees.py
     case "tag_in_value": return String(p.eq_keys || "").split(";").map(k => T[i](`${k}=${p[k] ?? ""}`)).join("\n");   // eq_keys: fetch_trees.py
+    case "lang_name_caps": return String(p.caps_kv || "").split("\n").map(kv => T[i](kv)).join("\n");   // caps_kv: fetch_trees.py
     case "not_latin": return String(p.nl_keys || "").split(";").map(k => T[i](`${k}=${p[k] ?? ""}`)).join("\n");   // nl_keys: fetch_trees.py
     case "placeholder_value": return String(p.ph_keys || "").split(";").map(k => T[i](`${k}=${p[k] ?? ""}`)).join("\n");   // ph_keys: fetch_trees.py
     case "stump_taxon": return String(p.st_keys || "").split(";").map(k => T[i](`${k}=${p[k] ?? ""}`, p.stump)).join("\n");   // st_keys: fetch_trees.py

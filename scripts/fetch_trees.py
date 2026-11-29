@@ -3049,6 +3049,23 @@ def taxon_lang_only(t):
     return sorted((k, v) for k, v in t.items() if k.startswith("taxon:") and lang_key(TAXON_LANG, k))
 
 
+# Nome del genere in una lingua: genus:<codice lingua>, come species:xx
+GENUS_LANG = re.compile(r"^genus:([a-z]{2,3})(?:[-_][A-Za-z]{2,4})?$")
+
+
+def lang_name_caps(t):
+    """Nomi in una lingua (species:xx, genus:xx, taxon:xx) scritti tutti in maiuscolo (species:ro=PLOP EUROAMERICAN):
+    [(chiave, valore)]. Servono almeno due lettere maiuscole e nessuna minuscola; le scritture senza maiuscole (cinese,
+    giapponese…) non contano."""
+    out = []
+    for k, v in sorted(t.items()):
+        pat = (SPECIES_LANG if k.startswith("species:") else GENUS_LANG if k.startswith("genus:")
+               else TAXON_LANG if k.startswith("taxon:") else None)
+        if pat and lang_key(pat, k) and str(v).isupper() and sum(ch.isupper() for ch in str(v)) >= 2:
+            out.append((k, v))
+    return out
+
+
 def taxon_lang_moves(t, tl):
     """Nomi di taxon_lang_only (tl) che si possono scrivere in genus:xx o species:xx: (righe, tag).
     righe = [(chiave, valore, tipo, nome, "chiave nuova=valore nuovo")], tipo "g" se il valore è il nome comune di un
@@ -3767,6 +3784,9 @@ def checks(t, pos, osm_id=None):
         flag("taxon_lang_only", tx_lang="\n".join(f"{k}={v}" for k, v in tl),
              **({"tx_lang_mv": "\n".join(f"{k}={v}|{kind}|{n}|{nkv}" for k, v, kind, n, nkv in mv)} if mv else {}),
              **({"tx_lang_add": add} if add else {}))
+    # nomi in una lingua tutti in maiuscolo (species:ro=PLOP EUROAMERICAN): caps_kv = "chiave=valore" separati da "\n"
+    if caps := lang_name_caps(t):
+        flag("lang_name_caps", caps_kv="\n".join(f"{k}={v}" for k, v in caps))
     # una pianta che non è un albero, da species, genus o species:wikidata o, senza questi, dalla specie o dal genere
     # indicati da species:xx (lang_tx): nt_sp = il nome della specie o del genere, nt_nat = natural da usare (plant o
     # shrub)
