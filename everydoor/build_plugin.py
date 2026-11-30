@@ -281,11 +281,10 @@ def build_data():
     return data, langs
 
 
-def write_plugin():
+def plugin_files():
+    """(data, file del plugin con version 0, impronta): senza scrivere niente; lo usa anche scripts/status.py."""
     data, langs = build_data()
     icons = all_icons()
-    (PLUGIN / "icons").mkdir(parents=True, exist_ok=True)
-    (PLUGIN / "langs").mkdir(parents=True, exist_ok=True)
     dump = lambda d: json.dumps(d, ensure_ascii=False, indent=2) + "\n"
     head = "# Generato da everydoor/build_plugin.py (JSON, che è YAML valido): non modificare a mano\n"
     files = {"plugin.yaml": head + dump(data)}             # con version 0: serve solo per l'impronta
@@ -299,10 +298,17 @@ def write_plugin():
     files["icons/plugin.svg"] = ('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">\n'
                                f'<polygon points="{blob}" fill="#00b0f6" stroke="#0078a7" stroke-width="3" '
                                'stroke-linejoin="round"/>\n</svg>\n')
+    digest = hashlib.sha256("\0".join(f"{rel}\0{files[rel]}" for rel in sorted(files)).encode("utf-8")).hexdigest()
+    return data, files, digest, head, dump, icons
+
+
+def write_plugin():
+    data, files, digest, head, dump, icons = plugin_files()
+    (PLUGIN / "icons").mkdir(parents=True, exist_ok=True)
+    (PLUGIN / "langs").mkdir(parents=True, exist_ok=True)
     (OUT / "icon.svg").write_text(files["icons/plugin.svg"], encoding="utf-8", newline="\n")
     # Versione: Every Door aggiorna un plugin già installato solo se il numero è più alto. Sale da sola quando cambia
     # il contenuto (impronta di tutti i file); se non cambia nulla resta quella di everydoor/version.json.
-    digest = hashlib.sha256("\0".join(f"{rel}\0{files[rel]}" for rel in sorted(files)).encode("utf-8")).hexdigest()
     vfile = OUT / "version.json"
     ver = json.loads(vfile.read_text(encoding="utf-8")) if vfile.exists() else {"version": FIRST_VERSION - 1, "hash": ""}
     if ver["hash"] != digest:

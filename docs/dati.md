@@ -151,6 +151,17 @@ Median error of the estimate (same measure as for the general bands), with the s
 * `height_circ_ratio` of these species is unchanged: the check on the height/circumference ratio of the species and the trunk comparison window use it as before
 * The trees of the MASAF list that are not on OSM (monumental trees map) get the same estimate, from the same function
 
+## What to align
+
+`python scripts/status.py`, run by hand from time to time, prints a summary of what is behind, group by group: ✓ when a group is aligned, otherwise what is missing and the command to run. It writes nothing; the only network access is the SeedThree catalog on GitHub (read from `seedthree/vendor/` when present). "Old" means more than 30 days.
+
+* **iNaturalist**: species of `INAT_TAXA` without counts, regions never counted, old counts
+* **Species pages**: species of the wiki list "Tree species records" (the copy in `scripts/species_limits.json`) without a species page (and, for information, how many species of the wiki list "List of Species", `scripts/species_list.json`, have no page), pages in an older version of `scripts/species_template.html`, old pages
+* **SeedThree**: species of the SeedThree catalog that have a species page but no detailed drawing, species of `seedthree/species.json` without images, images made with another version of SeedThree. Catalog species that are in the reference list but have no species page are printed for information
+* **Translations**: for each language in `i18n/`, sentences to add, to translate or check, whose English has changed, no longer used (as `scripts/i18n_missing.py`, without writing)
+* **Regions** with old data
+* **Every Door plugin** no longer matching the reference lists or the common names
+
 ## Structure
 
 * `scripts/fetch_trees.py` – downloads from Overpass, computes the checks, writes the data
