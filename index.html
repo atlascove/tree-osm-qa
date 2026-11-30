@@ -484,7 +484,9 @@ const INAT_TAXA = {
   "populus-nigra": { "name": "Populus nigra", "genus": "Populus", "taxon": 47565 }
 };
 const INAT_PAGE = new URLSearchParams(location.search).get("inat");
-const INAT_SP = (!WORLD && INAT_TAXA[INAT_PAGE]) || null;
+// ?inat=all: le osservazioni di tutte le specie di INAT_TAXA insieme (INAT_SP.all; il nome lo dà L.inat.allName)
+const INAT_SP = WORLD ? null : INAT_PAGE === "all" ? { all: true, name: "", taxa: Object.values(INAT_TAXA) }
+  : INAT_TAXA[INAT_PAGE] ? { ...INAT_TAXA[INAT_PAGE], taxa: [INAT_TAXA[INAT_PAGE]] } : null;
 const INAT_FIELD = "OpenStreetMap (OSM)";
 // LANG_DONE: % di frasi tradotte di ogni lingua della comunità, la riga la riscrive scripts/i18n_missing.py (non a mano).
 // LANGS_READY: le lingue con il link in alto, scelte dalla lingua del browser o dalla scelta salvata: italiano, inglese e
@@ -730,6 +732,7 @@ const I18N = {
     inatBox: "Osservazioni iNaturalist",
     inat: {
       title: sp => `Osservazioni iNaturalist da collegare: ${sp}`,
+      allName: "tutte le specie",
       intro: (sp, field, acc) => `Osservazioni di <i>${sp}</i> su iNaturalist senza il campo «${field}», con la posizione pubblica e un'accuratezza nota fino a ${acc} m. Un'osservazione non compare più quando il campo contiene il link del nodo.`,
       noRegion: "Scegli una regione: le osservazioni si vedono solo nelle regioni coperte. In verde quelle con osservazioni da collegare.",
       topTitle: "Regioni con più osservazioni da collegare",
@@ -1499,6 +1502,7 @@ const I18N = {
     inatBox: "iNaturalist observations",
     inat: {
       title: sp => `iNaturalist observations to link: ${sp}`,
+      allName: "all species",
       intro: (sp, field, acc) => `Observations of <i>${sp}</i> on iNaturalist without the field “${field}”, with a public location and a known accuracy of up to ${acc} m. An observation no longer appears when the field contains the link of the node.`,
       noRegion: "Choose a region: the observations are shown only in the covered regions. In green those with observations to link.",
       topTitle: "Regions with the most observations to link",
@@ -2152,6 +2156,7 @@ if (INAT_SP) {
   document.getElementById("comp-box").hidden = true;
   document.getElementById("inat-box").hidden = false;
   document.getElementById("inat-box").open = true;
+  if (INAT_SP.all) INAT_SP.name = L.inat.allName;
   document.getElementById("subtitle").textContent = L.inat.title(INAT_SP.name);
   document.title = `DendrOSM – ${L.inat.title(INAT_SP.name)}`;
 }
@@ -2482,8 +2487,21 @@ const indexP = getJSON(BASE + (WORLD ? "data/world/index.json" : "data/index.jso
 // osservazioni di iNaturalist da collegare, contate per regione (data/inat/<scheda>.json, scripts/fetch_inat_todo.py,
 // lanciato a mano): { updated, regions: { slug: n }, points: { slug: [[lon, lat]] }, dates } della specie di INAT_SP
 // (points: la posizione di ogni osservazione da collegare), o null se il file manca
-const inatTodoP = !INAT_SP ? Promise.resolve(null) : getJSON(`data/inat/${encodeURIComponent(INAT_PAGE)}.json`)
-  .then(d => ({ updated: d.updated, regions: d.regions || {}, points: d.points || {}, dates: d.dates || {} }), () => null);
+// Con ?inat=all i file di tutte le specie, sommati: numeri e punti insieme, la data più vecchia; una regione conta come
+// contata (dates) solo se lo è per tutte le specie, se no la mappa chiede sempre dal vivo
+const inatTodoP = !INAT_SP ? Promise.resolve(null) : Promise.all((INAT_SP.all ? Object.keys(INAT_TAXA) : [INAT_PAGE])
+  .map(k => getJSON(`data/inat/${encodeURIComponent(k)}.json`).catch(() => null))).then(list => {
+    const ok = list.filter(Boolean);
+    if (!ok.length) return null;
+    const out = { updated: ok.map(d => d.updated).sort()[0], regions: {}, points: {}, dates: {} };
+    for (const d of ok) {
+      for (const [s, n] of Object.entries(d.regions || {})) out.regions[s] = (out.regions[s] || 0) + n;
+      for (const [s, p] of Object.entries(d.points || {})) out.points[s] = (out.points[s] || []).concat(p);
+    }
+    if (ok.length === list.length) for (const s of Object.keys(ok[0].dates || {}))
+      if (ok.every(d => d.dates && d.dates[s])) out.dates[s] = ok.map(d => d.dates[s]).sort()[0];
+    return out;
+  });
 indexP.catch(() => {});
 const regionsP = WORLD ? Promise.resolve([]) : getJSON("scripts/regions.json");   // nome e gruppo (es. "Italia") di ogni regione
 regionsP.catch(() => {});
@@ -4913,7 +4931,11 @@ map.on("load", async () => {
     const sp = INAT_SP, INAT_Z = 13, INAT_ACC = 20, INAT_MIN_R = 15, INAT_MAX = 200, INAT_TOP = 15;
     // richiesta di nuovi conteggi (Action «Update iNaturalist counts»): issue già compilata con specie e data attuale
     const INAT_REQ = "https://github.com/ivanbranco/tree-osm-qa/issues/new?template=inat-counts.yml";
-    const isSp = p => !p.stump && ((p.sp_key || p.species) === sp.name || (!p.species && (p.genus === sp.genus || p.taxon === sp.name)));
+    // albero della specie t (o del solo genere); con ?inat=all ogni osservazione si confronta con la sua specie (o.sp)
+    const isSpOf = (t, p) => !p.stump && ((p.sp_key || p.species) === t.name || (!p.species && (p.genus === t.genus || p.taxon === t.name)));
+    const isSp = p => sp.taxa.some(t => isSpOf(t, p));
+    // specie dell'elenco di un'osservazione: il suo taxon o un antenato (sottospecie, varietà…)
+    const spOfObs = tx => sp.taxa.find(t => tx && (tx.id === t.taxon || (tx.ancestor_ids || []).includes(t.taxon))) || sp.taxa[0];
     const distM = (a, b) => {   // metri, approssimazione equirettangolare (bastano per distanze di qualche decina di metri)
       const k = Math.PI / 180, x = (b[0] - a[0]) * k * Math.cos((a[1] + b[1]) / 2 * k), y = (b[1] - a[1]) * k;
       return Math.hypot(x, y) * 6371000;
@@ -5005,7 +5027,8 @@ map.on("load", async () => {
         o.ref = refOf.get(String(o.id)) || null;    // albero che ha già l'osservazione in ref:inaturalist.org
         // con ref la linea va solo verso quell'albero, a qualunque distanza
         o.cand = o.ref ? [{ f: o.ref, d: distM(o.c, o.ref.geometry.coordinates) }]
-          : spTrees.map(f => ({ f, d: distM(o.c, f.geometry.coordinates) })).filter(x => x.d <= rOf(o)).sort((a, b) => a.d - b.d);
+          : spTrees.filter(f => sp.taxa.length === 1 || isSpOf(o.sp, f.properties))
+            .map(f => ({ f, d: distM(o.c, f.geometry.coordinates) })).filter(x => x.d <= rOf(o)).sort((a, b) => a.d - b.d);
       }
       map.getSource("inat-obs").setData(fc(obs.map(o => pt(o.c, { id: o.id, near: o.cand.length > 0, ref: !!o.ref }))));
       map.getSource("inat-links").setData(fc(obs.flatMap(o => o.cand.map(x => ({ type: "Feature", properties: {},
@@ -5034,10 +5057,11 @@ map.on("load", async () => {
       const hit = inatCache.find(x => x.region === current && x.full && x.box[0] <= vb[0] && x.box[1] <= vb[1] && x.box[2] >= vb[2] && x.box[3] >= vb[3]);
       if (hit) { obs = hit.obs.filter(o => inView(o.c)).map(o => ({ ...o })); total = obs.length; state = ""; classify(); return; }
       state = "loading"; renderInat();
-      const q = new URLSearchParams({ taxon_id: sp.taxon, without_field: INAT_FIELD, geoprivacy: "open", taxon_geoprivacy: "open",
+      const q = new URLSearchParams({ taxon_id: sp.taxa.map(t => t.taxon).join(","), without_field: INAT_FIELD, geoprivacy: "open", taxon_geoprivacy: "open",
         acc_below: INAT_ACC + 1, swlat: b.getSouth(), swlng: b.getWest(), nelat: b.getNorth(), nelng: b.getEast(),
         per_page: INAT_MAX, order_by: "id", order: "desc",
-        fields: "(id:!t,location:!t,positional_accuracy:!t,observed_on:!t,user:(login:!t),photos:(url:!t))" });
+        fields: "(id:!t,location:!t,positional_accuracy:!t,observed_on:!t,user:(login:!t),photos:(url:!t)"
+          + (sp.all ? ",taxon:(id:!t,ancestor_ids:!t))" : ")") });
       let r = null;
       try { r = await fetch("https://api.inaturalist.org/v2/observations?" + q).then(x => x.ok ? x.json() : null); } catch (e) {}
       if (my !== seq) return;                          // nel frattempo la mappa si è spostata
@@ -5046,7 +5070,7 @@ map.on("load", async () => {
       obs = (r.results || []).filter(o => o.location && o.positional_accuracy != null).map(o => {
         const [lat, lon] = o.location.split(",").map(Number);
         return { id: o.id, c: [lon, lat], acc: o.positional_accuracy, date: o.observed_on || "", user: o.user?.login || "",
-          photo: o.photos?.[0]?.url || "" };
+          photo: o.photos?.[0]?.url || "", sp: spOfObs(o.taxon) };
       }).filter(o => !open || inGeometry(o.c, open.geometry));   // fuori dalla regione non ci sono alberi da confrontare
       // in memoria per i ritagli (full: la risposta le contiene tutte, non solo le prime INAT_MAX); al massimo 20 viste
       inatCache.unshift({ region: current, box: vb, full: total <= INAT_MAX, obs: obs.map(o => ({ ...o })) });
@@ -5071,10 +5095,10 @@ map.on("load", async () => {
           <div><button type="button" data-copy="${p.id}">${esc(L.inat.copy)}</button> <button type="button" data-card="${p.id}">${esc(L.inat.card)}</button></div></div>`; }).join("");
       popup = new maplibregl.Popup({ maxWidth: "280px", focusAfterOpen: false }).setLngLat(o.c).setHTML(`<div class="card inat-card">
         ${o.photo ? `<a href="${obsLink(o.id)}" target="_blank" rel="noopener"><img src="${esc(o.photo.replace("/square.", "/small."))}" alt=""></a>` : ""}
-        <h3>${link(obsLink(o.id), "iNaturalist " + o.id)}</h3>
+        <h3>${link(obsLink(o.id), "iNaturalist " + o.id)}</h3>${sp.all ? `<div><i>${esc(o.sp.name)}</i></div>` : ""}
         <div>${esc(L.inat.by(o.user, o.date))} · ${esc(L.inat.acc(o.acc))}</div>
         ${o.ref ? `<h4>${esc(L.inat.refTitle)}</h4><div class="note">${esc(L.inat.refText)}</div>${cands}`
-          : `<h4>${esc(L.inat.candTitle(sp.name, rOf(o)))}</h4>${cands || `<div class="note">${esc(L.inat.noCand)}</div>`}`}
+          : `<h4>${esc(L.inat.candTitle(o.sp.name, rOf(o)))}</h4>${cands || `<div class="note">${esc(L.inat.noCand)}</div>`}`}
         <div>${L.inat.openAt(link(`https://www.openstreetmap.org/#map=20/${o.c[1].toFixed(6)}/${o.c[0].toFixed(6)}`, "OSM"),
           link(`https://www.openstreetmap.org/edit?editor=id#map=20/${o.c[1].toFixed(6)}/${o.c[0].toFixed(6)}`, "iD"))}</div>
         <div class="note">${esc(L.inat.howTo(INAT_FIELD))}</div></div>`).addTo(map);
@@ -5104,19 +5128,19 @@ map.on("load", async () => {
     };
     function renderInat() {
       if (!box.open) return;
-      const item = o => `<li><a href="#" data-obs="${o.id}">${o.id}</a> <span class="note">${esc(o.ref ? L.inat.refShort(o.ref.properties.id)
+      const item = o => `<li><a href="#" data-obs="${o.id}">${o.id}</a>${sp.all ? ` <i>${esc(o.sp.name)}</i>` : ""} <span class="note">${esc(o.ref ? L.inat.refShort(o.ref.properties.id)
         : o.cand.length ? L.inat.cand(o.cand.length, Math.round(o.cand[0].d)) : L.inat.noCandShort)}</span></li>`;
       const refd = obs.filter(o => o.ref), near = obs.filter(o => !o.ref && o.cand.length), far = obs.filter(o => !o.cand.length);
       const ptsHere = !!(current && inatTodo && (inatTodo.points[current] || []).length);
       const msg = state ? (state === "zoomIn" ? L.inat.zoomIn(INAT_Z) + (ptsHere ? " " + L.inat.clusterHint : "") : L.inat[state])
         : !obs.length ? L.inat.none : "";
-      // senza regione: le regioni con più osservazioni da collegare (data/inat_todo.json), un clic la apre
+      // senza regione: le regioni con più osservazioni da collegare (data/inat/<scheda>.json), un clic la apre
       const top = state === "noRegion" && inatTodo ? Object.entries(inatTodo.regions).filter(([s, n]) => idx[s] && n > 0)
         .sort((a, b) => b[1] - a[1]).slice(0, INAT_TOP) : [];
       const topHtml = top.length ? `<h4>${esc(L.inat.topTitle)}</h4><ol>${top.map(([s, n]) =>
         `<li><a href="#" data-region="${esc(s)}">${esc(regionName(s))}</a> <span class="note">${fmtN(n)}</span></li>`).join("")}</ol>
         <div class="note">${esc(L.inat.countsDate(new Date(inatTodo.updated + "T00:00:00").toLocaleDateString(LOC)))}${countsAge()}
-        <a class="req-upd" href="${esc(INAT_REQ + `&species=${encodeURIComponent(sp.name)}&title=${encodeURIComponent("iNaturalist counts: " + sp.name)}`
+        <a class="req-upd" href="${esc(INAT_REQ + `&species=${encodeURIComponent(sp.all ? "all" : sp.name)}&title=${encodeURIComponent("iNaturalist counts: " + sp.name)}`
           + `&notes=${encodeURIComponent("Current counts: " + inatTodo.updated)}`)}" target="_blank" rel="noopener">${UPDATE_ICON}${esc(L.inat.requestUpdate)}</a></div>` : "";
       el.innerHTML = `<div class="note">${L.inat.intro(esc(sp.name), esc(INAT_FIELD), INAT_ACC)}</div>
         <div class="inat-leg">${dot("#2e7d32")}${esc(L.inat.legTree(sp.name))}<br>${dot("#ef6c00")}${esc(L.inat.legNear)}<br>${dot("#c62828")}${esc(L.inat.legFar)}<br><span class="inat-star" style="color:${INAT_STAR}">★</span>${esc(L.inat.legRef)}</div>`
