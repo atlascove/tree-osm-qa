@@ -820,13 +820,13 @@
    "updated": "2026-11-27T00:16:58Z"
   },
   "pennsylvania": {
-   "count": 97715,
+   "count": 97784,
    "errors": 10,
    "name": "Pennsylvania",
-   "osm_base": "2026-11-27T00:52:34Z",
-   "sha1": "55fe302cf8711b7b322e46b0ac4e5de743d7a162",
-   "tried": "2026-11-27",
-   "updated": "2026-11-27T00:54:24Z"
+   "osm_base": "2026-11-30T00:45:06Z",
+   "sha1": "e8a13f6df8bb1640a1064b72db3c7c29d5f07f14",
+   "tried": "2026-11-30",
+   "updated": "2026-11-30T00:47:23Z"
   },
   "piemonte": {
    "count": 73677,
