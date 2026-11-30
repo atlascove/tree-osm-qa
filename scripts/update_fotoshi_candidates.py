@@ -112,7 +112,11 @@ def main():
     if url.scheme != "https" or url.netloc != "api.fotoshi.com" or url.query or url.fragment:
         raise ValueError("Expected a Fotoshi HTTPS API endpoint")
     # Never follow a redirect with the integration credential.
-    with requests.get(endpoint, headers={"Authorization": f"Bearer {os.environ['FOTOSHI_DENDROSM_TOKEN']}"},
+    headers = {
+        "Authorization": f"Bearer {os.environ['FOTOSHI_DENDROSM_TOKEN']}",
+        "User-Agent": "DendrOSM refresh (github.com/ivanbranco/tree-osm-qa)",
+    }
+    with requests.get(endpoint, headers=headers,
                       timeout=(10, 60), stream=True, allow_redirects=False) as response:
         if response.status_code != 200:
             raise RuntimeError(f"Fotoshi snapshot request failed ({response.status_code})")
