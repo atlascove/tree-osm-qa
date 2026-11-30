@@ -1422,12 +1422,12 @@ FOTOSHI_FILE = DATA / "fotoshi.json"
 FOTOSHI = load_json(FOTOSHI_FILE)
 FOTOSHI_ID = re.compile(r"^[A-Za-z0-9_-]{10,}$")
 FOTOSHI_CREDIT = re.compile(r"Photo by\s+([^·<\"]+?)\s*·\s*([^<\"]+?)\s*\"")
-# chiavi della foto di Fotoshi, nell'ordine in cui valgono: fotoshi=* vale come image:fotoshi=* (fotoshiId in index.html)
-FOTOSHI_KEYS = ("image:fotoshi", "fotoshi")
+# Tag della foto di Fotoshi in ordine di precedenza (come fotoshiId in index.html).
+FOTOSHI_KEYS = ("fotoshi:photo", "image:fotoshi", "fotoshi")
 
 
 def fotoshi_tag(t):
-    """(chiave, valore) della foto di Fotoshi dell'albero (image:fotoshi=*, se no fotoshi=*), o (None, "")."""
+    """(chiave, valore) della foto di Fotoshi dell'albero (fotoshi:photo=*, poi i tag precedenti), o (None, "")."""
     for k in FOTOSHI_KEYS:
         if v := str(t.get(k, "")).strip():
             return k, v
@@ -3712,7 +3712,7 @@ KNOWN_KEYS = ("natural", "species", "genus", "taxon", "leaf_type", "leaf_cycle",
               "genus:wikipedia", "taxon:wikidata", "taxon:wikipedia", "ref:masaf", "masaf:criteria", "ref:rami",
               "ref:monumentaltrees", "heritage:operator", "panoramax", "website", "multi_stemmed", "sex",
               "sacred_tree", "religion", "operator", "source", "description", "check_date", "survey:date",
-              "source:date", "protected", "image:fotoshi", "fotoshi", "ref:zapis", "ref:icnf", "ref:CRFOP", "ref:gid", "ref:usop",
+              "source:date", "protected", *FOTOSHI_KEYS, "ref:zapis", "ref:icnf", "ref:CRFOP", "ref:gid", "ref:usop",
               "ref:TROBI", "division:champion", "champion", "monument", "ref:baumkunde", "ref:mbreg",
               "ref:inaturalist.org")
 KNOWN_KEY_SET = set(KNOWN_KEYS)
@@ -4279,7 +4279,7 @@ KEEP = ["name", "species", "genus", "taxon", "taxon:subspecies", "taxon:variety"
         "taxon:variety:wikidata", "taxon:cultivar:wikidata",
         "denotation", "leaf_type", "leaf_cycle", "circumference", "height",
         "diameter_crown", "image", "wikimedia_commons", "wikidata", "start_date", "planted_date",
-        "ref:masaf", "masaf:criteria", "ref:rami", "website", "url", "diameter", "image:fotoshi", "fotoshi", "ref:zapis", "sacred_tree", "religion", "multi_stemmed",
+        "ref:masaf", "masaf:criteria", "ref:rami", "website", "url", "diameter", *FOTOSHI_KEYS, "ref:zapis", "sacred_tree", "religion", "multi_stemmed",
         "heritage:operator", "ref:icnf", "ref:CRFOP", "ref:gid", "ref:usop", "sex",
         # Tree Register of Britain and Ireland e champion trees: riga ★ nella scheda (recognitions in index.html).
         # ref:trobi non è sulla wiki ma ha circa 50 usi: vale come ref:TROBI
@@ -4683,7 +4683,7 @@ PHOTO_SHARED_LIST = 10   # altri alberi scritti nella scheda per ogni foto (i pi
 def photo_keys(t):
     """[(chiave di confronto, tag dell'albero)] delle foto collegate: file di Commons (gli stessi di
     commons_photo_files; trattini bassi e prima lettera del nome non contano), altri indirizzi in image=* (senza http(s)://, www. e la / finale), foto di Mapillary
-    (mapillary=*, o la pagina della foto in image=*), Panoramax (panoramax_ids) e Fotoshi (image:fotoshi=* o fotoshi=*)."""
+    (mapillary=*, o la pagina della foto in image=*), Panoramax (panoramax_ids) e Fotoshi (fotoshi:photo=*, image:fotoshi=* o fotoshi=*)."""
     if not ({"image", "wikimedia_commons", "mapillary", "panoramax", *FOTOSHI_KEYS} & t.keys()):
         return []
     cm = lambda name: "c:" + (n := name.replace("_", " ").strip())[:1].upper() + n[1:]   # come in commons_photo_files

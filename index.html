@@ -686,7 +686,7 @@ const I18N = {
         height: k => `${k("height")}: in metri, dal suolo al punto più alto della chioma (es. height=12). Si misura con un ipsometro, un clinometro o un telemetro laser.`,
         circumference: k => `${k("circumference")}: circonferenza del tronco in metri, misurata a 1,30 m da terra con un metro a nastro (es. circumference=2.4). Conta anche un albero con ${k("diameter")}.`,
         diameter_crown: k => `${k("diameter_crown")}: diametro della chioma in metri (es. diameter_crown=8). Si misura a terra, da un bordo all'altro della chioma passando per il tronco.`,
-        photo: k => `Una foto dell'albero: ${k("wikimedia_commons")} (File:… o Category:…), ${k("panoramax")}, image:fotoshi=* (o fotoshi=*) o ${k("image")}. Conta anche la foto (P18) dell'elemento Wikidata di ${k("wikidata")}, e una foto di iNaturalist con licenza aperta (CC0, CC BY o CC BY-SA) di un'osservazione in ref:inaturalist.org=* o collegata all'albero su iNaturalist.` } },
+        photo: k => `Una foto dell'albero: ${k("wikimedia_commons")} (File:… o Category:…), ${k("panoramax")}, fotoshi:photo=* (o image:fotoshi=* o fotoshi=*) o ${k("image")}. Conta anche la foto (P18) dell'elemento Wikidata di ${k("wikidata")}, e una foto di iNaturalist con licenza aperta (CC0, CC BY o CC BY-SA) di un'osservazione in ref:inaturalist.org=* o collegata all'albero su iNaturalist.` } },
     // scheda Alberi da record (issue #15). how: come si calcola ogni primato (al passaggio del mouse sul nome)
     rec: "Alberi da record",
     rc: { names: { height: "Più alto", trunk: "Tronco più spesso", slender: "Più slanciato", stocky: "Più tozzo", crown: "Chioma più larga", oldest: "Più vecchio", elevation: "Quota più alta", isolated: "Più isolato" },
@@ -1147,7 +1147,7 @@ const I18N = {
       website_wikipedia: "website=* o url=* con l'indirizzo di una voce di Wikipedia: per le voci c'è il tag wikipedia=*, che indica la voce del singolo albero.",
       broken_link: "Segnalati: pagine 404 o 410, siti che non esistono più e file assenti su Commons. Non sono segnalati 403, 429, errori del server e timeout, che spesso sono blocchi verso i programmi automatici.",
       commons_far: "Le coordinate del file di Commons collegato (wikimedia_commons o image) distano più di 500 m dall'albero. Si usa la posizione del soggetto se il file la indica, altrimenti la posizione di scatto.",
-      photo_shared: "La stessa foto (file di Commons in wikimedia_commons o image, indirizzo in image, mapillary, panoramax, image:fotoshi o fotoshi) è anche su un altro albero o ceppo della regione, a più di 500 m da questo. Una foto può mostrare più alberi vicini, come un filare: sotto i 500 m non è segnalata.",
+      photo_shared: "La stessa foto (file di Commons in wikimedia_commons o image, indirizzo in image, mapillary, panoramax, fotoshi:photo, image:fotoshi o fotoshi) è anche su un altro albero o ceppo della regione, a più di 500 m da questo. Una foto può mostrare più alberi vicini, come un filare: sotto i 500 m non è segnalata.",
       ref_shared: "Lo stesso elemento di wikidata=* (che indica il singolo albero) o la stessa osservazione di ref:inaturalist.org è anche su un altro albero o ceppo della regione, a più di 500 m da questo. Gli elementi che sono un taxon hanno già il loro errore e non sono confrontati.",
       inat_field_number: "Su iNaturalist, il campo «OpenStreetMap (OSM)» di un'osservazione contiene solo il numero di questo nodo, non il suo link (https://www.openstreetmap.org/node/…). La correzione si fa sull'osservazione, non su OSM.",
       inat_species: "Il taxon di un'osservazione di iNaturalist dell'albero (in ref:inaturalist.org o collegata con il campo «OpenStreetMap (OSM)») non è la specie di species, o il genere se c'è solo genus; con un'osservazione identificata solo al genere si confronta il genere. Si confrontano solo le piante dei generi delle liste della wiki: con il campo si collegano anche insetti, licheni o rampicanti visti sull'albero. I sinonimi delle liste valgono come la stessa specie. Il messaggio dice quante identificazioni concordano su iNaturalist, quella di chi ha fatto l'osservazione compresa. La correzione può servire su OSM o su iNaturalist.",
@@ -1493,7 +1493,7 @@ const I18N = {
         height: k => `${k("height")}: in metres, from the ground to the highest point of the crown (e.g. height=12). It is measured with a hypsometer, a clinometer or a laser rangefinder.`,
         circumference: k => `${k("circumference")}: trunk circumference in metres, measured 1.30 m above the ground with a tape measure (e.g. circumference=2.4). A tree with ${k("diameter")} counts too.`,
         diameter_crown: k => `${k("diameter_crown")}: crown diameter in metres (e.g. diameter_crown=8). It is measured on the ground, from one edge of the crown to the other through the trunk.`,
-        photo: k => `A photo of the tree: ${k("wikimedia_commons")} (File:… or Category:…), ${k("panoramax")}, image:fotoshi=* (or fotoshi=*) or ${k("image")}. The photo (P18) of the Wikidata item of ${k("wikidata")} counts too, and an iNaturalist photo with an open licence (CC0, CC BY or CC BY-SA) of an observation in ref:inaturalist.org=* or linked to the tree on iNaturalist.` } },
+        photo: k => `A photo of the tree: ${k("wikimedia_commons")} (File:… or Category:…), ${k("panoramax")}, fotoshi:photo=* (or image:fotoshi=* or fotoshi=*) or ${k("image")}. The photo (P18) of the Wikidata item of ${k("wikidata")} counts too, and an iNaturalist photo with an open licence (CC0, CC BY or CC BY-SA) of an observation in ref:inaturalist.org=* or linked to the tree on iNaturalist.` } },
     rec: "Record trees",
     rc: { names: { height: "Tallest", trunk: "Thickest trunk", slender: "Most slender", stocky: "Stockiest", crown: "Widest crown", oldest: "Oldest", elevation: "Highest elevation", isolated: "Most isolated" },
       how: { height: "The highest value of height=*.",
@@ -1918,7 +1918,7 @@ const I18N = {
       website_wikipedia: "website=* or url=* with the address of a Wikipedia article: articles have their own tag, wikipedia=*, which gives the article about the single tree.",
       broken_link: "Reported: 404 or 410 pages, sites that no longer exist and files missing on Commons. 403, 429, server errors and timeouts are not reported, as they are often blocks against automated tools.",
       commons_far: "The coordinates of the linked Commons file (wikimedia_commons or image) are more than 500 m from the tree. The object location is used if the file gives one, otherwise the camera location.",
-      photo_shared: "The same photo (Commons file in wikimedia_commons or image, address in image, mapillary, panoramax, image:fotoshi or fotoshi) is also on another tree or tree stump of the region, more than 500 m from this one. A photo can show several nearby trees, such as a row: under 500 m it is not reported.",
+      photo_shared: "The same photo (Commons file in wikimedia_commons or image, address in image, mapillary, panoramax, fotoshi:photo, image:fotoshi or fotoshi) is also on another tree or tree stump of the region, more than 500 m from this one. A photo can show several nearby trees, such as a row: under 500 m it is not reported.",
       ref_shared: "The same item of wikidata=* (which indicates the single tree) or the same observation of ref:inaturalist.org is also on another tree or tree stump of the region, more than 500 m from this one. Items that are a taxon already have their own error and are not compared.",
       inat_field_number: "On iNaturalist, the field “OpenStreetMap (OSM)” of an observation contains only the number of this node, not its link (https://www.openstreetmap.org/node/…). The fix is made on the observation, not on OSM.",
       inat_species: "The taxon of an iNaturalist observation of the tree (in ref:inaturalist.org or linked with the field “OpenStreetMap (OSM)”) is not the species of species, or the genus if there is only genus; with an observation identified only to genus, the genus is compared. Only plants of the genera of the wiki lists are compared: the field also links insects, lichens or climbers seen on the tree. Synonyms of the lists count as the same species. The message says how many identifications agree on iNaturalist, including the one of the observer. The fix may be needed on OSM or on iNaturalist.",
@@ -3886,9 +3886,9 @@ map.on("load", async () => {
     height: { has: hasTag("height"), miss: noTag("height") },
     circumference: { has: p => hasTag("circumference")(p) || hasTag("diameter")(p), miss: ["all", noTag("circumference"), noTag("diameter")] },
     diameter_crown: { has: hasTag("diameter_crown"), miss: noTag("diameter_crown") },
-    photo: { has: p => !!(p.wikimedia_commons || p.panoramax || p["image:fotoshi"] || p.fotoshi || p.wd_img || INAT_OPEN.includes(p.inat_lic)
+    photo: { has: p => !!(p.wikimedia_commons || p.panoramax || p["fotoshi:photo"] || p["image:fotoshi"] || p.fotoshi || p.wd_img || INAT_OPEN.includes(p.inat_lic)
         || /^(https?:\/\/|File:)/.test(p.image || "")),
-      miss: ["all", noTag("wikimedia_commons"), noTag("panoramax"), noTag("image:fotoshi"), noTag("fotoshi"), noTag("wd_img"),
+      miss: ["all", noTag("wikimedia_commons"), noTag("panoramax"), noTag("fotoshi:photo"), noTag("image:fotoshi"), noTag("fotoshi"), noTag("wd_img"),
         ["!", ["in", ["to-string", ["coalesce", ["get", "inat_lic"], ""]], ["literal", INAT_OPEN]]],
         ["!=", ["slice", ["to-string", ["coalesce", ["get", "image"], ""]], 0, 4], "http"],
         ["!=", ["slice", ["to-string", ["coalesce", ["get", "image"], ""]], 0, 5], "File:"]] },
@@ -4589,9 +4589,58 @@ map.on("load", async () => {
   request.value = "__request"; request.textContent = L.requestRegion;
   regSel.replaceChildren(placeholder, request, ...items.map(i => i.node));
 
+  // I candidati Fotoshi sono separati dagli alberi OSM e dai conteggi QA.
+  if (!WORLD) {
+    const icon = document.createElement("canvas");
+    icon.width = icon.height = 28;
+    const ctx = icon.getContext("2d");
+    ctx.strokeStyle = "#f05b24";
+    ctx.fillStyle = "#fff";
+    ctx.lineWidth = 3;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    ctx.arc(14, 14, 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    map.addImage("fotoshi-candidate-ring", ctx.getImageData(0, 0, 28, 28));
+    map.addSource("fotoshi-candidates", { type: "geojson", data: EMPTY });
+    map.addLayer({ id: "fotoshi-candidates", type: "symbol", source: "fotoshi-candidates", minzoom: 11,
+      layout: { "icon-image": "fotoshi-candidate-ring", "icon-allow-overlap": true, "icon-ignore-placement": true } });
+    map.on("click", "fotoshi-candidates", e => {
+      const feature = e.features[0];
+      let url;
+      try { url = new URL(feature.properties.review_url); } catch { return; }
+      if (url.origin !== "https://osm.fotoshi.com") return;
+      closeCard();
+      const card = document.createElement("div");
+      card.className = "card";
+      const title = document.createElement("strong");
+      title.textContent = LANG === "it" ? "Albero da verificare · Fotoshi" : "Tree candidate · Fotoshi";
+      const row = document.createElement("p");
+      const action = document.createElement("a");
+      action.href = url.href;
+      action.target = "_blank";
+      action.rel = "noopener";
+      action.textContent = LANG === "it" ? "Verifica e aggiungi a OSM" : "Review and add to OSM";
+      row.append(action);
+      card.append(title, row);
+      cardPopup = new maplibregl.Popup({ maxWidth: "280px", focusAfterOpen: false })
+        .setLngLat(feature.geometry.coordinates).setDOMContent(card).addTo(map);
+    });
+    map.on("mouseenter", "fotoshi-candidates", () => { map.getCanvas().style.cursor = "pointer"; });
+    map.on("mouseleave", "fotoshi-candidates", () => { map.getCanvas().style.cursor = ""; });
+  }
+
   let loadSeq = 0;
   const loadRegion = async (slug, fit) => {
     const seq = ++loadSeq, r = idx[slug];
+    if (!WORLD) {
+      const source = map.getSource("fotoshi-candidates");
+      source.setData(EMPTY);
+      getGz(`data/fotoshi-candidates/${encodeURIComponent(slug)}.geojson.gz`)
+        .then(fc => { if (seq === loadSeq) source.setData(fc); })
+        .catch(() => {});
+    }
     zoomBack = null;                                  // il ritorno del tasto Z vale solo nella regione in cui si è zoomato
     setCurrent(slug); regSel.value = slug; overviewBtn.hidden = false;
     document.getElementById("count").textContent = L.loading(regionName(slug));
@@ -4666,6 +4715,7 @@ map.on("load", async () => {
   const clearRegion = () => {
     closeCard();
     loadSeq++;
+    map.getSource("fotoshi-candidates")?.setData(EMPTY);
     partial = false;
     setWait(false);
     ALL = []; SHAPED = []; DECO = []; setRows([], null);
@@ -6218,9 +6268,9 @@ function recognitions(p) {
 const panoramaxIds = p => String(p.panoramax || "").split(";").filter(x => /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(x));
 
 const commonsFile = name => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(name) + "?width=400";
-// foto di Fotoshi: image:fotoshi=*, se no fotoshi=* (come fotoshi_tag in fetch_trees.py)
+// Tag della foto di Fotoshi in ordine di precedenza (come fotoshi_tag in fetch_trees.py).
 const fotoshiId = p => {
-  const v = String(p["image:fotoshi"] || p.fotoshi || "").trim();
+  const v = ["fotoshi:photo", "image:fotoshi", "fotoshi"].map(k => String(p[k] || "").trim()).find(Boolean) || "";
   return /^[A-Za-z0-9_-]{10,}$/.test(v) ? v : null;
 };
 
