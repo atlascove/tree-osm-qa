@@ -772,32 +772,19 @@ window.DENDROSM_I18N = {
     "inat/none": "No observations to link in view.",
     // TODO translate
     "inat/near": "To link",
-    // TODO translate
-    "inat/far": "No trees nearby",
-    // TODO translate
-    "inat/legTree": sp => `${sp} on OSM (or only the genus)`,
-    // TODO translate
-    "inat/legNear": "observation with trees nearby",
-    // TODO translate
-    "inat/legFar": "observation without trees nearby",
-    // TODO translate
-    "inat/cand": (n, d) => n === 1 ? `1 tree at ${d} m` : `${n} trees, the nearest at ${d} m`,
-    // TODO translate
-    "inat/noCandShort": "no trees nearby",
-    // TODO translate
-    "inat/by": (user, date) => `by ${user}${date ? ", " + date : ""}`,
-    // TODO translate
-    "inat/acc": m => `accuracy ${m} m`,
-    // TODO translate
-    "inat/candTitle": (sp, r) => `${sp} on OSM within ${r} m`,
-    // TODO translate
-    "inat/noCand": "No tree of this species (or only of the genus) on OSM within this distance.",
-    // TODO translate
-    "inat/genusOnly": "without species",
-    // TODO translate
-    "inat/copy": "Copy the link of the node",
-    // TODO translate
-    "inat/copied": "Copied",
+    "inat/far": "Pas d'arbres à proximité",
+    "inat/legTree": sp => `${sp} sur OSM (ou seulement le genre)`,
+    "inat/legNear": "observation d'arbre à proximité",
+    "inat/legFar": "observation sans arbre à proximité",
+    "inat/cand": (n, d) => n === 1 ? `1 arbre à ${d} m` : `${n} arbres, le plus proche à ${d} m`,
+    "inat/noCandShort": "pas d'arbre à proximité",
+    "inat/by": (user, date) => `par ${user}${date ? ", " + date : ""}`,
+    "inat/acc": m => `précision ${m} m`,
+    "inat/candTitle": (sp, r) => `${sp} sur OSM à ${r} m`,
+    "inat/noCand": "Pas d'arbre (ou seulement du genre) sur OSM à cette distance.",
+    "inat/genusOnly": "sans espèce",
+    "inat/copy": "Copie le lien du point OSM",
+    "inat/copied": "Copié",
     // TODO translate
     "inat/card": "Card",
     // TODO translate
