@@ -204,7 +204,7 @@
   .leg li.off [data-i18n]{text-decoration:line-through}
   .leg .why .tip{position:fixed;right:auto;box-sizing:border-box}   /* posizione e larghezza dallo script */
   #tip{position:absolute;z-index:3;display:none;pointer-events:none;background:#fff;padding:4px 8px;border-radius:4px;box-shadow:0 1px 6px #0004;font-size:12px}
-  #overview,#back-qa{margin:0 0 6px;width:100%;padding:3px 6px;cursor:pointer}   /* "← Torna al tool QA": stesso pulsante */
+  #overview{margin:0 0 6px;width:100%;padding:3px 6px;cursor:pointer}
   .note{font-size:11px;color:#777;margin-top:6px}
   #updated .old{color:#b35c00}   /* dati vecchi di almeno OLD_DAYS giorni (issue #59) */
   #updated .req-upd{color:#1a5fb4;display:inline-flex;vertical-align:-2px;padding:1px;border-radius:3px}
@@ -215,6 +215,13 @@
   #panel h1{font-size:15px;margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline}
   /* modalità Expert (tasto E) attiva: il nome DendrOSM diventa rosso, come gli anelli dei consigli */
   body.expert #panel h1 [data-i18n="title"]{color:#d00020}
+  /* mappe dei monumentali e di iNaturalist: «DendrOSM › icona», come «DendrOSM › Species» nelle schede; DendrOSM è il
+     link al tool QA (nel tool QA resta testo: l'<a> non ha href) */
+  #home{color:inherit;text-decoration:none}
+  #home[href]:hover{color:#1a5fb4}
+  #crumb{color:#999;font-weight:400;margin-left:5px}
+  #crumb[hidden]{display:none}
+  #crumb img{width:16px;height:16px;vertical-align:-2px;margin-left:4px}
   #lang{font-size:12px;font-weight:400;color:#999}
   #lang a{color:#1a5fb4;text-decoration:none}
   #lang a.on{color:#222;font-weight:600;pointer-events:none}
@@ -346,9 +353,8 @@
 <body>
 <div id="side">
 <div id="panel" class="box">
-  <h1><span data-i18n="title">DendrOSM</span><span class="hdr"><span id="lang"><a href="#" data-lang="it">IT</a> · <a href="#" data-lang="en">EN</a> · <a href="#" data-lang="fr">FR</a><span id="units" hidden> | <a href="#" data-units="m">m</a> · <a href="#" data-units="ft">ft</a></span></span><a id="gh" href="https://github.com/ivanbranco/tree-osm-qa" target="_blank" rel="noopener"><svg width="16" height="14" viewBox="0 0 18 16" aria-hidden="true"><path d="M5.5 3.5L1.5 8l4 4.5M12.5 3.5l4 4.5-4 4.5M10.5 2L7.5 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span></h1>
+  <h1><span><a id="home"><span data-i18n="title">DendrOSM</span></a><span id="crumb" hidden>›<img alt=""></span></span><span class="hdr"><span id="lang"><a href="#" data-lang="it">IT</a> · <a href="#" data-lang="en">EN</a> · <a href="#" data-lang="fr">FR</a><span id="units" hidden> | <a href="#" data-units="m">m</a> · <a href="#" data-units="ft">ft</a></span></span><a id="gh" href="https://github.com/ivanbranco/tree-osm-qa" target="_blank" rel="noopener"><svg width="16" height="14" viewBox="0 0 18 16" aria-hidden="true"><path d="M5.5 3.5L1.5 8l4 4.5M12.5 3.5l4 4.5-4 4.5M10.5 2L7.5 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span></h1>
   <div id="subtitle" data-i18n="subtitle">Controllo qualità degli alberi di OpenStreetMap</div>
-  <button id="back-qa" class="world-only" type="button" data-i18n="backToQa">← Torna al tool QA</button>
   <select id="region" autocomplete="off"></select>
   <button id="overview" type="button" hidden data-i18n="allRegions">← Tutte le regioni</button>
   <!-- il tasto apre le schede delle specie (species/): l'elenco, o la scheda della specie scelta nel menu se ne ha una -->
@@ -770,7 +776,7 @@ const I18N = {
       copy: "Copia il link del nodo", copied: "Copiato", card: "Scheda",
       howTo: field => `Sull'osservazione, nel campo «${field}», va il link del nodo.`,
     },
-    backToQa: "← Torna al tool QA", seeInQa: "vedi nel tool QA",
+    backToQa: "Torna al tool QA", seeInQa: "vedi nel tool QA",
     implicitMon: s => `Su OSM non è segnato come monumentale, ma lo è secondo ${s}`,
     implicitMonTip: s => `Su OSM manca denotation=natural_monument; fonti: ${s}`,
     // albero "implicito" per la soglia MASAF (hint_ms, solo in Italia, vedi fetch_world.py)
@@ -1541,7 +1547,7 @@ const I18N = {
       copy: "Copy the link of the node", copied: "Copied", card: "Card",
       howTo: field => `On the observation, the field “${field}” takes the link of the node.`,
     },
-    backToQa: "← Back to the QA tool", seeInQa: "see in the QA tool",
+    backToQa: "Back to the QA tool", seeInQa: "see in the QA tool",
     implicitMon: s => `Not marked as monumental on OSM, but it is according to ${s}`,
     implicitMonTip: s => `denotation=natural_monument is missing on OSM; sources: ${s}`,
     masafSizeMon: (c, s, n) => `Not marked as monumental on OSM, but its circumference (${c}) reaches the minimum circumference set by MASAF for ${n} (${s})`,
@@ -2141,8 +2147,19 @@ addEventListener("resize", fitSideLists);
 new ResizeObserver(fitSideLists).observe(document.getElementById("panel"));
 // icone del globo nella legenda (mappe mondiali) e, nelle mappe mondiali, titolo della mappa al posto del sottotitolo
 document.querySelectorAll(".leg .globe").forEach(a => { a.title = L.worldLink[a.dataset.world]; a.setAttribute("aria-label", a.title); });
+// «DendrOSM › icona» nelle mappe dei monumentali e di iNaturalist: DendrOSM porta al tool QA (to), l'icona è quella
+// della mappa (la sua favicon) e ha il suo nome come suggerimento
+function showCrumb(icon, name, to) {
+  const home = document.getElementById("home"), c = document.getElementById("crumb"), img = c.querySelector("img");
+  img.src = icon; img.alt = img.title = name; c.hidden = false;
+  home.title = L.backToQa;
+  // l'indirizzo si calcola quando serve (la vista nel # cambia muovendo la mappa), anche per il clic centrale
+  const upd = () => { home.href = to(); };
+  upd(); home.addEventListener("pointerdown", upd); home.addEventListener("focus", upd);
+}
 if (WORLD) {
-  document.getElementById("back-qa").onclick = () => { location.href = BASE; };   // la pagina del tool QA
+  // la pagina del tool QA; "favicon.svg" è relativa a monumental-trees/, quindi è la chioma dorata
+  showCrumb("favicon.svg", L.worldTitle[MODE], () => BASE + "index.html");
   // la classifica non c'è (body.world la nasconde): con "hidden" non conta nemmeno nella griglia delle schede, dove
   // l'ultima scheda chiusa, se dispari, occupa tutta la riga
   document.getElementById("rank-box").hidden = true;
@@ -2156,10 +2173,10 @@ if (WORLD) {
 if (INAT_SP) {
   document.getElementById("issue-row").hidden = true;
   document.getElementById("taxon-row").hidden = true;
-  // «← Torna al tool QA», come nella mappa dei monumentali: la stessa pagina senza ?inat, con regione e vista (#)
-  const back = document.getElementById("back-qa");
-  back.style.display = "block";
-  back.onclick = () => { location.href = location.pathname + location.hash; };
+  // DendrOSM porta al tool QA: la stessa pagina senza ?inat, con regione e vista (#). L'icona della mappa (chioma
+  // metà verde e metà arancio) è anche la favicon della scheda del browser
+  showCrumb("favicon-inat.svg", L.inatBox, () => location.pathname + location.hash);
+  document.querySelectorAll('link[rel="icon"]').forEach(l => { l.href = l.href.replace(/favicon\.(svg|png)$/, "favicon-inat.$1"); });
   for (const id of ["legend-box", "rank-box", "chart-box", "rec-box"]) document.getElementById(id).hidden = true;
   document.getElementById("comp-box").hidden = true;
   document.getElementById("inat-box").hidden = false;
