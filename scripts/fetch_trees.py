@@ -5058,7 +5058,8 @@ def region_records(feats):
 # Ogni albero della lista ha, oltre a RECORD_KEEP e "c": "iso" (km), "nk" (cosa c'è di più vicino: tree, wood,
 # forest, tree_row), "ni" (il suo elemento OSM, "node/123", "way/…", "relation/…"), "cap" se vale ISO_CAP_KM.
 # Se QLever non risponde restano i valori del calcolo precedente; l'aggiornamento della regione li lascia com'erano.
-QLEVER_URL = "https://qlever.dev/api/osm-planet"
+# (variabile d'ambiente QLEVER_URL per un'altra istanza, es. https://qlever.dev/api/osm-planet-new, più aggiornata)
+QLEVER_URL = os.environ.get("QLEVER_URL") or "https://qlever.dev/api/osm-planet"
 ISO_CANDS = (500, 2000, 8000)   # candidati chiesti: se non bastano, il passo dopo
 ISO_BATCH = 50
 ISO_CAP_KM = 50
