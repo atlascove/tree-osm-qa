@@ -210,6 +210,7 @@ jobs:
           ELEVATION: ${{ inputs.elevation && '1' || '0' }}
         run: python scripts/fetch_trees.py "${REGIONS:-$REGION}"
       - name: Refresh Fotoshi tree candidates
+        id: fotoshi
         if: ${{ success() && vars.FOTOSHI_DENDROSM_URL != '' }}
         continue-on-error: true
         run: python scripts/update_fotoshi_candidates.py
@@ -224,8 +225,14 @@ jobs:
         run: python scripts/seedthree_report.py variants
       - name: Commit
         if: ${{ !cancelled() }}
+        env:
+          FOTOSHI_REFRESH_OUTCOME: ${{ steps.fotoshi.outcome }}
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add data
+          if [ "$FOTOSHI_REFRESH_OUTCOME" = failure ]; then
+            git add data ':(exclude)data/fotoshi-candidates/**'
+          else
+            git add data
+          fi
           git diff --cached --quiet || (git commit -m "Update tree data" && git pull --rebase && git push)

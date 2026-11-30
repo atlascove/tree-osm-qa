@@ -12,6 +12,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BYTES = 5 * 1024 * 1024
+PLACE_KEYS = ("fotoshi:feature", "fotoshi:place", "ref:fotoshi")
 PHOTO_KEYS = ("fotoshi:photo", "image:fotoshi", "fotoshi")
 REFERENCE_DIR = ROOT / "data/fotoshi-references"
 
@@ -27,7 +28,8 @@ def save_osm_references(slug, nodes):
         tags = node.get("tags", {})
         if tags.get("natural") != "tree":
             continue
-        refs["fids"].update(value.strip() for value in tags.get("fotoshi:feature", "").split(";") if value.strip())
+        for key in PLACE_KEYS:
+            refs["fids"].update(value.strip() for value in tags.get(key, "").split(";") if value.strip())
         for key in PHOTO_KEYS:
             refs["photo_hashes"].update(photo_hash(value.strip()) for value in tags.get(key, "").split(";") if value.strip())
     REFERENCE_DIR.mkdir(exist_ok=True)
@@ -78,12 +80,16 @@ def prepare(snapshot, slugs):
         raise ValueError("Snapshot must explicitly include every indexed region")
     outputs = {}
     photo_refs = snapshot["photo_ref_hashes"]
+    matched_fids, matched_photos = set(), set()
+    for slug in slugs:
+        fids, photos = load_osm_references(slug)
+        matched_fids.update(fids)
+        matched_photos.update(photos)
     for slug, features in regions.items():
         if not re.fullmatch(r"[a-z0-9-]+", slug) or not isinstance(features, list):
             raise ValueError("Invalid region entry")
         seen = set()
         remaining = []
-        fids, photo_hashes = load_osm_references(slug)
         for feature in features:
             validate_feature(feature)
             if feature["id"] in seen:
@@ -93,7 +99,7 @@ def prepare(snapshot, slugs):
             hashes = photo_refs[fid]
             if not isinstance(hashes, list) or not all(isinstance(value, str) and re.fullmatch(r"[a-f0-9]{64}", value) for value in hashes):
                 raise ValueError("Invalid photo reference hashes")
-            if fid not in fids and not photo_hashes.intersection(hashes):
+            if fid not in matched_fids and not matched_photos.intersection(hashes):
                 remaining.append(feature)
         regional = {"type": "FeatureCollection", "features": sorted(remaining, key=lambda f: f["id"])}
         outputs[slug] = gzip.compress((json.dumps(regional, separators=(",", ":")) + "\n").encode(), mtime=0)
