@@ -685,7 +685,8 @@ const I18N = {
     nodeNotInData: n => `nodo ${n} non presente nei dati della regione`,
     nodeNoRegion: n => `nodo ${n} fuori dalle regioni disponibili`,
     nodeNoPos: n => `posizione del nodo ${n} non disponibile da OpenStreetMap`,
-    pickRegion: "Scegli una regione sulla mappa o dal menu", loadingAll: "caricamento di tutti gli alberi…", loading: name => `Caricamento di ${name}…`,
+    pickRegion: "Scegli una regione sulla mappa o dal menu", loadingAll: "caricamento di tutti gli alberi…",
+    preparingAll: "preparazione degli alberi…",   /* file già scaricato, MapLibre lo prepara per lo zoom */ loading: name => `Caricamento di ${name}…`,
     countIssues: n => `Alberi problematici in vista: ${n} (ingrandisci per vedere i monumentali)`,
     countMid: n => `Problematici e monumentali in vista: ${n} (ingrandisci per vedere tutti)`,
     countAll: n => `Alberi in vista: ${n}`,
@@ -1456,7 +1457,8 @@ const I18N = {
     nodeNotInData: n => `node ${n} not in the region's data`,
     nodeNoRegion: n => `node ${n} outside the available regions`,
     nodeNoPos: n => `position of node ${n} not available from OpenStreetMap`,
-    pickRegion: "Choose a region on the map or from the menu", loadingAll: "loading all trees…", loading: name => `Loading ${name}…`,
+    pickRegion: "Choose a region on the map or from the menu", loadingAll: "loading all trees…",
+    preparingAll: "preparing trees…", loading: name => `Loading ${name}…`,
     countIssues: n => `Trees with errors in view: ${n} (zoom in to see monumental trees)`,
     countMid: n => `Trees with errors and monumental trees in view: ${n} (zoom in to see all)`,
     countAll: n => `Trees in view: ${n}`,
@@ -3511,7 +3513,7 @@ map.on("load", async () => {
     }
     document.getElementById("count").textContent = (z < MON_Z ? L.countIssues : z < ALL_Z ? L.countMid : L.countAll)(fmtN(n))
       // file completo ancora in caricamento, o MapLibre lo sta ancora preparando
-      + (partial || !map.isSourceLoaded("trees") ? " · " + L.loadingAll : "");
+      + (partial ? " · " + L.loadingAll : !map.isSourceLoaded("trees") ? " · " + L.preparingAll : "");
   };
   const taxonFilter = v => {
     if (v === "unknown") return ["all", ["!", ["has", "genus"]], ["!", ["has", "species"]]];
