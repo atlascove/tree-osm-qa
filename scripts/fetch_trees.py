@@ -1060,7 +1060,8 @@ def hint_props(t, osm_id=None, pos=None):
     sp_base (species_lang_extras): la correzione li aggiunge insieme. sp_gen al posto di sp_base: species è un genere
     della lista con la sola cultivar ("Magnolia 'Susan'") -> il genere; la correzione toglie species. sp_var_ok: 1 se
     la varietà è un taxon di rango varietà di wikidata_taxa.json (known_variety); senza, la scheda dà il consiglio con
-    l'invito a controllare che non sia una cultivar, e nessuna correzione."""
+    l'invito a controllare che non sia una cultivar, e nessuna correzione.
+    hint_inat_sp, hint_inat_ifr, hint_inat_dead, hint_inat_sex: dalle osservazioni di iNaturalist (inat_hints)."""
     out = {}
     if infra := species_infra(str(t.get("species") or "").strip(), str(t.get("genus") or "").strip()):
         only_genus = len(name_words(infra[0])) == 1
@@ -1165,6 +1166,7 @@ def hint_props(t, osm_id=None, pos=None):
         del out["hint_sp"]
     # la specie dell'albero su Wikidata è diversa da quella dei tag (errore wikidata_tree_species): nessun consiglio
     # propone un valore per species, va scelto dopo una verifica sul posto
+    out.update(inat_hints(t, osm_id))   # dalle osservazioni di iNaturalist (hint_inat_*)
     if not sp and wikidata_tree_species(t):
         for k in ("hint_sp", "hint_sn", "hint_wn", "hint_la"):
             out.pop(k, None)
@@ -1500,13 +1502,26 @@ def update_gphotos_cache(elements):
 # su inaturalist-open-data, la dimensione la sceglie index.html). Le osservazioni trovate con il campo non hanno "d"
 # (si rileggono a ogni ricerca); quelle del solo tag si rileggono dopo URL_RECHECK_DAYS giorni. Si usa l'API v2 con i
 # soli campi che servono: la risposta completa pesa circa 50 KB per osservazione
+# Per i check e i consigli sul confronto con i tag (inat_compare): "t" nome del taxon, "r" rango, "c" [lon, lat] (non
+# se la posizione è oscurata: "x" = 1), "a" accuratezza in m, "ag" identificazioni concordi (quella dell'autore
+# compresa), "od" data dell'osservazione, "an" annotazioni [attributo, valore] senza voti contrari (solo INAT_ANN),
+# "cv" la cultivar scritta in uno dei campi INAT_CV_FIELDS. "g" = 1: un'osservazione di ref:inaturalist.org che l'API
+# non restituisce (inat_missing). "v" = INAT_V: le voci di una versione precedente si rileggono
 INAT_FILE = DATA / "inaturalist.json"
 INAT = load_json(INAT_FILE)
 INAT_API = "https://api.inaturalist.org/v2/observations"
 INAT_FIELD, INAT_FIELD_ID = "OpenStreetMap (OSM)", 17260
 INAT_OPEN = ("cc0", "cc-by", "cc-by-sa")   # licenze aperte: solo queste foto contano per «Foto» in Completezza
-INAT_FIELDS = ("(id:!t,taxon:(iconic_taxon_name:!t),ofvs:(field_id:!t,value:!t),user:(login:!t,name:!t),"
+INAT_V = 2
+INAT_FIELDS = ("(id:!t,observed_on:!t,location:!t,obscured:!t,positional_accuracy:!t,num_identification_agreements:!t,"
+               "taxon:(iconic_taxon_name:!t,name:!t,rank:!t),"
+               "annotations:(controlled_attribute_id:!t,controlled_value_id:!t,vote_score:!t),"
+               "ofvs:(field_id:!t,value:!t),user:(login:!t,name:!t),"
                "observation_photos:(position:!t,photo:(url:!t,license_code:!t,attribution:!t)))")
+# annotazioni di iNaturalist usate: 9 = sesso (10 femmina, 11 maschio), 17 = vivo o morto (18 vivo, 19 morto)
+INAT_ANN = {9: {10: "female", 11: "male"}, 17: {18: "alive", 19: "dead"}}
+# campi di iNaturalist per la cultivar (testo libero): «Cultivar», «Cultivar/Variety», «Cultivar Name», «Name of cultivar»
+INAT_CV_FIELDS = (301, 19778, 7618, 6311)
 INAT_PER_PAGE = 200    # il massimo dell'API
 INAT_PAUSE = 1.0       # s tra due richieste: iNaturalist chiede di non superare circa una richiesta al secondo
 INAT_PHOTO = re.compile(r"/photos/(\d+)/[a-z]+\.(\w+)$")
@@ -1528,7 +1543,27 @@ def inat_author(attribution):
 def inat_record(o):
     """Voce di data/inaturalist.json per un'osservazione dell'API (senza "d"). Autore: dall'attribuzione della foto;
     se non lo indica (le foto CC0 hanno solo "no rights reserved"), il nome o il login di chi ha fatto l'osservazione."""
-    rec = {"k": (o.get("taxon") or {}).get("iconic_taxon_name") or ""}
+    tx = o.get("taxon") or {}
+    rec = {"k": tx.get("iconic_taxon_name") or "", "v": INAT_V}
+    if tx.get("name"):
+        rec.update(t=tx["name"], r=tx.get("rank") or "")
+    if o.get("obscured"):
+        rec["x"] = 1
+    elif m := re.fullmatch(r"\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*", o.get("location") or ""):
+        rec["c"] = [round(float(m.group(2)), 6), round(float(m.group(1)), 6)]
+    if isinstance(o.get("positional_accuracy"), (int, float)):
+        rec["a"] = round(o["positional_accuracy"])
+    if isinstance(o.get("num_identification_agreements"), int):
+        rec["ag"] = o["num_identification_agreements"]
+    if o.get("observed_on"):
+        rec["od"] = str(o["observed_on"])[:10]
+    if an := [[a["controlled_attribute_id"], a["controlled_value_id"]] for a in o.get("annotations") or []
+              if a.get("controlled_value_id") in INAT_ANN.get(a.get("controlled_attribute_id"), {})
+              and (a.get("vote_score") or 0) >= 0]:
+        rec["an"] = an
+    if cv := next((str(v.get("value") or "").strip() for v in o.get("ofvs") or []
+                   if v.get("field_id") in INAT_CV_FIELDS and str(v.get("value") or "").strip()), None):
+        rec["cv"] = cv
     user = o.get("user") or {}
     who = (user.get("name") or "").strip() or user.get("login") or ""
     for op in sorted(o.get("observation_photos") or [], key=lambda x: x.get("position") or 0):
@@ -1591,7 +1626,9 @@ def update_inat_cache(elements):
         except Exception as e:
             warn(f"iNaturalist non risponde ({str(e)[:150]}): restano le osservazioni collegate della ricerca del "
                  f"{INAT.get('d', '(mai fatta)')}")
-    stale = lambda i: i not in obs or ("d" in obs[i] and (today - datetime.date.fromisoformat(obs[i]["d"])).days >= URL_RECHECK_DAYS)
+    # da rileggere: mai lette, lette da URL_RECHECK_DAYS giorni o con i dati di una versione precedente (INAT_V)
+    stale = lambda i: (i not in obs or obs[i].get("v") != INAT_V
+                       or ("d" in obs[i] and (today - datetime.date.fromisoformat(obs[i]["d"])).days >= URL_RECHECK_DAYS))
     ids = sorted({i for el in elements for i in inat_ids(el.get("tags", {})) if stale(i)}, key=int)
     done = 0
     for k in range(0, len(ids), INAT_PER_PAGE):
@@ -1601,8 +1638,9 @@ def update_inat_cache(elements):
         except Exception as e:
             warn(f"iNaturalist non risponde ({str(e)[:150]}): {len(ids) - k} osservazioni di ref:inaturalist.org restano da leggere")
             break
-        for i in batch:   # un'osservazione che non c'è più (o è privata) resta senza foto
-            obs[i] = {**got.get(i, {}), "d": today.isoformat()}
+        # un'osservazione che l'API non restituisce resta senza foto, con "g" (errore inat_missing)
+        for i in batch:
+            obs[i] = {**got.get(i, {"g": 1, "v": INAT_V}), "d": today.isoformat()}
         done += len(batch)
         changed = True
     if done:
@@ -1625,6 +1663,192 @@ def inat_props(t, osm_id):
         if found := next(((i, o[slot]) for i, o in cands if o.get(slot)), None):
             out.update(inat_img=found[1][0], inat_lic=found[1][1], inat_by=found[1][2], inat_obs=int(found[0]))
             break
+    return out
+
+
+# Confronto tra l'albero e le sue osservazioni di iNaturalist (check inat_species, inat_far, inat_missing,
+# inat_other_node, inat_sex e consigli hint_inat_*). Su iNaturalist gli alberi di città sono quasi tutti «casual»
+# (coltivati) e spesso con la sola identificazione dell'autore: non si chiede il grado «research», i messaggi dicono
+# quante identificazioni concordano. Con il campo si collegano anche insetti, licheni, edera o vischio visti
+# sull'albero: il taxon si confronta solo per le piante dei generi noti (KNOWN_GENERA). I dati di iNaturalist non si
+# copiano su OSM (licenza): i consigli non hanno correzioni con JOSM
+INAT_MAX_DIST = 500    # m: osservazione più lontana dall'albero (e oltre la sua accuratezza) -> inat_far
+INAT_RANKS_SP = {"species", "hybrid", "subspecies", "variety", "form", "infrahybrid"}   # si confronta la specie
+INAT_RANKS_INFRA = {"subspecies", "variety", "form", "infrahybrid"}                    # sotto la specie
+INAT_RANKS_GENUS = {"genus", "genushybrid", "subgenus", "section", "subsection", "complex"}   # si confronta il genere
+_INAT_MAPS = {}
+
+
+def inat_group(b):
+    """Binomio (binomial) della specie della lista per un binomio e i suoi sinonimi (GROUP_NAME)."""
+    if _INAT_MAPS.get("src") is not GROUP_NAME:   # ricalcolata se la tabella cambia (test_checks.py)
+        _INAT_MAPS.update(src=GROUP_NAME, grp={binomial(m): binomial(n) for m, n in GROUP_NAME.items()})
+    return _INAT_MAPS["grp"].get(b, b)
+
+
+def inat_nodes_of(i):
+    """Nodi che l'osservazione i indica nel campo INAT_FIELD (stringhe; vuoto se nessuno)."""
+    if _INAT_MAPS.get("osm") is not INAT.get("osm"):
+        rev = collections.defaultdict(set)
+        for n, ids in (INAT.get("osm") or {}).items():
+            for x in ids:
+                rev[str(x)].add(n)
+        _INAT_MAPS.update(osm=INAT.get("osm"), rev=rev)
+    return _INAT_MAPS["rev"].get(str(i), set())
+
+
+def inat_taxon(rec):
+    """("species", binomio) o ("genus", genere) del taxon dell'osservazione, per il confronto; None se non è una pianta
+    di un genere noto o se il rango è sopra il genere."""
+    n, r = rec.get("t") or "", rec.get("r")
+    if rec.get("k") != "Plantae" or not n or (g := genus_key(n)) not in KNOWN_GENERA:
+        return None
+    if r in INAT_RANKS_SP and len(b := binomial(n).split()) == 2:
+        return "species", " ".join(b)
+    return ("genus", g) if r in INAT_RANKS_GENUS else None
+
+
+def osm_taxon(t):
+    """(binomio di species, genere) dell'albero per il confronto con iNaturalist; None dove manca. species solo se è una
+    sola, di genere noto e con l'epiteto (non «Genere sp.»); con un errore di battitura (species_typo) vale il nome
+    della lista, che l'errore propone già. Il genere è quello di species o, senza, quello di genus."""
+    sp, g = str(t.get("species") or "").strip(), str(t.get("genus") or "").strip()
+    b = gs = None
+    if sp and ";" not in sp and (gs := genus_key(sp)) in KNOWN_GENERA:
+        if not species_unidentified(sp) and len(binomial(sp).split()) == 2:
+            b = binomial(species_typo(sp) or sp)
+            gs = b.split()[0]
+    else:
+        gs = None
+    if not gs and g and ";" not in g and genus_key(g) in KNOWN_GENERA:
+        gs = genus_key(g)
+    return b, gs
+
+
+def inat_compare(t, osm_id):
+    """Osservazioni di iNaturalist dell'albero (in cache): [(id, voce, da dove, taxon, uguale)]. da dove: "r" =
+    ref:inaturalist.org, "f" = collegata con il campo; taxon: inat_taxon; uguale: True se il taxon è quello dei tag,
+    False se è diverso, None se non si può confrontare (niente taxon da confrontare sull'albero o su iNaturalist)."""
+    obs, ref = INAT.get("obs", {}), inat_ids(t)
+    ids = [(i, "r") for i in dict.fromkeys(ref)]
+    if osm_id is not None:
+        ids += [(str(i), "f") for i in INAT.get("osm", {}).get(str(osm_id), []) if str(i) not in ref]
+    if not ids:
+        return []
+    b, g = osm_taxon(t)
+    out = []
+    for i, src in ids:
+        rec = obs.get(i)
+        if rec is None:
+            continue
+        tx = inat_taxon(rec)
+        same = None
+        if tx and b:
+            same = inat_group(tx[1]) == inat_group(b) if tx[0] == "species" else tx[1] == b.split()[0]
+        elif tx and g:
+            same = tx[1].split()[0] == g
+        out.append((i, rec, src, tx, same))
+    return out
+
+
+def inat_annotations(cmp, attr):
+    """{valore: [id]} delle annotazioni attr (INAT_ANN) delle osservazioni dell'albero con un taxon non diverso dai tag
+    (sulle altre l'annotazione può riguardare un insetto o un'altra pianta)."""
+    out = collections.defaultdict(list)
+    for i, rec, _, tx, same in cmp:
+        if tx and same is not False:
+            for a, v in rec.get("an") or []:
+                if a == attr and v in INAT_ANN[attr]:
+                    out[INAT_ANN[attr][v]].append(i)
+    return {v: list(dict.fromkeys(ids)) for v, ids in out.items()}
+
+
+def inat_by_name(rows):
+    """Righe "nome|id;…|ag" dalle osservazioni [(id, voce)], una per nome di taxon (nell'ordine della prima
+    osservazione): un albero famoso può avere decine di osservazioni. ag: il massimo delle identificazioni concordi
+    ("" se nessuna lo indica)."""
+    by = {}
+    for i, rec in rows:
+        by.setdefault(rec["t"], []).append((i, rec.get("ag")))
+    return [f"{n}|{';'.join(i for i, _ in xs)}|{max((a for _, a in xs if a is not None), default='')}"
+            for n, xs in by.items()]
+
+
+def inat_checks(t, pos, osm_id):
+    """[(codice, proprietà)] dei check sulle osservazioni di iNaturalist dell'albero:
+    inat_species: il taxon di un'osservazione non è la specie (o il genere) dei tag -> inat_sp: righe "nome|id;…|ag"
+    (inat_by_name; ag: identificazioni concordi);
+    inat_far: osservazione a più di INAT_MAX_DIST m dall'albero e oltre la sua accuratezza (non con la posizione
+    oscurata) -> inat_far: righe "id|metri";
+    inat_missing: osservazione di ref:inaturalist.org che l'API non restituisce -> inat_miss: "id;…";
+    inat_other_node: osservazione di ref:inaturalist.org che nel campo indica solo altri nodi -> inat_on: righe "id|nodo;…";
+    inat_sex: sex=male o female e un'annotazione di iNaturalist con l'altro sesso -> inat_sx: righe "id|valore"."""
+    cmp = inat_compare(t, osm_id)
+    if not cmp:
+        return []
+    out = []
+    if sp := inat_by_name([(i, rec) for i, rec, _, _, same in cmp if same is False]):
+        out.append(("inat_species", {"inat_sp": "\n".join(sp)}))
+    far = []
+    for i, rec, _, _, _ in cmp:
+        if pos and rec.get("c") and not rec.get("x"):
+            d = distance_m(pos, rec["c"])
+            if d > INAT_MAX_DIST and d > (rec.get("a") or 0):
+                far.append(f"{i}|{round(d)}")
+    if far:
+        out.append(("inat_far", {"inat_far": "\n".join(far)}))
+    if miss := [i for i, rec, src, _, _ in cmp if src == "r" and rec.get("g")]:
+        out.append(("inat_missing", {"inat_miss": ";".join(miss)}))
+    on = [f"{i}|{';'.join(sorted(ns, key=int))}" for i, _, src, _, _ in cmp
+          if src == "r" and (ns := inat_nodes_of(i)) and str(osm_id) not in ns]
+    if on:
+        out.append(("inat_other_node", {"inat_on": "\n".join(on)}))
+    sex = str(t.get("sex") or "").strip()
+    if sex in ("male", "female"):
+        other = "female" if sex == "male" else "male"
+        if ids := inat_annotations(cmp, 9).get(other):
+            out.append(("inat_sex", {"inat_sx": "\n".join(f"{i}|{other}" for i in ids)}))
+    return out
+
+
+def inat_hints(t, osm_id):
+    """Consigli dalle osservazioni di iNaturalist (solo da leggere: niente correzione con JOSM, per la licenza):
+    hint_inat_sp: albero senza species, un'osservazione indica una specie (dello stesso genere, se c'è genus) o, senza
+    genus, un genere (solo se nessuna indica una specie) -> righe "nome|id;…|ag" (inat_by_name);
+    hint_inat_ifr: osservazione della specie dei tag con un nome sotto la specie (sottospecie, varietà, forma) o una
+    cultivar in un campo, senza taxon:subspecies, taxon:variety, taxon:cultivar, variety, cultivar e senza altro dopo
+    genere ed epiteto in species (lì c'è già il consiglio su species) -> righe "rango|nome|id;…" (rango di iNaturalist:
+    subspecies, variety, form, infrahybrid; "c" per la cultivar di un campo);
+    hint_inat_dead: albero (non ceppo) con un'osservazione annotata «morto» -> righe "id|data";
+    hint_inat_sex: senza sex, osservazioni annotate maschio o femmina -> righe "valore|id;…"."""
+    cmp = inat_compare(t, osm_id)
+    if not cmp or t.get("natural") == "tree_stump":
+        return {}
+    out = {}
+    b, g = osm_taxon(t)
+    sp_tag = str(t.get("species") or "").strip()
+    if not b and not sp_tag:
+        ok = [(i, rec, tx) for i, rec, _, tx, same in cmp if tx and same is not False and (tx[0] == "species" or not g)]
+        if any(tx[0] == "species" for *_, tx in ok):   # il solo genere non aggiunge niente a una specie
+            ok = [x for x in ok if x[2][0] == "species"]
+        if sp := inat_by_name([(i, rec) for i, rec, _ in ok]):
+            out["hint_inat_sp"] = "\n".join(sp)
+    if not any(str(t.get(k) or "").strip() for k in ("taxon:subspecies", "taxon:variety", "taxon:cultivar",
+                                                     "variety", "cultivar")) and len(name_words(sp_tag)) <= 2:
+        ifr = {}
+        for i, rec, _, tx, same in cmp:
+            if tx and same:
+                if b and rec.get("r") in INAT_RANKS_INFRA:
+                    ifr.setdefault((rec["r"], rec["t"]), []).append(i)
+                elif rec.get("cv"):
+                    ifr.setdefault(("c", rec["cv"]), []).append(i)
+        if ifr:
+            out["hint_inat_ifr"] = "\n".join(f"{r}|{n}|{';'.join(ids)}" for (r, n), ids in ifr.items())
+    if dead := inat_annotations(cmp, 17).get("dead"):
+        recs = {i: rec for i, rec, *_ in cmp}
+        out["hint_inat_dead"] = "\n".join(f"{i}|{recs[i].get('od', '')}" for i in dead)
+    if not str(t.get("sex") or "").strip() and (sx := inat_annotations(cmp, 9)):
+        out["hint_inat_sex"] = "\n".join(f"{v}|{';'.join(ids)}" for v, ids in sorted(sx.items()))
     return out
 
 
@@ -3961,6 +4185,10 @@ def checks(t, pos, osm_id=None):
     # osservazioni di iNaturalist con il solo numero di questo nodo nel campo INAT_FIELD, non il link (inat_field_search)
     if osm_id is not None and (bare := INAT.get("bare", {}).get(str(osm_id))):
         flag("inat_field_number", inat_num=";".join(map(str, bare)))
+    # confronto con le osservazioni di iNaturalist dell'albero (inat_checks: inat_species, inat_far, inat_missing,
+    # inat_other_node, inat_sex)
+    for code, p in inat_checks(t, pos, osm_id):
+        flag(code, **p)
     # website=* o url=* con una voce di Wikipedia: wpw "chiave|lingua:Titolo"; wpw_wp il valore di wikipedia=*, se
     # c'è (non è tra le proprietà della feature); wpw_same se è la stessa voce (la correzione con JOSM toglie la chiave)
     if wpw := website_wikipedia(t):

@@ -791,6 +791,19 @@ const I18N = {
     hint: {
       wdSpecies: n => `Su Wikidata questo albero è un ${n}: si potrebbe aggiungere species=${n} dopo una verifica sul posto`,
       wdGenusOnly: g => `Su Wikidata questo albero ha solo il genere ${g}: lì si potrebbe precisare la specie, citando una fonte compatibile con la licenza di Wikidata.`,
+      // osservazioni di iNaturalist (hint_inat_*, fetch_trees.py): HTML, o = link all'osservazione, n = nome già escapato
+      // os: i numeri delle osservazioni (link), k: quante sono (inatObs)
+      inatAg: (ag, k) => k > 1 ? ` (identificazioni concordi: fino a ${ag})` : ` (identificazioni concordi: ${ag})`,
+      inatMore: n => ` e altre ${n}`,
+      inatCheck: "Va verificato sul posto: la licenza dei dati di iNaturalist non permette di copiarli su OSM.",
+      inatSpecies: (os, k, n, ag) => `Su iNaturalist ${k > 1 ? `le osservazioni ${os} sono identificate` : `l'osservazione ${os} è identificata`} come <i>${n}</i>${ag}; su OSM manca species.`,
+      inatGenus: (os, k, n, ag) => `Su iNaturalist ${k > 1 ? `le osservazioni ${os} sono identificate` : `l'osservazione ${os} è identificata`} solo come genere <i>${n}</i>${ag}; su OSM mancano species e genus.`,
+      inatInfra: (os, k, n, r) => `Su iNaturalist ${k > 1 ? `le osservazioni ${os} sono identificate` : `l'osservazione ${os} è identificata`} come <i>${n}</i> (${r}); su OSM mancano taxon:subspecies, taxon:variety e taxon:cultivar.`,
+      inatRanks: { subspecies: "sottospecie", variety: "varietà", form: "forma", infrahybrid: "ibrido sotto la specie" },
+      inatCultivar: (os, k, cv) => `Su iNaturalist ${k > 1 ? `le osservazioni ${os} indicano` : `l'osservazione ${os} indica`} la cultivar «${cv}» in un campo dell'osservazione; su OSM manca taxon:cultivar.`,
+      inatDead: (o, d) => `Su iNaturalist l'osservazione ${o}${d ? ` del ${d}` : ""} ha l'annotazione «Vivo o morto: morto»; su OSM è un albero (natural=tree), non un ceppo.`,
+      inatSex: (os, k, v) => `Su iNaturalist ${k > 1 ? `le osservazioni ${os} hanno` : `l'osservazione ${os} ha`} l'annotazione «Sesso: ${v}»; su OSM manca sex.`,
+      inatSexes: { female: "femmina", male: "maschio" },
       speciesFromWd: n => `species:wikidata indica ${n}: si potrebbe aggiungere species=${n}`,
       speciesWikidata: q => `Si potrebbe aggiungere species:wikidata=${q}`,
       wikipediaNoWikidata: q => `La voce di species:wikipedia corrisponde a ${q}: si potrebbe aggiungere species:wikidata=${q}`,
@@ -870,7 +883,10 @@ const I18N = {
       website_wikipedia: "Voce di Wikipedia in website",
       commons_far: "Foto di Commons a più di 500 m", photo_shared: "Stessa foto di un albero a più di 500 m",
       ref_shared: "Stesso wikidata o ref:inaturalist.org di un albero a più di 500 m",
-      inat_field_number: "Osservazione di iNaturalist collegata con il solo numero del nodo", wikidata_mismatch: "species:wikidata incoerente con la species",
+      inat_field_number: "Osservazione di iNaturalist collegata con il solo numero del nodo",
+      inat_species: "Specie diversa da un'osservazione di iNaturalist", inat_far: "Osservazione di iNaturalist a più di 500 m",
+      inat_missing: "Osservazione di ref:inaturalist.org non trovata", inat_other_node: "Osservazione di ref:inaturalist.org collegata a un altro nodo",
+      inat_sex: "sex diverso dall'annotazione su iNaturalist", wikidata_mismatch: "species:wikidata incoerente con la species",
       wikidata_not_taxon: "species/genus:wikidata non è un taxon", wikidata_is_taxon: "wikidata è un taxon",
       wikidata_redirect: "Elemento Wikidata reindirizzato", wikidata_deleted: "Elemento Wikidata cancellato",
       wikidata_far: "Elemento wikidata a più di 1 km", wikidata_photo_far: "Foto dell'elemento wikidata a più di 500 m",
@@ -1134,6 +1150,11 @@ const I18N = {
       photo_shared: "La stessa foto (file di Commons in wikimedia_commons o image, indirizzo in image, mapillary, panoramax, image:fotoshi o fotoshi) è anche su un altro albero o ceppo della regione, a più di 500 m da questo. Una foto può mostrare più alberi vicini, come un filare: sotto i 500 m non è segnalata.",
       ref_shared: "Lo stesso elemento di wikidata=* (che indica il singolo albero) o la stessa osservazione di ref:inaturalist.org è anche su un altro albero o ceppo della regione, a più di 500 m da questo. Gli elementi che sono un taxon hanno già il loro errore e non sono confrontati.",
       inat_field_number: "Su iNaturalist, il campo «OpenStreetMap (OSM)» di un'osservazione contiene solo il numero di questo nodo, non il suo link (https://www.openstreetmap.org/node/…). La correzione si fa sull'osservazione, non su OSM.",
+      inat_species: "Il taxon di un'osservazione di iNaturalist dell'albero (in ref:inaturalist.org o collegata con il campo «OpenStreetMap (OSM)») non è la specie di species, o il genere se c'è solo genus; con un'osservazione identificata solo al genere si confronta il genere. Si confrontano solo le piante dei generi delle liste della wiki: con il campo si collegano anche insetti, licheni o rampicanti visti sull'albero. I sinonimi delle liste valgono come la stessa specie. Il messaggio dice quante identificazioni concordano su iNaturalist, quella di chi ha fatto l'osservazione compresa. La correzione può servire su OSM o su iNaturalist.",
+      inat_far: "Un'osservazione di iNaturalist dell'albero (in ref:inaturalist.org o collegata con il campo «OpenStreetMap (OSM)») ha le coordinate a più di 500 m dall'albero, oltre l'accuratezza indicata sull'osservazione. Le osservazioni con la posizione oscurata non sono controllate.",
+      inat_missing: "iNaturalist non restituisce l'osservazione con questo numero di ref:inaturalist.org: non esiste, o non è visibile.",
+      inat_other_node: "Un'osservazione di ref:inaturalist.org ha nel campo «OpenStreetMap (OSM)» di iNaturalist il link di un altro nodo, non di questo.",
+      inat_sex: "sex=* indica un sesso e un'osservazione di iNaturalist dell'albero, della stessa specie, ha l'annotazione «Sesso» con l'altro.",
       monument_denotation: "ref:masaf, ref:rami, ref:monumentaltrees, ref:CRFOP, ref:gid, ref:usop, heritage:operator=icnf o anf, le schede di monumentaltrees.com e gli elementi Wikidata con l'id di monumentaltrees.com (P9704) o istanza di pianta monumentale (Q811534) o con una tutela (P1435) indicano un albero monumentale, che in OSM ha denotation=natural_monument. È segnalato anche monument=tree senza denotation=natural_monument, da solo o con un'altra fonte. Sui ceppi ref:CRFOP e ref:gid non sono segnalati.",
       register_country: "Tag dei registri nazionali degli alberi monumentali: ref:masaf, masaf:criteria e ref:rami (Italia), ref:icnf e heritage:operator=icnf (Portogallo), heritage:operator=anf (Lussemburgo), ref:CRFOP e ref:gid (Polonia), ref:usop (Cechia). Segnalati sugli alberi delle regioni di altre nazioni.",
       masaf_criteria: "Codici ammessi: a–g, a1, a2, a2.1, a2.2, a2.3, separati da virgole senza spazi.",
@@ -1242,6 +1263,14 @@ const I18N = {
       photo_shared: (tag, nodes, more) => `${tag}: la stessa foto è anche ${nodes.length + more > 1 ? "sui nodi" : "sul nodo"} ${nodes.join(", ")}${more ? ` e su altri ${more}` : ""}`,
       ref_shared: (tag, nodes, more) => `${tag} è anche ${nodes.length + more > 1 ? "sui nodi" : "sul nodo"} ${nodes.join(", ")}${more ? ` e su altri ${more}` : ""}`,
       inat_field_number: (obs, id) => `Osservazione ${obs} di iNaturalist: nel campo «OpenStreetMap (OSM)» va il link https://www.openstreetmap.org/node/${id}, non solo ${id}`,
+      // inat_sp, inat_far, inat_miss, inat_on, inat_sx (fetch_trees.py); osm: "species=…" o "genus=…"
+      // os: i numeri, k: quante sono (con «e altre N» oltre INAT_SHOW)
+      inat_species: (os, k, name, ag, osm) => `${k > 1 ? "Osservazioni" : "Osservazione"} ${os} di iNaturalist: ${name}${ag ? ` (identificazioni concordi: ${k > 1 ? "fino a " : ""}${ag})` : ""}; su OSM ${osm}`,
+      inat_far: (obs, m) => `Osservazione ${obs} di iNaturalist: le coordinate sono a ${m} m da questo albero`,
+      inatFarMore: n => `Altre ${n} osservazioni di iNaturalist a più di 500 m`,
+      inat_missing: obs => `ref:inaturalist.org=${obs}: osservazione non trovata su iNaturalist`,
+      inat_other_node: (obs, nodes) => `Osservazione ${obs} di iNaturalist: il campo «OpenStreetMap (OSM)» indica ${nodes.length > 1 ? "i nodi" : "il nodo"} ${nodes.join(", ")}`,
+      inat_sex: (obs, v, sex) => `Osservazione ${obs} di iNaturalist: annotazione «Sesso: ${v}»; su OSM sex=${sex}`,
       linkWhy: { "404": "pagina inesistente (404)", "410": "pagina rimossa (410)", dns: "il sito non esiste più",
         missing: "file inesistente su Commons" },
       wikidata_name_mismatch: (kq, name, val) => `${kq} su Wikidata è ${name}, non ${val}`,
@@ -1561,6 +1590,17 @@ const I18N = {
     hint: {
       wdSpecies: n => `On Wikidata this tree is a ${n}: species=${n} could be added after a survey`,
       wdGenusOnly: g => `On Wikidata this tree only has the genus ${g}: the species could be added there, citing a source compatible with the Wikidata licence.`,
+      inatAg: (ag, k) => k > 1 ? ` (agreeing identifications: up to ${ag})` : ` (agreeing identifications: ${ag})`,
+      inatMore: n => ` and ${n} more`,
+      inatCheck: "To be checked on the spot: the licence of iNaturalist data does not allow copying them to OSM.",
+      inatSpecies: (os, k, n, ag) => `On iNaturalist ${k > 1 ? `observations ${os} are` : `observation ${os} is`} identified as <i>${n}</i>${ag}; on OSM species is missing.`,
+      inatGenus: (os, k, n, ag) => `On iNaturalist ${k > 1 ? `observations ${os} are` : `observation ${os} is`} identified only as the genus <i>${n}</i>${ag}; on OSM species and genus are missing.`,
+      inatInfra: (os, k, n, r) => `On iNaturalist ${k > 1 ? `observations ${os} are` : `observation ${os} is`} identified as <i>${n}</i> (${r}); on OSM taxon:subspecies, taxon:variety and taxon:cultivar are missing.`,
+      inatRanks: { subspecies: "subspecies", variety: "variety", form: "form", infrahybrid: "hybrid below the species" },
+      inatCultivar: (os, k, cv) => `On iNaturalist ${k > 1 ? `observations ${os} give` : `observation ${os} gives`} the cultivar “${cv}” in a field of the observation; on OSM taxon:cultivar is missing.`,
+      inatDead: (o, d) => `On iNaturalist observation ${o}${d ? ` of ${d}` : ""} has the annotation “Alive or Dead: Dead”; on OSM it is a tree (natural=tree), not a stump.`,
+      inatSex: (os, k, v) => `On iNaturalist ${k > 1 ? `observations ${os} have` : `observation ${os} has`} the annotation “Sex: ${v}”; on OSM sex is missing.`,
+      inatSexes: { female: "Female", male: "Male" },
       speciesFromWd: n => `species:wikidata points to ${n}: species=${n} could be added`,
       speciesWikidata: q => `species:wikidata=${q} could be added`,
       wikipediaNoWikidata: q => `The species:wikipedia article matches ${q}: species:wikidata=${q} could be added`,
@@ -1625,7 +1665,10 @@ const I18N = {
       website_wikipedia: "Wikipedia article in website",
       commons_far: "Commons photo more than 500 m away", photo_shared: "Same photo as a tree more than 500 m away",
       ref_shared: "Same wikidata or ref:inaturalist.org as a tree more than 500 m away",
-      inat_field_number: "iNaturalist observation linked with the node number only", wikidata_mismatch: "species:wikidata inconsistent with species",
+      inat_field_number: "iNaturalist observation linked with the node number only",
+      inat_species: "Species different from an iNaturalist observation", inat_far: "iNaturalist observation more than 500 m away",
+      inat_missing: "Observation of ref:inaturalist.org not found", inat_other_node: "Observation of ref:inaturalist.org linked to another node",
+      inat_sex: "sex different from the annotation on iNaturalist", wikidata_mismatch: "species:wikidata inconsistent with species",
       wikidata_not_taxon: "species/genus:wikidata is not a taxon", wikidata_is_taxon: "wikidata is a taxon",
       wikidata_redirect: "Wikidata item is a redirect", wikidata_deleted: "Wikidata item deleted",
       wikidata_far: "wikidata item more than 1 km away", wikidata_photo_far: "wikidata item photo more than 500 m away",
@@ -1878,6 +1921,11 @@ const I18N = {
       photo_shared: "The same photo (Commons file in wikimedia_commons or image, address in image, mapillary, panoramax, image:fotoshi or fotoshi) is also on another tree or tree stump of the region, more than 500 m from this one. A photo can show several nearby trees, such as a row: under 500 m it is not reported.",
       ref_shared: "The same item of wikidata=* (which indicates the single tree) or the same observation of ref:inaturalist.org is also on another tree or tree stump of the region, more than 500 m from this one. Items that are a taxon already have their own error and are not compared.",
       inat_field_number: "On iNaturalist, the field “OpenStreetMap (OSM)” of an observation contains only the number of this node, not its link (https://www.openstreetmap.org/node/…). The fix is made on the observation, not on OSM.",
+      inat_species: "The taxon of an iNaturalist observation of the tree (in ref:inaturalist.org or linked with the field “OpenStreetMap (OSM)”) is not the species of species, or the genus if there is only genus; with an observation identified only to genus, the genus is compared. Only plants of the genera of the wiki lists are compared: the field also links insects, lichens or climbers seen on the tree. Synonyms of the lists count as the same species. The message says how many identifications agree on iNaturalist, including the one of the observer. The fix may be needed on OSM or on iNaturalist.",
+      inat_far: "An iNaturalist observation of the tree (in ref:inaturalist.org or linked with the field “OpenStreetMap (OSM)”) has its coordinates more than 500 m from the tree, beyond the accuracy given on the observation. Observations with an obscured location are not checked.",
+      inat_missing: "iNaturalist does not return the observation with this number of ref:inaturalist.org: it does not exist, or it is not visible.",
+      inat_other_node: "An observation of ref:inaturalist.org has in the iNaturalist field “OpenStreetMap (OSM)” the link of another node, not of this one.",
+      inat_sex: "sex=* gives one sex and an iNaturalist observation of the tree, of the same species, has the annotation “Sex” with the other.",
       monument_denotation: "ref:masaf, ref:rami, ref:monumentaltrees, ref:CRFOP, ref:gid, ref:usop, heritage:operator=icnf or anf, monumentaltrees.com pages and Wikidata items with a monumentaltrees.com ID (P9704) or instance of monumental tree (Q811534) or with a heritage designation (P1435) indicate a monumental tree, which in OSM has denotation=natural_monument. monument=tree without denotation=natural_monument is reported too, alone or with another source. On tree stumps ref:CRFOP and ref:gid are not reported.",
       register_country: "Tags of the national registers of monumental trees: ref:masaf, masaf:criteria and ref:rami (Italy), ref:icnf and heritage:operator=icnf (Portugal), heritage:operator=anf (Luxembourg), ref:CRFOP and ref:gid (Poland), ref:usop (Czechia). Reported on trees of regions in other countries.",
       masaf_criteria: "Allowed codes: a–g, a1, a2, a2.1, a2.2, a2.3, separated by commas without spaces.",
@@ -1977,6 +2025,12 @@ const I18N = {
       photo_shared: (tag, nodes, more) => `${tag}: the same photo is also on ${nodes.length + more > 1 ? "nodes" : "node"} ${nodes.join(", ")}${more ? ` and ${more} more` : ""}`,
       ref_shared: (tag, nodes, more) => `${tag} is also on ${nodes.length + more > 1 ? "nodes" : "node"} ${nodes.join(", ")}${more ? ` and ${more} more` : ""}`,
       inat_field_number: (obs, id) => `iNaturalist observation ${obs}: the field “OpenStreetMap (OSM)” needs the link https://www.openstreetmap.org/node/${id}, not just ${id}`,
+      inat_species: (os, k, name, ag, osm) => `iNaturalist ${k > 1 ? "observations" : "observation"} ${os}: ${name}${ag ? ` (agreeing identifications: ${k > 1 ? "up to " : ""}${ag})` : ""}; on OSM ${osm}`,
+      inat_far: (obs, m) => `iNaturalist observation ${obs}: the coordinates are ${m} m from this tree`,
+      inatFarMore: n => `${n} more iNaturalist observations more than 500 m away`,
+      inat_missing: obs => `ref:inaturalist.org=${obs}: observation not found on iNaturalist`,
+      inat_other_node: (obs, nodes) => `iNaturalist observation ${obs}: the field “OpenStreetMap (OSM)” gives ${nodes.length > 1 ? "nodes" : "node"} ${nodes.join(", ")}`,
+      inat_sex: (obs, v, sex) => `iNaturalist observation ${obs}: annotation “Sex: ${v}”; on OSM sex=${sex}`,
       linkWhy: { "404": "page not found (404)", "410": "page removed (410)", dns: "the website no longer exists",
         missing: "file not found on Commons" },
       wikidata_name_mismatch: (kq, name, val) => `${kq} is ${name} on Wikidata, not ${val}`,
@@ -3630,7 +3684,7 @@ map.on("load", async () => {
       "not_latin", "placeholder_value", "stump_taxon", "genus", "genus_lowercase", "genus_typo", "genus_family", "genus_common_name", "genus_mismatch", "name_taxon_missing", "name_taxon_mismatch", "taxon_mismatch", "name_botanical"]],
     ["wikidata", ["wikidata_mismatch", "wikidata_name_mismatch", "wikidata_rank", "wikidata_not_taxon",
       "wikidata_redirect", "wikidata_deleted", "wikidata_is_taxon", "wikipedia_is_taxon", "wikidata_tree_species", "wikidata_far", "wikidata_photo_far"]],
-    ["links", ["link_format", "broken_link", "website_wikipedia", "commons_far", "photo_shared", "ref_shared", "inat_field_number", "monument_denotation", "masaf_criteria", "masaf_removed", "masaf_unknown",
+    ["links", ["link_format", "broken_link", "website_wikipedia", "commons_far", "photo_shared", "ref_shared", "inat_field_number", "inat_species", "inat_far", "inat_missing", "inat_other_node", "inat_sex", "monument_denotation", "masaf_criteria", "masaf_removed", "masaf_unknown",
       "masaf_shared", "masaf_group_single", "register_country"]],
   ];
   const issueGroupOf = code => (ISSUE_GROUPS.find(([, codes]) => codes.includes(code)) || ["other"])[0];
@@ -5910,6 +5964,20 @@ const issueBase = (i, p) => {
         return T[i](tag.join("|"), nodes, Number(n) - nodes.length); }).join("\n");
     case "inat_field_number":    // inat_num: osservazioni "id;…" con il solo numero del nodo nel campo (fetch_trees.py)
       return String(p.inat_num || "").split(";").filter(Boolean).map(o => T[i](o, p.id)).join("\n");
+    // confronto con le osservazioni di iNaturalist (inat_checks in fetch_trees.py): righe "nome|id;…|ag", "id|metri",
+    // "id|nodo;…", "id|sesso"; inat_miss: "id;…". Al massimo INAT_SHOW osservazioni per riga, e INAT_SHOW righe di inat_far
+    case "inat_species": {
+      const osm = p.species ? `species=${p.species}` : `genus=${p.genus}`;
+      return String(p.inat_sp || "").split("\n").filter(Boolean).map(r => { const [n, ids, ag] = r.split("|"), xs = ids.split(";");
+        return T[i](xs.slice(0, INAT_SHOW).join(", ") + (xs.length > INAT_SHOW ? L.hint.inatMore(xs.length - INAT_SHOW) : ""), xs.length, n, ag, osm); }).join("\n"); }
+    case "inat_far": { const rs = String(p.inat_far || "").split("\n").filter(Boolean);
+      return [...rs.slice(0, INAT_SHOW).map(r => { const [o, m] = r.split("|"); return T[i](o, Number(m).toLocaleString(LOC)); }),
+        ...(rs.length > INAT_SHOW ? [T.inatFarMore(rs.length - INAT_SHOW)] : [])].join("\n"); }
+    case "inat_missing": return String(p.inat_miss || "").split(";").filter(Boolean).map(o => T[i](o)).join("\n");
+    case "inat_other_node":
+      return String(p.inat_on || "").split("\n").filter(Boolean).map(r => { const [o, ns] = r.split("|"); return T[i](o, ns.split(";")); }).join("\n");
+    case "inat_sex":
+      return String(p.inat_sx || "").split("\n").filter(Boolean).map(r => { const [o, v] = r.split("|"); return T[i](o, L.hint.inatSexes[v] || v, p.sex); }).join("\n");
     case "wikidata_far":         // wd_far: "QID:km;…" (fetch_trees.py)
       return String(p.wd_far || "").split(";").map(x => { const [q, km] = x.split(":"); return T[i](q, Number(km).toLocaleString(LOC)); }).join("\n");
     case "wikidata_photo_far":   // wd_ph_far: righe "QID|metri|tipo|File:…" (fetch_trees.py)
@@ -7534,6 +7602,24 @@ const MONOTYPIC = {
 // genus=* nome comune di un genere con una sola specie (g_common, check genus_common_name), senza species=*: la specie
 // (genus=Oleandro -> Nerium oleander), altrimenti ""
 const gcSingle = p => (!p.species && p.g_common && MONOTYPIC[String(p.g_common).trim()]) || "";
+// consigli dalle osservazioni di iNaturalist (HTML): il numero dell'osservazione è il link
+// (righe "nome|id;…|ag", "rango|nome|id;…", "id|data", "sesso|id;…": fetch_trees.py)
+function inatHints(p) {
+  const H = L.hint, rows = k => String(p[k] || "").split("\n").filter(Boolean).map(r => r.split("|"));
+  const o = id => link(`https://www.inaturalist.org/observations/${id}`, id);
+  // [link alle prime INAT_SHOW osservazioni (e quante altre), quante sono]
+  const os = ids => { const xs = ids.split(";").filter(Boolean);
+    return [xs.slice(0, INAT_SHOW).map(o).join(", ") + (xs.length > INAT_SHOW ? esc(H.inatMore(xs.length - INAT_SHOW)) : ""), xs.length]; };
+  return [
+    ...rows("hint_inat_sp").map(([n, ids, a]) => { const [l, k] = os(ids);
+      return (n.trim().includes(" ") ? H.inatSpecies : H.inatGenus)(l, k, esc(n), a ? esc(H.inatAg(a, k)) : ""); }),
+    ...rows("hint_inat_ifr").map(([r, v, ids]) => { const [l, k] = os(ids);
+      return r === "c" ? H.inatCultivar(l, k, esc(v)) : H.inatInfra(l, k, esc(v), esc(H.inatRanks[r] || r)); }),
+    ...rows("hint_inat_dead").map(([id, d]) => H.inatDead(o(id), esc(d || ""))),
+    ...rows("hint_inat_sex").map(([v, ids]) => H.inatSex(...os(ids), esc(H.inatSexes[v] || v))),
+  ];
+}
+const INAT_SHOW = 5;   // osservazioni elencate nei messaggi e nei consigli su iNaturalist; le altre solo contate
 const ELEV_HINT = 1800;   // m: da qui in su, consiglio sugli alberi senza species=* (highNoSpecies)
 const SEQUOIA_NOTE = new Set(["IT", "FR", "BE", "LU", "CH", "MC", "GB", "IE", "US", "CA", "AU", "NZ"]);
 function hints(p, pos) {
@@ -7577,6 +7663,9 @@ function hints(p, pos) {
   if (binomialHint(p.hint_sp)) out.push(H.wdSpecies(p.hint_sp));
   // l'elemento Wikidata dell'albero ha solo il genere della specie taggata (hint_wg = "QID|genere", fetch_trees.py)
   if (p.hint_wg) { const [q, g] = String(p.hint_wg).split("|"); if (q && g) out.push(H.wdGenusOnly(g)); }
+  // osservazioni di iNaturalist (hint_inat_sp, hint_inat_ifr, hint_inat_dead, hint_inat_sex: righe, fetch_trees.py).
+  // Solo da leggere, senza correzione: la licenza di iNaturalist non permette di copiarne i dati su OSM
+  for (const h of inatHints(p)) out.push({ html: `${h} ${esc(H.inatCheck)}` });
   if (binomialHint(p.hint_sn)) out.push(H.speciesFromWd(p.hint_sn));
   if (p.hint_sw) out.push(H.speciesWikidata(p.hint_sw));
   if (p.hint_wp) out.push(H.wikipediaNoWikidata(p.hint_wp));

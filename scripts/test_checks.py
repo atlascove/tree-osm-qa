@@ -124,9 +124,29 @@ FIXTURES = {
     "INAT": {"obs": {"11": {"k": "Plantae", "n": ["101.jpg", "cc-by-nc", "A"], "d": "2026-11-28"},
                      "12": {"k": "Plantae", "o": ["102.jpg", "cc-by", "B"], "d": "2026-11-28"},
                      "13": {"k": "Fungi", "o": ["103.jpg", "cc0", "C"]}, "14": {"k": "Plantae", "n": ["104.png", "cc-by-nc", "D"]},
-                     "15": {"k": "Plantae", "d": "2026-11-28"}},
-             # 16: il solo numero del nodo 7700031 nel campo (inat_field_number)
-             "osm": {"9021": [13, 14, 15], "7700031": [16]}, "bare": {"7700031": [16]}},
+                     "15": {"k": "Plantae", "d": "2026-11-28"},
+                     # confronto con i tag (inat_checks, inat_hints): taxon, posizione, annotazioni, cultivar
+                     "21": {"k": "Plantae", "t": "Quercus robur", "r": "species", "c": POS, "a": 5, "ag": 2,
+                            "od": "2024-05-01", "an": [[9, 10]]},                       # femmina
+                     "22": {"k": "Plantae", "t": "Quercus suber", "r": "species", "ag": 1, "an": [[9, 11]]},
+                     "23": {"k": "Plantae", "t": "Quercus pedunculata", "r": "species"},    # sinonimo di Quercus robur
+                     "24": {"k": "Plantae", "t": "Quercus", "r": "genus"},
+                     "25": {"k": "Plantae", "t": "Pinus pinea", "r": "species", "c": FAR, "a": 10},
+                     "26": {"k": "Insecta", "t": "Apis mellifera", "r": "species", "c": POS},
+                     "27": {"k": "Plantae", "t": "Hedera helix", "r": "species"},           # genere non noto
+                     "28": {"g": 1, "v": 2, "d": "2026-11-28"},                             # non più su iNaturalist
+                     "29": {"k": "Plantae", "t": "Quercus robur fastigiata", "r": "variety", "ag": 1},
+                     "30": {"k": "Plantae", "t": "Quercus robur", "r": "species", "cv": "Fastigiata"},
+                     "31": {"k": "Plantae", "t": "Quercus robur", "r": "species", "an": [[17, 19]], "od": "2023-06-01"},
+                     # a circa 830 m: entro l'accuratezza (32), oltre (33), posizione oscurata (34)
+                     "32": {"k": "Plantae", "t": "Quercus robur", "r": "species", "c": [POS[0] + 0.01, POS[1]], "a": 2000},
+                     "33": {"k": "Plantae", "t": "Quercus robur", "r": "species", "c": [POS[0] + 0.01, POS[1]], "a": 10},
+                     "34": {"k": "Plantae", "t": "Quercus robur", "r": "species", "x": 1},
+                     "35": {"k": "Plantae", "t": "Quercus robur", "r": "species", "an": [[9, 11]]},   # maschio
+                     "36": {"k": "Plantae", "t": "Pinus pinea", "r": "species"}},
+             # 16: il solo numero del nodo 7700031 nel campo (inat_field_number); 36 collegata con il campo al nodo
+             # 9041, 26 e 27 al nodo 9042
+             "osm": {"9021": [13, 14, 15], "7700031": [16], "9041": [36], "9042": [26, 27]}, "bare": {"7700031": [16]}},
     "WD_ITEMS": {
         "Q910001": {"taxon": False, "coords": [POS]},                 # vicino
         "Q910002": {"taxon": False, "coords": [FAR]},                 # lontano
@@ -937,6 +957,32 @@ CASES = [
     # osservazione di iNaturalist con il solo numero del nodo nel campo «OpenStreetMap (OSM)» (FIXTURES["INAT"]["bare"])
     ("iNaturalist: solo il numero del nodo nel campo", {"natural": "tree"}, ["inat_field_number"], 7700031),
     ("iNaturalist: link del nodo nel campo, nessun errore", {"natural": "tree"}, [], 9021),
+    # confronto con le osservazioni di iNaturalist (FIXTURES["INAT"]["obs"] 21-36)
+    ("iNaturalist: stessa specie", {**OAK, "ref:inaturalist.org": "21"}, []),
+    ("iNaturalist: sinonimo della specie", {**OAK, "ref:inaturalist.org": "23"}, []),
+    ("iNaturalist: solo il genere della specie", {**OAK, "ref:inaturalist.org": "24"}, []),
+    ("inat_species: un'altra specie", {**OAK, "ref:inaturalist.org": "22"}, ["inat_species"]),
+    ("inat_species: un altro genere con il solo genus", {"natural": "tree", "genus": "Pinus", "ref:inaturalist.org": "21"},
+     ["inat_species"]),
+    ("inat_species: stesso genere con il solo genus", {"natural": "tree", "genus": "Quercus", "ref:inaturalist.org": "22"}, []),
+    ("inat_species: non senza species né genus", {"natural": "tree", "ref:inaturalist.org": "22"}, []),
+    ("inat_species: con un errore di battitura vale il nome proposto", {"natural": "tree", "species": "Quercus rubur",
+                                                                         "ref:inaturalist.org": "21"}, ["species_typo"]),
+    ("inat_species: collegata con il campo", {"natural": "tree", "species": "Quercus suber"}, ["inat_species"], 9041),
+    ("inat_species: non per un insetto o un genere non noto", OAK, [], 9042),
+    ("inat_species e inat_far", {**OAK, "ref:inaturalist.org": "25"}, ["inat_species", "inat_far"]),
+    ("inat_far: oltre l'accuratezza", {**OAK, "ref:inaturalist.org": "33"}, ["inat_far"]),
+    ("inat_far: non entro l'accuratezza", {**OAK, "ref:inaturalist.org": "32"}, []),
+    ("inat_far: non con la posizione oscurata", {**OAK, "ref:inaturalist.org": "34"}, []),
+    ("inat_missing", {**OAK, "ref:inaturalist.org": "28;21"}, ["inat_missing"]),
+    ("inat_missing: non per un'osservazione non ancora letta", {**OAK, "ref:inaturalist.org": "99999"}, []),
+    ("inat_other_node", {"natural": "tree", "species": "Pinus pinea", "ref:inaturalist.org": "36"}, ["inat_other_node"], 9044),
+    ("inat_other_node: non se il campo indica questo nodo", {"natural": "tree", "species": "Pinus pinea",
+                                                             "ref:inaturalist.org": "36"}, [], 9041),
+    ("inat_sex", {**OAK, "sex": "male", "ref:inaturalist.org": "21"}, ["inat_sex"]),
+    ("inat_sex: stesso sesso", {**OAK, "sex": "female", "ref:inaturalist.org": "21"}, []),
+    ("inat_sex: non da un'osservazione di un'altra specie", {**OAK, "sex": "female", "ref:inaturalist.org": "22"},
+     ["inat_species"]),
     # TROBI e champion trees: chiavi note, nessun errore (né monument_denotation: non è un registro di tutela)
     ("TROBI e champion tree senza errori", {**MON, "ref:TROBI": "107129", "ref:trobi": "107129", "division:champion": "yes",
      "champion:territory": "Ireland and Britain", "champion:category": "Girth/Height", "champion:date": "2012"}, [], None, "IE"),
@@ -979,6 +1025,38 @@ HINT_CASES = [
      f"{GROUP_CODE}|138.1|Rieti"),
     ("hint_mf: non su un ceppo", {"natural": "tree_stump", "ref:masaf": GROUP_CODE}, None, "hint_mf", False),
     ("hint_mf: non per un codice senza coordinate", {**MON, "ref:masaf": REMOVED}, None, "hint_mf", False),
+    # consigli dalle osservazioni di iNaturalist (FIXTURES["INAT"]["obs"] 21-36): solo da leggere
+    ("hint_inat_sp: senza species", {"natural": "tree", "ref:inaturalist.org": "21"}, None, "hint_inat_sp",
+     "Quercus robur|21|2"),
+    ("hint_inat_sp: con genus dello stesso genere", {"natural": "tree", "genus": "Quercus", "ref:inaturalist.org": "21"},
+     None, "hint_inat_sp", "Quercus robur|21|2"),
+    ("hint_inat_sp: non con genus di un altro genere", {"natural": "tree", "genus": "Pinus", "ref:inaturalist.org": "21"},
+     None, "hint_inat_sp", False),
+    ("hint_inat_sp: il genere, senza genus", {"natural": "tree", "ref:inaturalist.org": "24"}, None, "hint_inat_sp", "Quercus|24|"),
+    ("hint_inat_sp: una riga per nome, senza il solo genere", {"natural": "tree", "ref:inaturalist.org": "24;21;31;22"},
+     None, "hint_inat_sp", "Quercus robur|21;31|2\nQuercus suber|22|1"),
+    ("hint_inat_sp: non il genere con genus", {"natural": "tree", "genus": "Quercus", "ref:inaturalist.org": "24"}, None,
+     "hint_inat_sp", False),
+    ("hint_inat_sp: non con species", {**OAK, "ref:inaturalist.org": "21"}, None, "hint_inat_sp", False),
+    ("hint_inat_sp: non su un ceppo", {"natural": "tree_stump", "ref:inaturalist.org": "21"}, None, "hint_inat_sp", False),
+    ("hint_inat_sp: collegata con il campo", {"natural": "tree"}, 9041, "hint_inat_sp", "Pinus pinea|36|"),
+    ("hint_inat_ifr: varietà", {**OAK, "ref:inaturalist.org": "29"}, None, "hint_inat_ifr", "variety|Quercus robur fastigiata|29"),
+    ("hint_inat_ifr: cultivar", {**OAK, "ref:inaturalist.org": "30"}, None, "hint_inat_ifr", "c|Fastigiata|30"),
+    ("hint_inat_ifr: cultivar con il solo genus", {"natural": "tree", "genus": "Quercus", "ref:inaturalist.org": "30"},
+     None, "hint_inat_ifr", "c|Fastigiata|30"),
+    ("hint_inat_ifr: non con altro dopo l'epiteto in species", {"natural": "tree", "species": "Quercus robur var. fastigiata",
+                                                               "ref:inaturalist.org": "29;30"}, None, "hint_inat_ifr", False),
+    ("hint_inat_ifr: non con taxon:cultivar", {**OAK, "taxon:cultivar": "Fastigiata", "ref:inaturalist.org": "30"},
+     None, "hint_inat_ifr", False),
+    ("hint_inat_ifr: non da un'altra specie", {"natural": "tree", "species": "Quercus suber", "ref:inaturalist.org": "29"},
+     None, "hint_inat_ifr", False),
+    ("hint_inat_dead", {**OAK, "ref:inaturalist.org": "31"}, None, "hint_inat_dead", "31|2023-06-01"),
+    ("hint_inat_dead: non su un ceppo", {"natural": "tree_stump", "species": "Quercus robur", "ref:inaturalist.org": "31"},
+     None, "hint_inat_dead", False),
+    ("hint_inat_sex", {**OAK, "ref:inaturalist.org": "21"}, None, "hint_inat_sex", "female|21"),
+    ("hint_inat_sex: annotazioni diverse", {**OAK, "ref:inaturalist.org": "21;35"}, None, "hint_inat_sex", "female|21\nmale|35"),
+    ("hint_inat_sex: non con sex", {**OAK, "sex": "female", "ref:inaturalist.org": "35"}, None, "hint_inat_sex", False),
+    ("hint_inat_sex: non da un'altra specie", {**OAK, "ref:inaturalist.org": "22"}, None, "hint_inat_sex", False),
     ("hint_wg: Wikidata ha solo il genere", {**OAK, "wikidata": "Q910008"}, None, "hint_wg", "Q910008|Quercus"),
     ("hint_wg: non per un altro genere", {"natural": "tree", "species": "Pinus pinea", "wikidata": "Q910008"}, None,
      "hint_wg", False),
@@ -1642,7 +1720,22 @@ def feature_failures():
                       {"position": 2, "photo": {"url": "https://x/photos/3/square.jpg", "license_code": "cc0", "attribution": "no rights reserved"}},
                       {"position": 0, "photo": {"url": "https://x/photos/1/square.jpeg", "license_code": None, "attribution": "(c) A, all rights reserved"}},
                       {"position": 1, "photo": {"url": "https://x/photos/2/square.JPG", "license_code": "cc-by-nc-nd", "attribution": "(c) A, some rights reserved (CC BY-NC-ND)"}}]})
-               == {"k": "Plantae", "n": ["2.JPG", "cc-by-nc-nd", "A"], "o": ["3.jpg", "cc0", "u1"]}),
+               == {"k": "Plantae", "v": ft.INAT_V, "n": ["2.JPG", "cc-by-nc-nd", "A"], "o": ["3.jpg", "cc0", "u1"]}),
+              # taxon, posizione, accuratezza, identificazioni, data, annotazioni (non con voti contrari, non quelle
+              # di altri attributi) e cultivar
+              ("iNaturalist: voce dell'API (taxon, posizione, annotazioni, cultivar)", ft.inat_record({
+                  "taxon": {"iconic_taxon_name": "Plantae", "name": "Tilia cordata", "rank": "species"},
+                  "location": "45.1234567,8.4", "positional_accuracy": 12.4, "num_identification_agreements": 2,
+                  "observed_on": "2025-08-23", "annotations": [
+                      {"controlled_attribute_id": 9, "controlled_value_id": 10, "vote_score": 0},
+                      {"controlled_attribute_id": 17, "controlled_value_id": 19, "vote_score": -1},
+                      {"controlled_attribute_id": 12, "controlled_value_id": 14, "vote_score": 0}],
+                  "ofvs": [{"field_id": 17260, "value": "https://www.openstreetmap.org/node/1"},
+                           {"field_id": 301, "value": " Greenspire "}]})
+               == {"k": "Plantae", "v": ft.INAT_V, "t": "Tilia cordata", "r": "species", "c": [8.4, 45.123457], "a": 12,
+                   "ag": 2, "od": "2025-08-23", "an": [[9, 10]], "cv": "Greenspire"}),
+              ("iNaturalist: posizione oscurata", ft.inat_record({"obscured": True, "location": "45,8"}).get("x") == 1
+               and "c" not in ft.inat_record({"obscured": True, "location": "45,8"})),
               ("non membro: niente mg, hint_ms", "mg" not in other and "hint_ms" in other),
               # circonferenza oltre il limite della specie (o generico, anche da diameter): solo l'errore, niente hint_ms
               ("circumference_species: niente hint_ms", all("hint_ms" not in ft.to_feature(node(9012, {**OAK, **m}))["properties"]
@@ -1788,10 +1881,11 @@ def photo_shared_cases(build, has):
 
 
 def known_codes():
-    """Codici che checks() può segnalare, letti dal codice: flag("…") in checks() e issues.append("…") in
-    species_list_mismatches()."""
+    """Codici che checks() può segnalare, letti dal codice: flag("…") in checks(), issues.append("…") in
+    species_list_mismatches() e out.append(("…", …)) in inat_checks()."""
     return (set(re.findall(r'flag\("(\w+)"', inspect.getsource(ft.checks)))
-            | set(re.findall(r'issues\.append\("(\w+)"\)', inspect.getsource(ft.species_list_mismatches))))
+            | set(re.findall(r'issues\.append\("(\w+)"\)', inspect.getsource(ft.species_list_mismatches)))
+            | set(re.findall(r'out\.append\(\("(\w+)"', inspect.getsource(ft.inat_checks))))
 
 
 def install_fixtures():
