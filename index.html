@@ -728,6 +728,7 @@ const I18N = {
       acc: m => `accuratezza ${m} m`,
       candTitle: (sp, r) => `${sp} su OSM entro ${r} m`,
       noCand: "Nessun albero di questa specie (o del solo genere) su OSM entro questa distanza.",
+      openAt: (osm, id) => `Apri questo punto in ${osm} o ${id}`,   // osm, id: link già pronti
       genusOnly: "senza species",
       copy: "Copia il link del nodo", copied: "Copiato", card: "Scheda",
       howTo: field => `Sull'osservazione, nel campo «${field}», va il link del nodo.`,
@@ -1495,6 +1496,7 @@ const I18N = {
       acc: m => `accuracy ${m} m`,
       candTitle: (sp, r) => `${sp} on OSM within ${r} m`,
       noCand: "No tree of this species (or only of the genus) on OSM within this distance.",
+      openAt: (osm, id) => `Open this spot in ${osm} or ${id}`,
       genusOnly: "without species",
       copy: "Copy the link of the node", copied: "Copied", card: "Card",
       howTo: field => `On the observation, the field “${field}” takes the link of the node.`,
@@ -2657,17 +2659,20 @@ map.on("load", async () => {
   // errore: precedenza massima (non nelle mappe mondiali, che non mostrano la parte QA)
   // (né in quella delle osservazioni di iNaturalist, INAT_SP: lì gli errori distraggono)
   const HAS_ISSUE = WORLD || INAT_SP ? false : ["!=", ["get", "issues"], "|"];
+  // nella mappa di iNaturalist niente contorni di monumentali, sacri e landmark: anche loro distraggono
+  // (gli alberi della specie li ridisegna in verde il livello inat-trees)
+  const denS = v => INAT_SP ? false : hasDen(v), SACRED_S = INAT_SP ? false : ["has", "sacred"];
   const STROKE_COLOR = ["case",
     HAS_ISSUE, "#d00020",
-    hasDen("natural_monument"), "#e6a800",                      // monumentale: oro
-    ["has", "sacred"], "#1a9fe0",                                 // albero sacro (ref:zapis, sacred_tree): azzurro
-    hasDen("landmark"), "#7b3fc4",                              // landmark: viola
+    denS("natural_monument"), "#e6a800",                        // monumentale: oro
+    SACRED_S, "#1a9fe0",                                          // albero sacro (ref:zapis, sacred_tree): azzurro
+    denS("landmark"), "#7b3fc4",                                // landmark: viola
     "#1b6b2c"];
   const STROKE_W = ["case",
     HAS_ISSUE, 2,
-    hasDen("natural_monument"), 3,
-    ["has", "sacred"], 3,
-    hasDen("landmark"), 2,
+    denS("natural_monument"), 3,
+    SACRED_S, 3,
+    denS("landmark"), 2,
     1];
   // colori delle specie (sc) un po' più coprenti: con la trasparenza normale il rosso sul verde dei parchi diventa
   // marrone. Senza i colori delle specie (spenti dalla legenda) le stesse espressioni senza sc
@@ -2751,7 +2756,7 @@ map.on("load", async () => {
   map.addSource("shapes", { type: "geojson", data: EMPTY });
   map.addSource("deco", { type: "geojson", data: EMPTY });
   // monumentale e sacro insieme, senza errori: contorno metà giallo (sinistra) e metà azzurro (destra)
-  const isDual = p => p.sacred && isMon(p) && (WORLD || p.issues === "|");
+  const isDual = p => !INAT_SP && p.sacred && isMon(p) && (WORLD || p.issues === "|");   // iNaturalist: niente contorni
   // Decorazioni da zoom 16, punti con le proprietà dell'albero più dk (tipo), dr (raggio in m) e dc (colore):
   // tronchi di multi_stemmed (stems: raggi da fetch_trees.py), puntini verdi intorno al tronco per ivyclad=yes,
   // frutti sulla chioma (fruit: colore). Posizioni fisse per albero, ricavate dall'id come i lobi della chioma.
@@ -3107,7 +3112,8 @@ map.on("load", async () => {
   // mappa mondiale: il livello di base disegna, sotto FULL_Z, il file ridotto (sorgente "trees") secondo "mz"
   const TIERS = [{ suf: "", cond: WORLD ? ["all", TREE, ["<", ["zoom"], FULL_Z], [">=", ["zoom"], ["coalesce", ["get", "mz"], 99]]]
       : ["all", TREE, ["!", MON]], minZ: ALL_Z, src: "trees" },
-    { suf: "-top", cond: ["all", TREE, MON], minZ: MON_Z, src: "trees-min" }];
+    // iNaturalist: i monumentali compaiono con gli altri alberi (da ALL_Z), non prima
+    { suf: "-top", cond: ["all", TREE, MON], minZ: INAT_SP ? ALL_Z : MON_Z, src: "trees-min" }];
   const DEFS = [
     { id: "crown", spec: tier => ({ type: "circle", source: tier.src, minzoom: tier.minZ, maxzoom: SHAPE_Z, paint: circlePaint() }) },
     { id: "crown-plain", base: NOSHAPE, spec: tier => ({ type: "circle", source: tier.src, minzoom: SHAPE_Z, paint: circlePaint() }) },
@@ -5027,6 +5033,8 @@ map.on("load", async () => {
         <div>${esc(L.inat.by(o.user, o.date))} · ${esc(L.inat.acc(o.acc))}</div>
         ${o.ref ? `<h4>${esc(L.inat.refTitle)}</h4><div class="note">${esc(L.inat.refText)}</div>${cands}`
           : `<h4>${esc(L.inat.candTitle(sp.name, rOf(o)))}</h4>${cands || `<div class="note">${esc(L.inat.noCand)}</div>`}`}
+        <div>${L.inat.openAt(link(`https://www.openstreetmap.org/#map=20/${o.c[1].toFixed(6)}/${o.c[0].toFixed(6)}`, "OSM"),
+          link(`https://www.openstreetmap.org/edit?editor=id#map=20/${o.c[1].toFixed(6)}/${o.c[0].toFixed(6)}`, "iD"))}</div>
         <div class="note">${esc(L.inat.howTo(INAT_FIELD))}</div></div>`).addTo(map);
       const pe = popup.getElement();
       pe.querySelectorAll("[data-copy]").forEach(bt => bt.onclick = () => {
