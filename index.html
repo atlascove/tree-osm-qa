@@ -5157,6 +5157,13 @@ map.on("load", async () => {
       pe.querySelectorAll("[data-card]").forEach(bt => bt.onclick = () => {
         const f = ALL.find(t => String(t.properties.id) === bt.dataset.card);
         if (f) { popup.remove(); openCard(f.properties, f.geometry.coordinates); } });
+      // con ?inat=all, finché la scheda è aperta, in verde solo gli alberi della specie dell'osservazione (o del solo
+      // genere); se non ce ne sono, nessuno. Alla chiusura tornano tutti (solo se nel frattempo non se n'è aperta un'altra)
+      if (sp.all) {
+        const me = popup;
+        map.setFilter("inat-trees", ["in", ["get", "id"], ["literal", spTrees.filter(f => isSpOf(o.sp, f.properties)).map(f => f.properties.id)]]);
+        me.on("close", () => { if (popup === me) map.setFilter("inat-trees", null); });
+      }
     };
     // il clic su un'osservazione vale più di quello sulla chioma sotto (la scheda dell'albero, aperta prima, si chiude)
     for (const l of ["inat-obs", "inat-star"]) {
