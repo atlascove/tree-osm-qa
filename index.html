@@ -69,6 +69,7 @@
   .inat-leg{margin:6px 0;line-height:1.6}
   .inat-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
   .inat-star{display:inline-block;width:10px;margin-right:5px;font-size:14px;line-height:1;text-align:center}
+  .inat-line{display:inline-block;width:10px;height:0;border-top:2.5px solid #ef6c00;margin-right:5px;vertical-align:3px}   /* linea piena di «Un solo albero vicino» */
   .inat-card img{display:block;width:100%;max-height:180px;object-fit:cover;border-radius:4px;margin-bottom:4px}
   .inat-card h4{margin:8px 0 2px;font-size:12px}
   .inat-cand{border-top:1px solid #eee;padding:4px 0}
@@ -764,7 +765,9 @@ const I18N = {
       tooMany: (n, max) => `Nella vista ci sono ${n} osservazioni, se ne mostrano ${max}: avvicina la mappa per vederle tutte.`,
       none: "Nessuna osservazione da collegare nella vista.",
       near: "Da collegare", far: "Senza alberi vicini",
+      one: "Un solo albero vicino", oneNote: acc => `Accuratezza fino a ${acc} m e un solo albero della specie (o del solo genere) nel raggio. Confronta comunque la foto.`,
       legTree: sp => `${sp} su OSM (o solo il genere)`, legNear: "osservazione con alberi vicini", legFar: "osservazione senza alberi vicini",
+      legOne: acc => `linea piena: un solo albero vicino, accuratezza fino a ${acc} m`,
       cand: (n, d) => n === 1 ? `1 albero a ${d} m` : `${n} alberi, il più vicino a ${d} m`,
       noCandShort: "nessun albero vicino",
       by: (user, date) => `di ${user}${date ? ", " + date : ""}`,
@@ -1535,7 +1538,9 @@ const I18N = {
       tooMany: (n, max) => `There are ${n} observations in view, ${max} are shown: zoom in to see them all.`,
       none: "No observations to link in view.",
       near: "To link", far: "No trees nearby",
+      one: "Only one tree nearby", oneNote: acc => `Accuracy of up to ${acc} m and only one tree of the species (or only of the genus) within the radius. Compare the photo anyway.`,
       legTree: sp => `${sp} on OSM (or only the genus)`, legNear: "observation with trees nearby", legFar: "observation without trees nearby",
+      legOne: acc => `solid line: only one tree nearby, accuracy of up to ${acc} m`,
       cand: (n, d) => n === 1 ? `1 tree at ${d} m` : `${n} trees, the nearest at ${d} m`,
       noCandShort: "no trees nearby",
       by: (user, date) => `by ${user}${date ? ", " + date : ""}`,
@@ -4966,8 +4971,9 @@ map.on("load", async () => {
   // almeno INAT_MIN_R m), con una linea verso ognuno; rosso: nessuno. Solo dentro il confine della regione caricata.
   // Richieste: da zoom INAT_Z una ricerca all'API v2 per vista (riquadro visibile, al massimo INAT_MAX, solo i campi che
   // servono), mezzo secondo dopo che la mappa si ferma; iNaturalist chiede di restare sotto le 60 richieste al minuto.
+  // «Un solo albero vicino»: accuratezza fino a INAT_ONE m e un solo albero nel raggio; linea piena, elenco a parte.
   if (INAT_SP) {
-    const sp = INAT_SP, INAT_Z = 13, INAT_ACC = 20, INAT_MIN_R = 15, INAT_MAX = 200, INAT_TOP = 15;
+    const sp = INAT_SP, INAT_Z = 13, INAT_ACC = 20, INAT_MIN_R = 15, INAT_MAX = 200, INAT_TOP = 15, INAT_ONE = 10;
     // richiesta di nuovi conteggi (Action «Update iNaturalist counts»): issue già compilata con specie e data attuale
     const INAT_REQ = "https://github.com/ivanbranco/tree-osm-qa/issues/new?template=inat-counts.yml";
     // albero della specie t (o del solo genere); con ?inat=all ogni osservazione si confronta con la sua specie (o.sp)
@@ -5027,8 +5033,11 @@ map.on("load", async () => {
       map.on("mouseenter", l, () => map.getCanvas().style.cursor = "pointer");
       map.on("mouseleave", l, () => map.getCanvas().style.cursor = "");
     }
-    map.addLayer({ id: "inat-links", type: "line", source: "inat-links",
+    map.addLayer({ id: "inat-links", type: "line", source: "inat-links", filter: ["!", ["get", "one"]],
       paint: { "line-color": "#ef6c00", "line-width": 1.5, "line-dasharray": [2, 2] } });
+    // «Un solo albero vicino» (INAT_ONE): linea piena, un po' più spessa (line-dasharray non dipende dai dati: due livelli)
+    map.addLayer({ id: "inat-links-one", type: "line", source: "inat-links", filter: ["get", "one"],
+      paint: { "line-color": "#ef6c00", "line-width": 2.5 } });
     map.addLayer({ id: "inat-trees", type: "circle", source: "inat-trees", paint: { "circle-radius": radius("cr", 4),
       "circle-color": "#2e7d32", "circle-opacity": 0.75, "circle-stroke-color": "#1b5e20", "circle-stroke-width": 1.5,
       "circle-pitch-alignment": "map" } });
@@ -5068,9 +5077,10 @@ map.on("load", async () => {
         o.cand = o.ref ? [{ f: o.ref, d: distM(o.c, o.ref.geometry.coordinates) }]
           : spTrees.filter(f => sp.taxa.length === 1 || isSpOf(o.sp, f.properties))
             .map(f => ({ f, d: distM(o.c, f.geometry.coordinates) })).filter(x => x.d <= rOf(o)).sort((a, b) => a.d - b.d);
+        o.one = !o.ref && o.acc <= INAT_ONE && o.cand.length === 1;   // «Un solo albero vicino»
       }
       map.getSource("inat-obs").setData(fc(obs.map(o => pt(o.c, { id: o.id, near: o.cand.length > 0, ref: !!o.ref }))));
-      map.getSource("inat-links").setData(fc(obs.flatMap(o => o.cand.map(x => ({ type: "Feature", properties: {},
+      map.getSource("inat-links").setData(fc(obs.flatMap(o => o.cand.map(x => ({ type: "Feature", properties: { one: o.one },
         geometry: { type: "LineString", coordinates: [o.c, x.f.geometry.coordinates] } })))));
       renderInat();
     };
@@ -5169,7 +5179,8 @@ map.on("load", async () => {
       if (!box.open) return;
       const item = o => `<li><a href="#" data-obs="${o.id}">${o.id}</a>${sp.all ? ` <i>${esc(o.sp.name)}</i>` : ""} <span class="note">${esc(o.ref ? L.inat.refShort(o.ref.properties.id)
         : o.cand.length ? L.inat.cand(o.cand.length, Math.round(o.cand[0].d)) : L.inat.noCandShort)}</span></li>`;
-      const refd = obs.filter(o => o.ref), near = obs.filter(o => !o.ref && o.cand.length), far = obs.filter(o => !o.cand.length);
+      const refd = obs.filter(o => o.ref), one = obs.filter(o => o.one), near = obs.filter(o => !o.ref && !o.one && o.cand.length),
+        far = obs.filter(o => !o.cand.length);
       const ptsHere = !!(current && inatTodo && (inatTodo.points[current] || []).length);
       const msg = state ? (state === "zoomIn" ? L.inat.zoomIn(INAT_Z) + (ptsHere ? " " + L.inat.clusterHint : "") : L.inat[state])
         : !obs.length ? L.inat.none : "";
@@ -5182,9 +5193,10 @@ map.on("load", async () => {
         <a class="req-upd" href="${esc(INAT_REQ + `&species=${encodeURIComponent(sp.all ? "all" : sp.name)}&title=${encodeURIComponent("iNaturalist counts: " + sp.name)}`
           + `&notes=${encodeURIComponent("Current counts: " + inatTodo.updated)}`)}" target="_blank" rel="noopener">${UPDATE_ICON}${esc(L.inat.requestUpdate)}</a></div>` : "";
       el.innerHTML = `<div class="note">${L.inat.intro(esc(sp.name), esc(INAT_FIELD), INAT_ACC)}</div>
-        <div class="inat-leg">${dot("#2e7d32")}${esc(L.inat.legTree(sp.name))}<br>${dot("#ef6c00")}${esc(L.inat.legNear)}<br>${dot("#c62828")}${esc(L.inat.legFar)}<br><span class="inat-star" style="color:${INAT_STAR}">★</span>${esc(L.inat.legRef)}</div>`
+        <div class="inat-leg">${dot("#2e7d32")}${esc(L.inat.legTree(sp.name))}<br>${dot("#ef6c00")}${esc(L.inat.legNear)}<br><span class="inat-line"></span>${esc(L.inat.legOne(INAT_ONE))}<br>${dot("#c62828")}${esc(L.inat.legFar)}<br><span class="inat-star" style="color:${INAT_STAR}">★</span>${esc(L.inat.legRef)}</div>`
         + (msg ? `<p>${esc(msg)}</p>${topHtml}` : (total > INAT_MAX ? `<p class="note">${esc(L.inat.tooMany(fmtN(total), INAT_MAX))}</p>` : "")
           + (refd.length ? `<h4>${esc(L.inat.refList)} (${fmtN(refd.length)})</h4><ul>${refd.map(item).join("")}</ul>` : "")
+          + `<h4>${esc(L.inat.one)} (${fmtN(one.length)})</h4><div class="note">${esc(L.inat.oneNote(INAT_ONE))}</div><ul>${one.map(item).join("")}</ul>`
           + `<h4>${esc(L.inat.near)} (${fmtN(near.length)})</h4><ul>${near.map(item).join("")}</ul>`
           + `<h4>${esc(L.inat.far)} (${fmtN(far.length)})</h4><ul>${far.map(item).join("")}</ul>`);
       el.querySelectorAll("[data-region]").forEach(a => a.onclick = ev => { ev.preventDefault(); selectRegion(a.dataset.region); });
