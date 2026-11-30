@@ -206,7 +206,7 @@ window.DENDROSM_I18N = {
       commonsImage: f => `image=* pointe vers un fichier de Wikimedia Commons : on pourrait le remplacer par wikimedia_commons=${f}`,
       imagePage: (site, mly) => site === "mapillary.com" ? `image=* contient une photo de Mapillary : pour Mapillary il y a le tag mapillary=*${mly ? `, on pourrait utiliser mapillary=${mly}` : ""}`
         : `image=* est une page web (${site}), pas le fichier d'une image. Une photo peut aussi être chargée sur Wikimedia Commons ou Panoramax et reliée avec wikimedia_commons=* ou panoramax=*`,
-      feetInchSpace: (k, v, fix) => `${k}=${v} : la wiki indique d'écrire pieds et pouces sans espaces (${fix})`,
+      feetInchSpace: (k, v, fix) => `${k}=${v} : le Wiki indique d'écrire pieds et pouces sans espaces (${fix})`,
       leadDot: (k, v, fix) => `${k}=${v} : le nombre commence par un point ; avec un zéro devant (${fix}), c'est plus lisible`,
       oldMeasures: (n, list) => `${n > 1 ? "Mesures inchangées" : "Mesure inchangée"} depuis plus de 10 ans : ${list}. Après un nouveau relevé sur place, même avec les mêmes valeurs, on peut écrire la date du relevé dans check_date=* (tout l'arbre) ou dans check_date:height=*, check_date:circumference=* et similaire (une seule mesure)`,
       lowOld: (h, w) => `Arbre de moins de 2 m (height=${h}), avec la hauteur inchangée depuis plus de 5 ans (${w}). Après un nouveau relevé sur place, on peut mettre à jour height=* ou, si la hauteur est la même, écrire la date du relevé dans check_date:height=* ou check_date=*`,
@@ -465,7 +465,7 @@ window.DENDROSM_I18N = {
       name_taxon_missing: "L'espèce ou le genre va dans species=* ou genus=* (le nom scientifique) ; name=* peut rester.",
       name_taxon_mismatch: "name=* est le nom commun ou scientifique d'une espèce ou d'un genre, et species=* ou genus=* désigne autre chose.",
       taxon_mismatch: "taxon=* et species=* (ou genus=*) désignent deux espèces ou deux genres différents : l'un des deux est à corriger.",
-      name_botanical: "name:botanical=* est déprécié sur la wiki d'OSM : le nom scientifique va dans species=* (espèce) ou genus=* (genre).",
+      name_botanical: "name:botanical=* est déprécié sur le Wiki d'OSM : le nom scientifique va dans species=* (espèce) ou genus=* (genre).",
       leaf_type: "Valeurs documentées : broadleaved, needleleaved, leafless, palm.",
       leaf_cycle: "Valeurs documentées : deciduous, semi_deciduous, evergreen, semi_evergreen.",
       leaf_type_mismatch: "Comparaison avec la liste des espèces du Wiki OSM ou, si l'espèce n'y est pas, avec la liste des genres. Pour les palmiers (Arecaceae), palm et broadleaved sont valables tous les deux ; palm est admis aussi pour les plantes à l'aspect de palmier (Yucca, Cordyline, Dracaena, Cycas, Musa…), pas pour les autres feuillus. Pour Tamarix, needleleaved et broadleaved sont valables, pour Cycas aussi palm. Avec leaf_type=palm, le genre est pris aussi dans taxon.",
@@ -480,12 +480,12 @@ window.DENDROSM_I18N = {
       masaf_removed: "Le code ref:masaf correspond à un arbre que la liste des arbres monumentaux d'Italie donne comme retiré. Source : Masaf - Direction générale de l'économie de montagne et des forêts - Difor4 - \"jeu de données AMI - Recensement des arbres monumentaux d'Italie vs. 11_2024\" (CC BY 4.0).",
       masaf_unknown: "Le code ref:masaf n'est pas dans la liste des arbres monumentaux d'Italie, ni parmi les arbres inscrits ni parmi ceux retirés. Le zéro initial du premier numéro ne compte pas (01/G114/CN/01 vaut comme 001/G114/CN/01). Source : Masaf - Direction générale de l'économie de montagne et des forêts - Difor4 - \"jeu de données AMI - Recensement des arbres monumentaux d'Italie vs. 11_2024\" (CC BY 4.0).",
       masaf_shared: "La liste MASAF donne le code comme un arbre isolé, mais dans la région le même ref:masaf figure sur plusieurs arbres (les souches ne comptent pas). La comparaison se fait entre les arbres de la même région.",
-      masaf_group_single: "La liste MASAF donne le code comme un groupe, un alignement, une avenue ou un ensemble homogène, mais dans la région le ref:masaf n'est que sur cet arbre, et sur aucune relation. Pour la wiki (IT:Key:ref:masaf, « Gli insiemi omogenei »), le groupe se cartographie avec une relation type=site avec ref:masaf, natural=tree_group et denotation=natural_monument, qui a pour membres les arbres. Uniquement dans les régions italiennes.",
+      masaf_group_single: "La liste MASAF donne le code comme un groupe, un alignement, une avenue ou un ensemble homogène, mais dans la région le ref:masaf n'est que sur cet arbre, et sur aucune relation. Pour le Wiki (IT:Key:ref:masaf, « Gli insiemi omogenei »), le groupe se cartographie avec une relation type=site avec ref:masaf, natural=tree_group et denotation=natural_monument, qui a pour membres les arbres. Uniquement dans les régions italiennes.",
       start_date_invalid: "Formes du Wiki OSM (Key:start_date) : 1850, 1850-05, 1850-05-01, ~1850, 1850s, early/mid/late 1850s, C19, early/mid/late C19, before 1850, after 1850 et les intervalles 1850..1900. Valables aussi pour planted_date. check_date et survey:date (date du dernier relevé), y compris celle d'une seule mesure (check_date:height, check_date:circumference, check_date:diameter, check_date:diameter_crown), et source:date (date de la source) s'écrivent AAAA-MM-JJ (2024-09-02), ou AAAA-MM et AAAA. Sont aussi signalées les dates qui n'existent pas (2020-02-30) et celles postérieures à la date de mise à jour des données.",
       date_mismatch: "L'arbre a start_date et planted_date de valeurs différentes (espaces en trop exclus). Pour l'âge dans la fiche et pour « Le plus vieux », le site utilise start_date. Non signalé si l'une des deux dates n'est pas valide (« start_date ou planted_date non valide ou dans le futur »).",
       wikipedia_is_taxon: p => `wikipedia=* relie l'article de l'arbre individuel ; l'article ${p.wp_genus ? "du genre se relie avec genus:wikipedia=*" : "de l'espèce se relie avec species:wikipedia=*"}. L'élément Wikidata relié à l'article est un taxon (il a un nom scientifique, P225).`,
       denotation_value: "Comparaison avec les usages sur Taginfo : sont signalées les valeurs utilisées au plus 10 fois, celles au format non valide, celles avec des espaces autour du « ; » qui sépare plusieurs valeurs et les valeurs courantes avec du texte collé.",
-      undocumented_tag: "tree=* et type=* ne sont pas documentés pour les arbres dans la wiki OSM.",
+      undocumented_tag: "tree=* et type=* ne sont pas documentés pour les arbres dans le Wiki OSM.",
       key_typo: "La clé ne fait pas partie de celles utilisées pour les arbres, mais n'en diffère que par des majuscules, une lettre (deux dans les clés d'au moins 12 lettres) ou deux lettres voisines inversées. Sont aussi signalés les synonymes de planted_date : year_planted, date:planted, date_planted, planted:date et planted (sauf planted=yes et planted=no), et les clés différentes des registres d'arbres monumentaux : ref:mipaaf (ref:masaf), ref:drusop et ref:drusop:tree (ref:usop). Les clés dans OSM sont en minuscules. La valeur n'est pas utilisée pour dessiner l'arbre.",
       fixme: "fixme=* (ou FIXME=*) décrit quelque chose à vérifier ou corriger dans les données de l'arbre (wiki OSM, Key:fixme). Une fois résolu, le tag est à retirer.",
       wikidata_mismatch: "Comparaison avec le QID que la liste des espèces du Wiki OSM associe à species=*.",
@@ -795,4 +795,10 @@ window.DENDROSM_I18N = {
     "why/inat_field_number": "On iNaturalist, the field “OpenStreetMap (OSM)” of an observation contains only the number of this node, not its link (https://www.openstreetmap.org/node/…). The fix is made on the observation, not on OSM.",
     // TODO translate
     "issue/inat_field_number": (obs, id) => `iNaturalist observation ${obs}: the field “OpenStreetMap (OSM)” needs the link https://www.openstreetmap.org/node/${id}, not just ${id}`,
+
+    // ---- Added in English on 2026-11-30 by scripts/i18n_missing.py: replace the English text with the translation ----
+    // TODO translate
+    "preparingAll": "preparing trees…",
+    // TODO translate
+    "inat/openAt": (osm, id) => `Open this spot in ${osm} or ${id}`,
 };
