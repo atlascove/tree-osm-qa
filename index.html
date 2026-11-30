@@ -456,7 +456,8 @@ if (WORLD) document.body.classList.add("world");
 // ---- Osservazioni di iNaturalist da collegare: ?inat=<nome della scheda della specie> (link dalla scheda in species/)
 // apre il tool QA con sopra le osservazioni di quella specie senza il campo «OpenStreetMap (OSM)» (vedi renderInat).
 // Solo le specie di INAT_TAXA: name = species, genus, taxon = numero del taxon su iNaturalist.
-const INAT_TAXA = { "ginkgo-biloba": { name: "Ginkgo biloba", genus: "Ginkgo", taxon: 64350 } };
+const INAT_TAXA = { "ginkgo-biloba": { name: "Ginkgo biloba", genus: "Ginkgo", taxon: 64350 },
+  "magnolia-grandiflora": { name: "Magnolia grandiflora", genus: "Magnolia", taxon: 83074 } };
 const INAT_PAGE = new URLSearchParams(location.search).get("inat");
 const INAT_SP = (!WORLD && INAT_TAXA[INAT_PAGE]) || null;
 const INAT_FIELD = "OpenStreetMap (OSM)";
@@ -2457,7 +2458,7 @@ const indexP = getJSON(BASE + (WORLD ? "data/world/index.json" : "data/index.jso
 // lanciato a mano): { updated, regions: { slug: n }, points: { slug: [[lon, lat]] } } della specie di INAT_SP
 // (points: la posizione di ogni osservazione da collegare), o null se il file manca
 const inatTodoP = !INAT_SP ? Promise.resolve(null) : getJSON("data/inat_todo.json")
-  .then(d => d.species && d.species[INAT_PAGE] ? { updated: d.updated, regions: d.species[INAT_PAGE].regions || {},
+  .then(d => d.species && d.species[INAT_PAGE] ? { updated: d.species[INAT_PAGE].updated || d.updated,regions: d.species[INAT_PAGE].regions || {},
     points: d.species[INAT_PAGE].points || {} } : null, () => null);
 indexP.catch(() => {});
 const regionsP = WORLD ? Promise.resolve([]) : getJSON("scripts/regions.json");   // nome e gruppo (es. "Italia") di ogni regione

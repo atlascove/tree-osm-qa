@@ -3,6 +3,15 @@ name: Update iNaturalist counts
 # Osservazioni di iNaturalist da collegare, contate per regione (scripts/fetch_inat_todo.py): solo a mano
 on:
   workflow_dispatch:
+    inputs:
+      species:
+        description: "Species pages (e.g. magnolia-grandiflora), separated by spaces or commas; empty = all"
+        required: false
+        default: ""
+      regions:
+        description: "Regions or groups (e.g. piemonte, italia), separated by spaces or commas; empty = all"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -19,7 +28,9 @@ jobs:
       - name: Count the iNaturalist observations to link in each region
         env:
           PYTHONUNBUFFERED: "1"
-        run: python scripts/fetch_inat_todo.py
+          SPECIES: ${{ inputs.species }}
+          REGIONS: ${{ inputs.regions }}
+        run: python scripts/fetch_inat_todo.py --species "$SPECIES" --regions "$REGIONS"
       - name: Commit
         run: |
           git config user.name "github-actions"

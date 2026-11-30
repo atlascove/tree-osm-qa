@@ -6,20 +6,26 @@ riquadro della regione senza il campo «OpenStreetMap (OSM)», con la posizione 
 20 m (gli stessi filtri della mappa), e conta quante cadono dentro il suo confine (data/regions_boundaries.geojson);
 il totale nel mondo è una richiesta a parte. Scrive data/inat_todo.json:
 
-    {"updated": "AAAA-MM-GG", "species": {"<scheda>": {"taxon": 64350, "total": <nel mondo>, "regions": {"<slug>": n},
+    {"updated": "AAAA-MM-GG", "species": {"<scheda>": {"taxon": 64350, "total": <nel mondo>, "updated": "AAAA-MM-GG",
+                                                       "regions": {"<slug>": n}, "dates": {"<slug>": "AAAA-MM-GG"},
                                                        "points": {"<slug>": [[lon, lat], …]}}}}
 
 "points": la posizione di ogni osservazione da collegare della regione; la mappa le raggruppa in cerchi con il numero
-sotto lo zoom delle osservazioni dal vivo.
+sotto lo zoom delle osservazioni dal vivo. "dates": il giorno in cui è stata contata ogni regione (anche quelle con 0);
+"updated" della specie è il più vecchio, ed è quello che mostra la mappa; "updated" in cima è il più vecchio di tutte.
 
-Si lancia a mano, quando serve (Action «Update iNaturalist counts», o in locale):
+Si lancia a mano, quando serve (Action «Update iNaturalist counts», o in locale). Si possono scegliere le specie e le
+regioni (slug o gruppi di scripts/regions.json, es. "italia"; default tutte): le altre restano come erano nel file.
 
     python.exe -I scripts\\fetch_inat_todo.py
+    python.exe -I scripts\\fetch_inat_todo.py --species magnolia-grandiflora piemonte
+    python.exe -I scripts\\fetch_inat_todo.py --species ginkgo-biloba,magnolia-grandiflora --regions italia austria
 
 Le specie sono le stesse di INAT_TAXA in index.html e di INAT_PAGES in scripts/species_template.html.
 """
 import datetime
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -33,7 +39,7 @@ BOUNDARIES = DATA / "regions_boundaries.geojson"
 INDEX = DATA / "index.json"
 HEADERS = {"User-Agent": "tree-osm-qa/1.0 (https://github.com/ivanbranco/tree-osm-qa)"}
 API = "https://api.inaturalist.org/v2/observations"
-INAT_SPECIES = {"ginkgo-biloba": 64350}     # scheda della specie -> numero del taxon su iNaturalist
+INAT_SPECIES = {"ginkgo-biloba": 64350, "magnolia-grandiflora": 83074}   # scheda della specie -> numero del taxon su iNaturalist
 FIELD = "OpenStreetMap (OSM)"
 ACC = 20            # m: accuratezza massima, come INAT_ACC in index.html
 PER_PAGE = 200      # il massimo dell'API
@@ -108,28 +114,76 @@ def observations(taxon, box):
         above = res[-1]["id"]
 
 
-def main():
-    regs = regions()
-    out = {"updated": datetime.date.today().isoformat(), "species": {}}
+def pick_regions(regs, names):
+    """Regioni scelte: slug, gruppi di scripts/regions.json (es. "italia"), "all" (anche nessun nome)."""
+    groups = {}
+    for r in json.loads((HERE / "regions.json").read_text(encoding="utf-8")):
+        if r.get("group"):
+            groups.setdefault(r["group"].lower().replace(" ", "-"), set()).add(r["slug"])
+    have = {slug for slug, _, _ in regs}
+    want = set()
+    for x in names or ["all"]:
+        if x == "all":
+            want |= have
+        elif x in groups or x in have:
+            want |= (groups.get(x) or {x}) & have
+        else:
+            sys.exit(f"Regione sconosciuta o senza dati: {x}. Disponibili: all, {', '.join([*groups, *sorted(have)])}")
+    return [r for r in regs if r[0] in want]
+
+
+def args(argv):
+    """Specie (schede di INAT_SPECIES, default tutte) e regioni (default all), separate da virgole o spazi, in
+    qualsiasi ordine: una parola che è una scheda è una specie, le altre sono regioni. --species e --regions si
+    possono scrivere per chiarezza, ma non cambiano niente."""
+    words = [x.lower() for a in argv for x in re.split(r"[\s,]+", a) if x and x not in ("--species", "--regions")]
+    species = [w for w in words if w in INAT_SPECIES]
+    names = [w for w in words if w not in INAT_SPECIES]
+    return species or list(INAT_SPECIES), names
+
+
+def main(argv):
+    species, names = args(argv)
+    regs = pick_regions(regions(), names)
+    today = datetime.date.today().isoformat()
+    old = json.loads(OUT.read_text(encoding="utf-8")).get("species", {}) if OUT.exists() else {}
+    old_date = json.loads(OUT.read_text(encoding="utf-8")).get("updated", "") if OUT.exists() else ""
+    out = {"species": {}}
     for page, taxon in INAT_SPECIES.items():
-        print(f"{page} (taxon {taxon})")
-        counts, points = {}, {}
+        prev = old.get(page) or {}
+        if prev.get("taxon") != taxon:
+            prev = {}
+        if page not in species:
+            if prev:
+                out["species"][page] = prev
+            continue
+        print(f"{page} (taxon {taxon}), {len(regs)} regioni")
+        # si parte da quello che c'era: le regioni non scelte restano come sono
+        counts, points = dict(prev.get("regions", {})), dict(prev.get("points", {}))
+        dates = dict(prev.get("dates") or {s: prev.get("updated") or old_date for s in {*counts, *points}})
         try:
             total = get({"taxon_id": taxon, "per_page": 0}).get("total_results", 0)
             for k, (slug, box, g) in enumerate(regs, 1):
                 inside = [(x, y) for x, y in observations(taxon, box) if in_geometry(x, y, g)]
+                counts.pop(slug, None)
+                points.pop(slug, None)
                 if inside:
                     counts[slug] = len(inside)
                     # 5 decimali: circa un metro, basta per i cerchi della mappa
                     points[slug] = sorted([round(x, 5), round(y, 5)] for x, y in inside)
-                print(f"\r  {k}/{len(regs)} regioni, {sum(counts.values())} osservazioni", end="", flush=True)
+                dates[slug] = today
+                print(f"\r  {k}/{len(regs)} regioni, {sum(counts.get(s, 0) for s, _, _ in regs[:k])} osservazioni",
+                      end="", flush=True)
         except requests.RequestException as e:
             sys.exit(f"\niNaturalist non risponde ({e}): data/inat_todo.json non cambia")
         print()
-        out["species"][page] = {"taxon": taxon, "total": total,
+        # "updated": il conteggio più vecchio tra le regioni contate (quello che mostra la mappa)
+        out["species"][page] = {"taxon": taxon, "total": total, "updated": min(dates.values()) if dates else today,
                                 "regions": dict(sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))),
+                                "dates": dict(sorted(dates.items())),
                                 "points": dict(sorted(points.items()))}
         print(f"  {sum(counts.values())} nelle regioni ({len(counts)} regioni), {total} nel mondo")
+    out["updated"] = min((s.get("updated") or old_date for s in out["species"].values()), default=today)
     # una riga per specie e per regione: con un punto per riga il file sarebbe lunghissimo
     lines = ["{", f' "updated": "{out["updated"]}",', ' "species": {']
     for i, (page, s) in enumerate(out["species"].items()):
@@ -146,4 +200,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])
