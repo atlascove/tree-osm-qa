@@ -24724,6 +24724,20 @@
 "taxon": false,
 "wp": {}
 },
+"Q15839902": {
+"coords": [
+[
+9.671053,
+46.829418
+]
+],
+"heritage": [],
+"image": "",
+"mon": true,
+"taxa": [],
+"taxon": false,
+"wp": {}
+},
 "Q15846834": {
 "coords": [
 [
@@ -28788,6 +28802,20 @@
 "taxon": false,
 "wp": {}
 },
+"Q2049378": {
+"coords": [
+[
+9.19702,
+46.763
+]
+],
+"heritage": [],
+"image": "",
+"mon": true,
+"taxa": [],
+"taxon": false,
+"wp": {}
+},
 "Q20503630": {
 "coords": [
 [
@@ -29111,6 +29139,22 @@
 ],
 "taxon": false,
 "wp": {}
+},
+"Q20669751": {
+"coords": [
+[
+6.5791,
+46.5219
+]
+],
+"heritage": [],
+"image": "Chêne de Napoléon - Dorigny.jpg",
+"mon": true,
+"taxa": [],
+"taxon": false,
+"wp": {
+"en": "https://en.wikipedia.org/wiki/Napoleon_Oak_(Lausanne)"
+}
 },
 "Q20683550": {
 "coords": [
@@ -87684,6 +87728,24 @@
 "en": "https://en.wikipedia.org/wiki/Citronella_mucronata"
 }
 },
+"Q3294866": {
+"coords": [
+[
+6.146388888,
+46.200555555
+]
+],
+"heritage": [],
+"image": "Geneve Vieille-ville 2011-09-09 12 57 16 PICT4528.JPG",
+"mon": true,
+"taxa": [
+"Q26899"
+],
+"taxon": false,
+"wp": {
+"en": "https://en.wikipedia.org/wiki/Geneva_official_chestnut_tree"
+}
+},
 "Q3299543": {
 "coords": [],
 "heritage": [],
@@ -102753,6 +102815,22 @@
 "heritage": [],
 "image": "400 jährige Linde - panoramio.jpg",
 "taxa": [],
+"taxon": false,
+"wp": {}
+},
+"Q850146": {
+"coords": [
+[
+7.62708,
+46.7283
+]
+],
+"heritage": [],
+"image": "",
+"mon": true,
+"taxa": [
+"Q165145"
+],
 "taxon": false,
 "wp": {}
 },

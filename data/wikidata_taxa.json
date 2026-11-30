@@ -5240,6 +5240,13 @@
 "taxon": false
 },
 "Q12646464": {
+"alias": {
+"en": [
+"mountain-ash",
+"the rowan subgenus"
+],
+"it": []
+},
 "en": "Sorbus subg. Sorbus",
 "it": "Sorbus subg. Sorbus",
 "names": [
@@ -9490,6 +9497,27 @@
 ],
 "taxon": true
 },
+"Q146066": {
+"alias": {
+"en": [
+"dog-rose",
+"dog rose"
+],
+"it": [
+"Rosa selvatica comune",
+"Rosa selvatica"
+]
+},
+"en": "Rosa canina",
+"it": "Rosa canina",
+"names": [
+"Rosa canina"
+],
+"ranks": [
+"Q7432"
+],
+"taxon": true
+},
 "Q146110": {
 "alias": {
 "en": [
@@ -11327,6 +11355,21 @@
 ],
 "taxon": true
 },
+"Q15279488": {
+"alias": {
+"en": [],
+"it": []
+},
+"en": "Grewia hexamita",
+"it": "Grewia hexamita",
+"names": [
+"Grewia hexamita"
+],
+"ranks": [
+"Q7432"
+],
+"taxon": true
+},
 "Q15281786": {
 "en": "Tetrameles",
 "it": "Tetrameles",
@@ -13073,6 +13116,26 @@
 ],
 "taxon": true
 },
+"Q157276": {
+"alias": {
+"en": [
+"Red-berried Elder",
+"red elderberry"
+],
+"it": [
+"sambuco rosso"
+]
+},
+"en": "Sambucus racemosa",
+"it": "Sambucus racemosa",
+"names": [
+"Sambucus racemosa"
+],
+"ranks": [
+"Q7432"
+],
+"taxon": true
+},
 "Q157277": {
 "alias": {
 "en": [
@@ -14029,6 +14092,11 @@
 ],
 "taxon": true
 },
+"Q15839902": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q15846834": {
 "en": "Schwedenlinde",
 "names": [],
@@ -14337,6 +14405,12 @@
 "taxon": true
 },
 "Q158771": {
+"alias": {
+"en": [],
+"it": [
+"Douglasi"
+]
+},
 "en": "Pseudotsuga",
 "it": "Pseudotsuga",
 "names": [
@@ -20042,6 +20116,12 @@
 "ranks": [],
 "taxon": false
 },
+"Q2049378": {
+"en": "Panera",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q20503630": {
 "en": "Obelų Ragas junipers",
 "names": [],
@@ -20321,6 +20401,12 @@
 "Q4886"
 ],
 "taxon": true
+},
+"Q20669751": {
+"en": "Napoleon Oak",
+"names": [],
+"ranks": [],
+"taxon": false
 },
 "Q2070117": {
 "alias": {
@@ -21381,6 +21467,17 @@
 "taxon": true
 },
 "Q21481218": {
+"names": [],
+"ranks": [],
+"taxon": false
+},
+"Q21491926": {
+"alias": {
+"en": [],
+"it": []
+},
+"en": "Mandelbaum",
+"it": "Mandelbaum",
 "names": [],
 "ranks": [],
 "taxon": false
@@ -27164,6 +27261,12 @@
 ],
 "taxon": true
 },
+"Q3294866": {
+"en": "Geneva official chestnut tree",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q3297075": {
 "alias": {
 "en": [],
@@ -32676,6 +32779,15 @@
 "ranks": [],
 "taxon": false
 },
+"Q55776786": {
+"alias": {
+"en": [],
+"it": []
+},
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q557928": {
 "alias": {
 "en": [
@@ -32738,6 +32850,21 @@
 "names": [],
 "ranks": [],
 "taxon": false
+},
+"Q5641509": {
+"alias": {
+"en": [],
+"it": []
+},
+"en": "Halesia monticola",
+"it": "Halesia monticola",
+"names": [
+"Halesia monticola"
+],
+"ranks": [
+"Q7432"
+],
+"taxon": true
 },
 "Q564391": {
 "en": "St. Anna-Linde",
@@ -36764,6 +36891,12 @@
 ],
 "taxon": true
 },
+"Q850146": {
+"en": "Bettlereiche",
+"names": [],
+"ranks": [],
+"taxon": false
+},
 "Q850480": {
 "alias": {
 "en": [],
@@ -38475,6 +38608,21 @@
 ],
 "ranks": [
 "Q7432"
+],
+"taxon": true
+},
+"Q9578817": {
+"alias": {
+"en": [],
+"it": []
+},
+"en": "Acer platanoides var. schwedleri",
+"it": "Acer platanoides var. schwedleri",
+"names": [
+"Acer platanoides var. schwedleri"
+],
+"ranks": [
+"Q767728"
 ],
 "taxon": true
 },

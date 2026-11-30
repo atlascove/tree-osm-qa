@@ -333,6 +333,15 @@
    "tried": "2026-11-27",
    "updated": "2026-11-27T00:45:59Z"
   },
+  "espace-mittelland": {
+   "count": 210678,
+   "errors": 364,
+   "name": "Espace Mittelland",
+   "osm_base": "2026-11-30T11:17:36Z",
+   "sha1": "80d72e61c13b62efb6ba21d4d75f05efa3c64aee",
+   "tried": "2026-11-30",
+   "updated": "2026-11-30T11:19:54Z"
+  },
   "est-inghilterra": {
    "count": 104494,
    "errors": 290,
@@ -891,6 +900,15 @@
    "tried": "2026-11-27",
    "updated": "2026-11-27T10:51:32Z"
   },
+  "regione-del-lemano": {
+   "count": 238946,
+   "errors": 2650,
+   "name": "Regione del Lemano",
+   "osm_base": "2026-11-30T11:14:32Z",
+   "sha1": "f9a201b9773ee0c7a4b50a2c38f1d93f9b36a5ab",
+   "tried": "2026-11-30",
+   "updated": "2026-11-30T11:18:37Z"
+  },
   "romania": {
    "count": 77787,
    "errors": 1203,
@@ -1008,6 +1026,33 @@
    "tried": "2026-11-28",
    "updated": "2026-11-28T00:16:38Z"
   },
+  "svizzera-centrale": {
+   "count": 57061,
+   "errors": 120,
+   "name": "Svizzera centrale",
+   "osm_base": "2026-11-30T11:22:35Z",
+   "sha1": "b5ddac6b9fa58197ae7665e0390ada8c340fb728",
+   "tried": "2026-11-30",
+   "updated": "2026-11-30T11:24:07Z"
+  },
+  "svizzera-nordoccidentale": {
+   "count": 65904,
+   "errors": 83,
+   "name": "Svizzera nordoccidentale",
+   "osm_base": "2026-11-30T11:18:36Z",
+   "sha1": "614109e46b67bd748616ac957ed44e420d15a5ce",
+   "tried": "2026-11-30",
+   "updated": "2026-11-30T11:20:27Z"
+  },
+  "svizzera-orientale": {
+   "count": 123655,
+   "errors": 701,
+   "name": "Svizzera orientale",
+   "osm_base": "2026-11-30T11:21:35Z",
+   "sha1": "28978acfea80ac10a484eca7344577b89e341301",
+   "tried": "2026-11-30",
+   "updated": "2026-11-30T11:23:39Z"
+  },
   "swietokrzyskie": {
    "count": 39959,
    "errors": 89,
@@ -1025,6 +1070,15 @@
    "sha1": "28bbe416f344c6df3d97d9f1db984a120712e7a8",
    "tried": "2026-11-26",
    "updated": "2026-11-23T20:15:56Z"
+  },
+  "ticino": {
+   "count": 10955,
+   "errors": 7,
+   "name": "Ticino",
+   "osm_base": "2026-11-30T11:22:35Z",
+   "sha1": "61c04e430864a92cc58a62572538ae158534ca61",
+   "tried": "2026-11-30",
+   "updated": "2026-11-30T11:24:21Z"
   },
   "tirolo": {
    "count": 48449,
@@ -1169,6 +1223,15 @@
    "sha1": "cd635f85ad920f5be733efcd490aa38d78e3f1a0",
    "tried": "2026-11-28",
    "updated": "2026-11-28T13:41:12Z"
+  },
+  "zurigo": {
+   "count": 329271,
+   "errors": 299,
+   "name": "Zurigo",
+   "osm_base": "2026-11-30T11:19:35Z",
+   "sha1": "d71d776d7d7b7db867d3403fed758754297b1540",
+   "tried": "2026-11-30",
+   "updated": "2026-11-30T11:22:22Z"
   }
  }
 }
