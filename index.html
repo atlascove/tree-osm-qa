@@ -2099,6 +2099,10 @@ if (WORLD) {
 if (INAT_SP) {
   document.getElementById("issue-row").hidden = true;
   document.getElementById("taxon-row").hidden = true;
+  // «← Torna al tool QA», come nella mappa dei monumentali: la stessa pagina senza ?inat, con regione e vista (#)
+  const back = document.getElementById("back-qa");
+  back.style.display = "block";
+  back.onclick = () => { location.href = location.pathname + location.hash; };
   for (const id of ["legend-box", "rank-box", "chart-box", "rec-box"]) document.getElementById(id).hidden = true;
   document.getElementById("comp-box").hidden = true;
   document.getElementById("inat-box").hidden = false;
