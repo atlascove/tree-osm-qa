@@ -730,4 +730,82 @@ window.DENDROSM_I18N = {
     "why/lang_name_caps": "Common names follow the capitalisation of the language, usually only the initial.",
     // TODO translate
     "issue/lang_name_caps": kv => `${kv} is all in capital letters`,
+
+    // ---- Added in English on 2026-11-30 by scripts/i18n_missing.py: replace the English text with the translation ----
+    // TODO translate
+    "inatBox": "iNaturalist observations",
+    // TODO translate
+    "inat/title": sp => `iNaturalist observations to link: ${sp}`,
+    // TODO translate
+    "inat/intro": (sp, field, acc) => `Observations of <i>${sp}</i> on iNaturalist without the field “${field}”, with a public location and a known accuracy of up to ${acc} m. An observation no longer appears when the field contains the link of the node.`,
+    // TODO translate
+    "inat/noRegion": "Choose a region: the observations are shown only in the covered regions. In green those with observations to link.",
+    // TODO translate
+    "inat/topTitle": "Regions with the most observations to link",
+    // TODO translate
+    "inat/countsDate": d => `Counts of ${d}: an observation linked after this date is still counted.`,
+    // TODO translate
+    "inat/requestUpdate": "Request an update",
+    // TODO translate
+    "inat/legRef": "observation already in ref:inaturalist.org of a tree",
+    // TODO translate
+    "inat/refTitle": "Already linked from OSM",
+    // TODO translate
+    "inat/refText": "This tree already has the observation in ref:inaturalist.org: only the field on the observation is missing.",
+    // TODO translate
+    "inat/refList": "Already in ref:inaturalist.org",
+    // TODO translate
+    "inat/refShort": id => `node ${id}`,
+    // TODO translate
+    "inat/clusterHint": "The orange circles with a number group the observations to link (from the counts): a click zooms in.",
+    // TODO translate
+    "inat/tip": (name, n) => `${name} · ${n === 1 ? "1 observation" : `${fmtN(n)} observations`} to link`,
+    // TODO translate
+    "inat/zoomIn": z => `Zoom in (zoom ${z}) to see the observations.`,
+    // TODO translate
+    "inat/loading": "Loading from iNaturalist…",
+    // TODO translate
+    "inat/error": "iNaturalist does not respond.",
+    // TODO translate
+    "inat/tooMany": (n, max) => `There are ${n} observations in view, ${max} are shown: zoom in to see them all.`,
+    // TODO translate
+    "inat/none": "No observations to link in view.",
+    // TODO translate
+    "inat/near": "To link",
+    // TODO translate
+    "inat/far": "No trees nearby",
+    // TODO translate
+    "inat/legTree": sp => `${sp} on OSM (or only the genus)`,
+    // TODO translate
+    "inat/legNear": "observation with trees nearby",
+    // TODO translate
+    "inat/legFar": "observation without trees nearby",
+    // TODO translate
+    "inat/cand": (n, d) => n === 1 ? `1 tree at ${d} m` : `${n} trees, the nearest at ${d} m`,
+    // TODO translate
+    "inat/noCandShort": "no trees nearby",
+    // TODO translate
+    "inat/by": (user, date) => `by ${user}${date ? ", " + date : ""}`,
+    // TODO translate
+    "inat/acc": m => `accuracy ${m} m`,
+    // TODO translate
+    "inat/candTitle": (sp, r) => `${sp} on OSM within ${r} m`,
+    // TODO translate
+    "inat/noCand": "No tree of this species (or only of the genus) on OSM within this distance.",
+    // TODO translate
+    "inat/genusOnly": "without species",
+    // TODO translate
+    "inat/copy": "Copy the link of the node",
+    // TODO translate
+    "inat/copied": "Copied",
+    // TODO translate
+    "inat/card": "Card",
+    // TODO translate
+    "inat/howTo": field => `On the observation, the field “${field}” takes the link of the node.`,
+    // TODO translate
+    "issueOpts/inat_field_number": "iNaturalist observation linked with the node number only",
+    // TODO translate
+    "why/inat_field_number": "On iNaturalist, the field “OpenStreetMap (OSM)” of an observation contains only the number of this node, not its link (https://www.openstreetmap.org/node/…). The fix is made on the observation, not on OSM.",
+    // TODO translate
+    "issue/inat_field_number": (obs, id) => `iNaturalist observation ${obs}: the field “OpenStreetMap (OSM)” needs the link https://www.openstreetmap.org/node/${id}, not just ${id}`,
 };

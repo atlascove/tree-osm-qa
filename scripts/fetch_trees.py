@@ -1494,8 +1494,8 @@ def update_gphotos_cache(elements):
 # Osservazioni di iNaturalist (issue #104), per la foto della scheda e per «Foto» in Completezza. Vengono da
 # ref:inaturalist.org e dal campo «OpenStreetMap (OSM)» di iNaturalist (INAT_FIELD: l'indirizzo del nodo, messo da chi
 # ha fatto l'osservazione), che si cerca tutto una volta per esecuzione. Restano in data/inaturalist.json:
-# {"obs": {"<id>": {"k": regno, "o": foto, "n": foto, "d": "AAAA-MM-GG"}}, "osm": {"<nodo>": [id, …]}, "d": data
-# dell'ultima ricerca sul campo}. "o" = la prima foto dell'osservazione con una licenza aperta (INAT_OPEN), "n" = la
+# {"obs": {"<id>": {"k": regno, "o": foto, "n": foto, "d": "AAAA-MM-GG"}}, "osm": {"<nodo>": [id, …]}, "bare":
+# {"<nodo>": [id, …]} (le osservazioni con il solo numero del nodo nel campo), "d": data dell'ultima ricerca sul campo}. "o" = la prima foto dell'osservazione con una licenza aperta (INAT_OPEN), "n" = la
 # prima con un'altra licenza Creative Commons; foto = ["<id della foto>.<estensione>", licenza, autore] (le foto sono
 # su inaturalist-open-data, la dimensione la sceglie index.html). Le osservazioni trovate con il campo non hanno "d"
 # (si rileggono a ogni ricerca); quelle del solo tag si rileggono dopo URL_RECHECK_DAYS giorni. Si usa l'API v2 con i
@@ -1550,19 +1550,26 @@ def inat_get(params):
 
 
 def inat_field_search():
-    """Tutte le osservazioni con il campo INAT_FIELD che indica un nodo: ({nodo: [id]}, {id: voce})."""
-    osm, found, above = {}, {}, 0
+    """Tutte le osservazioni con il campo INAT_FIELD che indica un nodo: ({nodo: [id]}, {id: voce}, {nodo: [id]
+    delle osservazioni con il solo numero nel campo]})."""
+    osm, found, bare, above = {}, {}, {}, 0
     while True:
         res = inat_get({f"field:{INAT_FIELD}": "", "order_by": "id", "order": "asc", "id_above": above})
         for o in res:
-            nodes = {m.group(1) for v in o.get("ofvs") or [] if v.get("field_id") == INAT_FIELD_ID
-                     for m in [INAT_NODE.search(str(v.get("value") or ""))] if m}
+            vals = [str(v.get("value") or "").strip() for v in o.get("ofvs") or [] if v.get("field_id") == INAT_FIELD_ID]
+            nodes = {m.group(1) for s in vals for m in [INAT_NODE.search(s)] if m}
+            # il solo numero del nodo, senza il link: collegato lo stesso, e il nodo ha l'errore inat_field_number
+            for s in vals:
+                if s.isascii() and s.isdigit():
+                    nodes.add(s)
+                    bare.setdefault(s, []).append(o["id"])
             for n in nodes:
                 osm.setdefault(n, []).append(o["id"])
             if nodes:
                 found[str(o["id"])] = inat_record(o)
         if len(res) < INAT_PER_PAGE or res[-1]["id"] <= above:
-            return {n: sorted(ids) for n, ids in osm.items()}, found
+            return ({n: sorted(ids) for n, ids in osm.items()}, found,
+                    {n: sorted(set(ids)) for n, ids in bare.items()})
         above = res[-1]["id"]
 
 
@@ -1574,12 +1581,12 @@ def update_inat_cache(elements):
     if not INAT_SEARCHED:
         INAT_SEARCHED.append(1)
         try:
-            osm, found = inat_field_search()
+            osm, found, bare = inat_field_search()
             # le voci senza "d" vengono dalla ricerca precedente: tolte se l'osservazione non ha più il campo
             for i in [i for i, v in obs.items() if "d" not in v and i not in found]:
                 del obs[i]
             obs.update(found)
-            INAT["osm"], INAT["d"], changed = osm, today.isoformat(), True
+            INAT["osm"], INAT["bare"], INAT["d"], changed = osm, bare, today.isoformat(), True
             print(f" iNaturalist: {len(found)} osservazioni collegate a {len(osm)} nodi con il campo «{INAT_FIELD}»")
         except Exception as e:
             warn(f"iNaturalist non risponde ({str(e)[:150]}): restano le osservazioni collegate della ricerca del "
@@ -3951,6 +3958,9 @@ def checks(t, pos, osm_id=None):
             props["wc_fix"] = wf
     if bl := broken_links(t):           # righe "chiave=valore (stato)" separate da "\n" (i valori possono contenere ";")
         flag("broken_link", bad_url="\n".join(f"{k}={v} ({s})" for k, v, s in bl))
+    # osservazioni di iNaturalist con il solo numero di questo nodo nel campo INAT_FIELD, non il link (inat_field_search)
+    if osm_id is not None and (bare := INAT.get("bare", {}).get(str(osm_id))):
+        flag("inat_field_number", inat_num=";".join(map(str, bare)))
     # website=* o url=* con una voce di Wikipedia: wpw "chiave|lingua:Titolo"; wpw_wp il valore di wikipedia=*, se
     # c'è (non è tra le proprietà della feature); wpw_same se è la stessa voce (la correzione con JOSM toglie la chiave)
     if wpw := website_wikipedia(t):

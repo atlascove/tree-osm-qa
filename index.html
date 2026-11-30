@@ -464,7 +464,7 @@ const INAT_FIELD = "OpenStreetMap (OSM)";
 // LANGS_READY: le lingue con il link in alto, scelte dalla lingua del browser o dalla scelta salvata: italiano, inglese e
 // quelle con almeno LANG_MIN % di frasi tradotte, tranne LANGS_HIDDEN (es. in attesa di rilettura). Le altre si
 // vedono solo con #lang=fr nell'indirizzo, per chi traduce.
-const LANG_DONE = { fr: 95 };
+const LANG_DONE = { fr: 91 };
 const LANG_MIN = 70, LANGS_HIDDEN = ["fr"];
 const LANGS = ["it", "en", ...Object.keys(LANG_DONE)];
 const LANGS_READY = ["it", "en", ...Object.keys(LANG_DONE).filter(l => LANG_DONE[l] >= LANG_MIN && !LANGS_HIDDEN.includes(l))];
@@ -822,7 +822,8 @@ const I18N = {
       link_format: "Link con formato non valido", broken_link: "Link non raggiungibile",
       website_wikipedia: "Voce di Wikipedia in website",
       commons_far: "Foto di Commons a più di 500 m", photo_shared: "Stessa foto di un albero a più di 500 m",
-      ref_shared: "Stesso wikidata o ref:inaturalist.org di un albero a più di 500 m", wikidata_mismatch: "species:wikidata incoerente con la species",
+      ref_shared: "Stesso wikidata o ref:inaturalist.org di un albero a più di 500 m",
+      inat_field_number: "Osservazione di iNaturalist collegata con il solo numero del nodo", wikidata_mismatch: "species:wikidata incoerente con la species",
       wikidata_not_taxon: "species/genus:wikidata non è un taxon", wikidata_is_taxon: "wikidata è un taxon",
       wikidata_redirect: "Elemento Wikidata reindirizzato", wikidata_deleted: "Elemento Wikidata cancellato",
       wikidata_far: "Elemento wikidata a più di 1 km", wikidata_photo_far: "Foto dell'elemento wikidata a più di 500 m",
@@ -1085,6 +1086,7 @@ const I18N = {
       commons_far: "Le coordinate del file di Commons collegato (wikimedia_commons o image) distano più di 500 m dall'albero. Si usa la posizione del soggetto se il file la indica, altrimenti la posizione di scatto.",
       photo_shared: "La stessa foto (file di Commons in wikimedia_commons o image, indirizzo in image, mapillary, panoramax, image:fotoshi o fotoshi) è anche su un altro albero o ceppo della regione, a più di 500 m da questo. Una foto può mostrare più alberi vicini, come un filare: sotto i 500 m non è segnalata.",
       ref_shared: "Lo stesso elemento di wikidata=* (che indica il singolo albero) o la stessa osservazione di ref:inaturalist.org è anche su un altro albero o ceppo della regione, a più di 500 m da questo. Gli elementi che sono un taxon hanno già il loro errore e non sono confrontati.",
+      inat_field_number: "Su iNaturalist, il campo «OpenStreetMap (OSM)» di un'osservazione contiene solo il numero di questo nodo, non il suo link (https://www.openstreetmap.org/node/…). La correzione si fa sull'osservazione, non su OSM.",
       monument_denotation: "ref:masaf, ref:rami, ref:monumentaltrees, ref:CRFOP, ref:gid, ref:usop, heritage:operator=icnf o anf, le schede di monumentaltrees.com e gli elementi Wikidata con l'id di monumentaltrees.com (P9704) o istanza di pianta monumentale (Q811534) o con una tutela (P1435) indicano un albero monumentale, che in OSM ha denotation=natural_monument. È segnalato anche monument=tree senza denotation=natural_monument, da solo o con un'altra fonte. Sui ceppi ref:CRFOP e ref:gid non sono segnalati.",
       register_country: "Tag dei registri nazionali degli alberi monumentali: ref:masaf, masaf:criteria e ref:rami (Italia), ref:icnf e heritage:operator=icnf (Portogallo), heritage:operator=anf (Lussemburgo), ref:CRFOP e ref:gid (Polonia), ref:usop (Cechia). Segnalati sugli alberi delle regioni di altre nazioni.",
       masaf_criteria: "Codici ammessi: a–g, a1, a2, a2.1, a2.2, a2.3, separati da virgole senza spazi.",
@@ -1192,6 +1194,7 @@ const I18N = {
       // tag della foto, nodi lontani con la distanza già scritta ("123 (1,2 km)"), altri nodi non elencati (phs, fetch_trees.py)
       photo_shared: (tag, nodes, more) => `${tag}: la stessa foto è anche ${nodes.length + more > 1 ? "sui nodi" : "sul nodo"} ${nodes.join(", ")}${more ? ` e su altri ${more}` : ""}`,
       ref_shared: (tag, nodes, more) => `${tag} è anche ${nodes.length + more > 1 ? "sui nodi" : "sul nodo"} ${nodes.join(", ")}${more ? ` e su altri ${more}` : ""}`,
+      inat_field_number: (obs, id) => `Osservazione ${obs} di iNaturalist: nel campo «OpenStreetMap (OSM)» va il link https://www.openstreetmap.org/node/${id}, non solo ${id}`,
       linkWhy: { "404": "pagina inesistente (404)", "410": "pagina rimossa (410)", dns: "il sito non esiste più",
         missing: "file inesistente su Commons" },
       wikidata_name_mismatch: (kq, name, val) => `${kq} su Wikidata è ${name}, non ${val}`,
@@ -1568,7 +1571,8 @@ const I18N = {
       link_format: "Link with invalid format", broken_link: "Broken link",
       website_wikipedia: "Wikipedia article in website",
       commons_far: "Commons photo more than 500 m away", photo_shared: "Same photo as a tree more than 500 m away",
-      ref_shared: "Same wikidata or ref:inaturalist.org as a tree more than 500 m away", wikidata_mismatch: "species:wikidata inconsistent with species",
+      ref_shared: "Same wikidata or ref:inaturalist.org as a tree more than 500 m away",
+      inat_field_number: "iNaturalist observation linked with the node number only", wikidata_mismatch: "species:wikidata inconsistent with species",
       wikidata_not_taxon: "species/genus:wikidata is not a taxon", wikidata_is_taxon: "wikidata is a taxon",
       wikidata_redirect: "Wikidata item is a redirect", wikidata_deleted: "Wikidata item deleted",
       wikidata_far: "wikidata item more than 1 km away", wikidata_photo_far: "wikidata item photo more than 500 m away",
@@ -1820,6 +1824,7 @@ const I18N = {
       commons_far: "The coordinates of the linked Commons file (wikimedia_commons or image) are more than 500 m from the tree. The object location is used if the file gives one, otherwise the camera location.",
       photo_shared: "The same photo (Commons file in wikimedia_commons or image, address in image, mapillary, panoramax, image:fotoshi or fotoshi) is also on another tree or tree stump of the region, more than 500 m from this one. A photo can show several nearby trees, such as a row: under 500 m it is not reported.",
       ref_shared: "The same item of wikidata=* (which indicates the single tree) or the same observation of ref:inaturalist.org is also on another tree or tree stump of the region, more than 500 m from this one. Items that are a taxon already have their own error and are not compared.",
+      inat_field_number: "On iNaturalist, the field “OpenStreetMap (OSM)” of an observation contains only the number of this node, not its link (https://www.openstreetmap.org/node/…). The fix is made on the observation, not on OSM.",
       monument_denotation: "ref:masaf, ref:rami, ref:monumentaltrees, ref:CRFOP, ref:gid, ref:usop, heritage:operator=icnf or anf, monumentaltrees.com pages and Wikidata items with a monumentaltrees.com ID (P9704) or instance of monumental tree (Q811534) or with a heritage designation (P1435) indicate a monumental tree, which in OSM has denotation=natural_monument. monument=tree without denotation=natural_monument is reported too, alone or with another source. On tree stumps ref:CRFOP and ref:gid are not reported.",
       register_country: "Tags of the national registers of monumental trees: ref:masaf, masaf:criteria and ref:rami (Italy), ref:icnf and heritage:operator=icnf (Portugal), heritage:operator=anf (Luxembourg), ref:CRFOP and ref:gid (Poland), ref:usop (Czechia). Reported on trees of regions in other countries.",
       masaf_criteria: "Allowed codes: a–g, a1, a2, a2.1, a2.2, a2.3, separated by commas without spaces.",
@@ -1918,6 +1923,7 @@ const I18N = {
       commons_far: (f, m, obj) => `${f}: the ${obj ? "object location" : "camera location"} given on Commons is ${m} m from this tree`,
       photo_shared: (tag, nodes, more) => `${tag}: the same photo is also on ${nodes.length + more > 1 ? "nodes" : "node"} ${nodes.join(", ")}${more ? ` and ${more} more` : ""}`,
       ref_shared: (tag, nodes, more) => `${tag} is also on ${nodes.length + more > 1 ? "nodes" : "node"} ${nodes.join(", ")}${more ? ` and ${more} more` : ""}`,
+      inat_field_number: (obs, id) => `iNaturalist observation ${obs}: the field “OpenStreetMap (OSM)” needs the link https://www.openstreetmap.org/node/${id}, not just ${id}`,
       linkWhy: { "404": "page not found (404)", "410": "page removed (410)", dns: "the website no longer exists",
         missing: "file not found on Commons" },
       wikidata_name_mismatch: (kq, name, val) => `${kq} is ${name} on Wikidata, not ${val}`,
@@ -3532,7 +3538,7 @@ map.on("load", async () => {
       "not_latin", "placeholder_value", "stump_taxon", "genus", "genus_lowercase", "genus_typo", "genus_family", "genus_common_name", "genus_mismatch", "name_taxon_missing", "name_taxon_mismatch", "taxon_mismatch", "name_botanical"]],
     ["wikidata", ["wikidata_mismatch", "wikidata_name_mismatch", "wikidata_rank", "wikidata_not_taxon",
       "wikidata_redirect", "wikidata_deleted", "wikidata_is_taxon", "wikipedia_is_taxon", "wikidata_tree_species", "wikidata_far", "wikidata_photo_far"]],
-    ["links", ["link_format", "broken_link", "website_wikipedia", "commons_far", "photo_shared", "ref_shared", "monument_denotation", "masaf_criteria", "masaf_removed", "masaf_unknown",
+    ["links", ["link_format", "broken_link", "website_wikipedia", "commons_far", "photo_shared", "ref_shared", "inat_field_number", "monument_denotation", "masaf_criteria", "masaf_removed", "masaf_unknown",
       "masaf_shared", "masaf_group_single", "register_country"]],
   ];
   const issueGroupOf = code => (ISSUE_GROUPS.find(([, codes]) => codes.includes(code)) || ["other"])[0];
@@ -5770,6 +5776,8 @@ const issueBase = (i, p) => {
         const nodes = ids.split(";").filter(Boolean).map(x => { const [id, m] = x.split(":");
           return `${id} (${Number(m).toLocaleString(LOC)} m)`; });
         return T[i](tag.join("|"), nodes, Number(n) - nodes.length); }).join("\n");
+    case "inat_field_number":    // inat_num: osservazioni "id;…" con il solo numero del nodo nel campo (fetch_trees.py)
+      return String(p.inat_num || "").split(";").filter(Boolean).map(o => T[i](o, p.id)).join("\n");
     case "wikidata_far":         // wd_far: "QID:km;…" (fetch_trees.py)
       return String(p.wd_far || "").split(";").map(x => { const [q, km] = x.split(":"); return T[i](q, Number(km).toLocaleString(LOC)); }).join("\n");
     case "wikidata_photo_far":   // wd_ph_far: righe "QID|metri|tipo|File:…" (fetch_trees.py)

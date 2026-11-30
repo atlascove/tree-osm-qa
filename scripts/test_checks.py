@@ -125,7 +125,8 @@ FIXTURES = {
                      "12": {"k": "Plantae", "o": ["102.jpg", "cc-by", "B"], "d": "2026-11-28"},
                      "13": {"k": "Fungi", "o": ["103.jpg", "cc0", "C"]}, "14": {"k": "Plantae", "n": ["104.png", "cc-by-nc", "D"]},
                      "15": {"k": "Plantae", "d": "2026-11-28"}},
-             "osm": {"9021": [13, 14, 15]}},
+             # 16: il solo numero del nodo 7700031 nel campo (inat_field_number)
+             "osm": {"9021": [13, 14, 15], "7700031": [16]}, "bare": {"7700031": [16]}},
     "WD_ITEMS": {
         "Q910001": {"taxon": False, "coords": [POS]},                 # vicino
         "Q910002": {"taxon": False, "coords": [FAR]},                 # lontano
@@ -933,6 +934,9 @@ CASES = [
     ("chiavi nuove note: niente key_typo", {**MON, "ref:baumkunde": "https://www.baumkunde.de/baumregister/1/",
                                            "ref:mbreg": "http://mbreg.de/mbr/mbr_europe.php?q1=id&q=260",
                                            "ref:inaturalist.org": "69612090;172572384"}, []),
+    # osservazione di iNaturalist con il solo numero del nodo nel campo «OpenStreetMap (OSM)» (FIXTURES["INAT"]["bare"])
+    ("iNaturalist: solo il numero del nodo nel campo", {"natural": "tree"}, ["inat_field_number"], 7700031),
+    ("iNaturalist: link del nodo nel campo, nessun errore", {"natural": "tree"}, [], 9021),
     # TROBI e champion trees: chiavi note, nessun errore (né monument_denotation: non è un registro di tutela)
     ("TROBI e champion tree senza errori", {**MON, "ref:TROBI": "107129", "ref:trobi": "107129", "division:champion": "yes",
      "champion:territory": "Ireland and Britain", "champion:category": "Girth/Height", "champion:date": "2012"}, [], None, "IE"),
