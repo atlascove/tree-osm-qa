@@ -167,6 +167,7 @@ window.DENDROSM_I18N = {
     ageRange: (a, b) => `${a.toLocaleString(LOC)}–${b.toLocaleString(LOC)} ans`,
     worldTitle: { monumental: "Carte des arbres monumentaux" },
     worldLink: { monumental: "Carte mondiale des arbres monumentaux" },
+    // TODO check "backToQa": the English text changed and is now: "Back to the QA tool"
     backToQa: "← Retour à l'outil QA", seeInQa: "voir dans l'outil QA",
     implicitMon: s => `Sur OSM il n'est pas signalé comme monumental, mais il l'est selon ${s}`,
     implicitMonTip: s => `denotation=natural_monument manque sur OSM ; sources : ${s}`,
@@ -801,4 +802,78 @@ window.DENDROSM_I18N = {
     "preparingAll": "preparing trees…",
     // TODO translate
     "inat/openAt": (osm, id) => `Open this spot in ${osm} or ${id}`,
+
+    // ---- Added in English on 2026-11-30 by scripts/i18n_missing.py: replace the English text with the translation ----
+    // TODO translate
+    "keyEInat": "Switches from the chosen species to all species, and back",
+    // TODO translate
+    "inat/allName": "all species",
+    // TODO translate
+    "inat/one": "Only one tree nearby",
+    // TODO translate
+    "inat/oneNote": acc => `Accuracy of up to ${acc} m and only one tree of the species (or only of the genus) within the radius. Compare the photo anyway.`,
+    // TODO translate
+    "inat/legOne": acc => `solid line: only one tree nearby, accuracy of up to ${acc} m`,
+    // TODO translate
+    "hint/inatAg": (ag, k) => k > 1 ? ` (agreeing identifications: up to ${ag})` : ` (agreeing identifications: ${ag})`,
+    // TODO translate
+    "hint/inatMore": n => ` and ${n} more`,
+    // TODO translate
+    "hint/inatCheck": "To be checked on the spot: the licence of iNaturalist data does not allow copying them to OSM.",
+    // TODO translate
+    "hint/inatSpecies": (os, k, n, ag) => `On iNaturalist ${k > 1 ? `observations ${os} are` : `observation ${os} is`} identified as <i>${n}</i>${ag}; on OSM species is missing.`,
+    // TODO translate
+    "hint/inatGenus": (os, k, n, ag) => `On iNaturalist ${k > 1 ? `observations ${os} are` : `observation ${os} is`} identified only as the genus <i>${n}</i>${ag}; on OSM species and genus are missing.`,
+    // TODO translate
+    "hint/inatInfra": (os, k, n, r) => `On iNaturalist ${k > 1 ? `observations ${os} are` : `observation ${os} is`} identified as <i>${n}</i> (${r}); on OSM taxon:subspecies, taxon:variety and taxon:cultivar are missing.`,
+    // TODO translate
+    "hint/inatRanks/subspecies": "subspecies",
+    // TODO translate
+    "hint/inatRanks/variety": "variety",
+    // TODO translate
+    "hint/inatRanks/form": "form",
+    // TODO translate
+    "hint/inatRanks/infrahybrid": "hybrid below the species",
+    // TODO translate
+    "hint/inatCultivar": (os, k, cv) => `On iNaturalist ${k > 1 ? `observations ${os} give` : `observation ${os} gives`} the cultivar “${cv}” in a field of the observation; on OSM taxon:cultivar is missing.`,
+    // TODO translate
+    "hint/inatDead": (o, d) => `On iNaturalist observation ${o}${d ? ` of ${d}` : ""} has the annotation “Alive or Dead: Dead”; on OSM it is a tree (natural=tree), not a stump.`,
+    // TODO translate
+    "hint/inatSex": (os, k, v) => `On iNaturalist ${k > 1 ? `observations ${os} have` : `observation ${os} has`} the annotation “Sex: ${v}”; on OSM sex is missing.`,
+    // TODO translate
+    "hint/inatSexes/female": "Female",
+    // TODO translate
+    "hint/inatSexes/male": "Male",
+    // TODO translate
+    "issueOpts/inat_species": "Species different from an iNaturalist observation",
+    // TODO translate
+    "issueOpts/inat_far": "iNaturalist observation more than 500 m away",
+    // TODO translate
+    "issueOpts/inat_missing": "Observation of ref:inaturalist.org not found",
+    // TODO translate
+    "issueOpts/inat_other_node": "Observation of ref:inaturalist.org linked to another node",
+    // TODO translate
+    "issueOpts/inat_sex": "sex different from the annotation on iNaturalist",
+    // TODO translate
+    "why/inat_species": "The taxon of an iNaturalist observation of the tree (in ref:inaturalist.org or linked with the field “OpenStreetMap (OSM)”) is not the species of species, or the genus if there is only genus; with an observation identified only to genus, the genus is compared. Only plants of the genera of the wiki lists are compared: the field also links insects, lichens or climbers seen on the tree. Synonyms of the lists count as the same species. The message says how many identifications agree on iNaturalist, including the one of the observer. The fix may be needed on OSM or on iNaturalist.",
+    // TODO translate
+    "why/inat_far": "An iNaturalist observation of the tree (in ref:inaturalist.org or linked with the field “OpenStreetMap (OSM)”) has its coordinates more than 500 m from the tree, beyond the accuracy given on the observation. Observations with an obscured location are not checked.",
+    // TODO translate
+    "why/inat_missing": "iNaturalist does not return the observation with this number of ref:inaturalist.org: it does not exist, or it is not visible.",
+    // TODO translate
+    "why/inat_other_node": "An observation of ref:inaturalist.org has in the iNaturalist field “OpenStreetMap (OSM)” the link of another node, not of this one.",
+    // TODO translate
+    "why/inat_sex": "sex=* gives one sex and an iNaturalist observation of the tree, of the same species, has the annotation “Sex” with the other.",
+    // TODO translate
+    "issue/inat_species": (os, k, name, ag, osm) => `iNaturalist ${k > 1 ? "observations" : "observation"} ${os}: ${name}${ag ? ` (agreeing identifications: ${k > 1 ? "up to " : ""}${ag})` : ""}; on OSM ${osm}`,
+    // TODO translate
+    "issue/inat_far": (obs, m) => `iNaturalist observation ${obs}: the coordinates are ${m} m from this tree`,
+    // TODO translate
+    "issue/inatFarMore": n => `${n} more iNaturalist observations more than 500 m away`,
+    // TODO translate
+    "issue/inat_missing": obs => `ref:inaturalist.org=${obs}: observation not found on iNaturalist`,
+    // TODO translate
+    "issue/inat_other_node": (obs, nodes) => `iNaturalist observation ${obs}: the field “OpenStreetMap (OSM)” gives ${nodes.length > 1 ? "nodes" : "node"} ${nodes.join(", ")}`,
+    // TODO translate
+    "issue/inat_sex": (obs, v, sex) => `iNaturalist observation ${obs}: annotation “Sex: ${v}”; on OSM sex=${sex}`,
 };
