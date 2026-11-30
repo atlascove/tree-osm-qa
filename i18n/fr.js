@@ -186,17 +186,17 @@ window.DENDROSM_I18N = {
       nameTaxon: (v, k, n, sci) => `name=${v} est le nom ${sci ? "scientifique" : "commun"} ${k === "genus" ? "d'un genre" : "d'une espèce"} : on pourrait ajouter ${k}=${n}, en laissant name`,
       note: v => `Note pour les contributeurs : ${v}`,
       taxon: (v, k, n, has, b) => `taxon=${v} ne dit pas à quel rang appartient le nom : ${!k ? "si possible, utiliser un tag plus précis (species, genus, taxon:cultivar…)"
-        : b ? `genre et épithète ont la forme du nom d'une espèce (pas dans la liste de la wiki), ${has ? "déjà dans species=* : taxon pourrait être retiré"
+        : b ? `genre et épithète ont la forme du nom d'une espèce (pas dans la liste du Wiki), ${has ? "déjà dans species=* : taxon pourrait être retiré"
           : `on pourrait écrire species=${n} à la place de taxon. Le nom est à vérifier (synonymes, signe d'hybride ×)`}`
-        : has ? `c'est ${k === "species" ? "une espèce" : "un genre"} de la liste de la wiki, déjà dans ${k}=* : taxon pourrait être retiré`
-        : `c'est ${k === "species" ? "une espèce" : "un genre"} de la liste de la wiki, on pourrait écrire ${k}=${n} à la place de taxon`}`,
+        : has ? `c'est ${k === "species" ? "une espèce" : "un genre"} de la liste du Wiki, déjà dans ${k}=* : taxon pourrait être retiré`
+        : `c'est ${k === "species" ? "une espèce" : "un genre"} de la liste du Wiki, on pourrait écrire ${k}=${n} à la place de taxon`}`,
       infra: (sp, what, main, tags, gen, check) => `species=${sp} comprend ${[...what].map(c => ({ s: "la sous-espèce", v: "la variété", c: "la cultivar" })[c])
         .join(", ").replace(/, ([^,]*)$/, " et $1")} : on pourrait écrire ${main}`
         + (tags.length ? ` avec ${tags.join(" et ")}` : "") + (gen ? " à la place de species" : "")
         + (check ? ". Vérifier qu'il s'agit d'une variété et non d'une cultivar, qui va dans taxon:cultivar" : ""),
       hybridSign: (k, v) => `Le signe d'hybride s'écrit × à la place de la lettre x : ${k}=${v}`,
-      hybridList: v => `Dans la liste des espèces de la wiki, le nom est écrit avec le signe d'hybride : species=${v}`,
-      notInList: (n, wiki, issue) => `species=${n} n'est pas dans la liste des espèces de la wiki. Si le nom est en usage, on pourrait
+      hybridList: v => `Dans la liste des espèces du Wiki, le nom est écrit avec le signe d'hybride : species=${v}`,
+      notInList: (n, wiki, issue) => `species=${n} n'est pas dans la liste des espèces du Wiki. Si le nom est en usage, on pourrait
         ${wiki("l'ajouter à la liste")} ; s'il est un synonyme ou un nom tombé en désuétude d'une espèce de la liste, on peut ${issue("le signaler sur GitHub")}`,
       masafCriteria: v => `D'après la liste MASAF on pourrait ajouter masaf:criteria=${v}`,
       masafFar: (code, km, co) => `Dans la liste MASAF, les coordonnées de ${code}${co ? ` (${co})` : ""} sont à ${km} km de cet arbre`,
@@ -439,18 +439,18 @@ window.DENDROSM_I18N = {
       genus: "Le nom d'un genre est un seul mot (ex. Quercus).",
       species_lowercase: "Un nom scientifique commence par le genre, qui a l'initiale en majuscule.",
       genus_lowercase: "Le nom d'un genre a l'initiale en majuscule.",
-      species_typo: "Le nom n'est pas dans la liste des espèces de la wiki OSM, mais n'en diffère que d'une ou deux lettres d'une espèce qui y figure.",
+      species_typo: "Le nom n'est pas dans la liste des espèces du Wiki OSM, mais n'en diffère que d'une ou deux lettres d'une espèce qui y figure.",
       species_epithet_case: "Dans un nom scientifique seule l'initiale du genre est en majuscule : le reste du genre et l'épithète sont en minuscules (Taxus baccata). Le signe d'hybride est × (Platanus × hispanica), pas un X majuscule.",
       species_common_name: "species=* contient le nom scientifique (Genre épithète, avec l'épithète en minuscules). Le nom commun va dans species:xx (ex. species:fr).",
       species_hybrid_end: "Dans le nom d'un hybride le signe × se met entre le genre et l'épithète (Platanus × hispanica), ou avant le genre pour un hybride entre genres différents (× Chitalpa tashkentensis), pas à la fin du nom.",
       species_unidentified: "« sp. » et « spp. » (aussi « spec. », « n. sp. », « species », « unidentified species » après un genre connu) désignent une espèce non identifiée : dans OSM on n'indique que le genre.",
       species_parentheses: "Aucun nom scientifique ne contient de parenthèses.",
-      species_genus_abbr: "Dans species=* le genre s'écrit en toutes lettres (Prunus avium, pas P. avium). Le genre proposé est celui de genus=*, s'il commence par cette lettre, ou bien l'unique genre de la liste de la wiki avec cette initiale et une espèce avec cette épithète.",
+      species_genus_abbr: "Dans species=* le genre s'écrit en toutes lettres (Prunus avium, pas P. avium). Le genre proposé est celui de genus=*, s'il commence par cette lettre, ou bien l'unique genre de la liste du Wiki avec cette initiale et une espèce avec cette épithète.",
       species_author: "species=* ne contient que le nom, sans l'auteur qui a décrit l'espèce (L., Mill., …).",
       species_lang_only: "species:xx accompagne species=*, il ne le remplace pas : le nom scientifique est le même dans toutes les langues.",
       taxon_lang_only: "taxon:xx est le nom de taxon=* dans une langue : il l'accompagne, il ne le remplace pas.",
       genus_common_name: "genus=* contient le nom scientifique du genre (ex. Salix), le même dans toutes les langues. Le nom commun va dans genus:xx (ex. genus:fr).",
-      genus_typo: "Le genre n'est pas dans les listes de la wiki OSM, mais n'en diffère que d'une lettre d'un genre qui y figure (de deux pour les noms d'au moins 9 lettres). Ne sont pas signalés les noms de moins de 4 lettres et les noms avec plus d'un genre également proche.",
+      genus_typo: "Le genre n'est pas dans les listes du Wiki OSM, mais n'en diffère que d'une lettre d'un genre qui y figure (de deux pour les noms d'au moins 9 lettres). Ne sont pas signalés les noms de moins de 4 lettres et les noms avec plus d'un genre également proche.",
       genus_family: "genus=* contient le nom d'un genre. Les noms des familles se terminent en -aceae (Cupressaceae) et vont dans taxon:family=* ; ceux des ordres se terminent en -ales. Compte aussi une famille mal orthographiée ou dans une autre langue (Pinacae, Pinaceae : Pinaceae). Si species désigne déjà le genre, la famille ou l'ordre peut être retiré.",
       placeholder_value: "species=* et genus=* contiennent le nom scientifique. Une valeur sans lettres (-, .), qui signifie « inconnu » (Unknown, Desconocido, Inconnu…) ou qui décrit autre chose (New Tree Pit, Mixed Species) ne désigne ni une espèce ni un genre : si l'on ne la connaît pas, le tag est omis.",
       stump_taxon: "species=* et genus=* contiennent le nom scientifique. Une valeur qui signifie « souche » (Souche, Stump, Ceppo…) ne désigne ni une espèce ni un genre ; la souche d'un arbre coupé se cartographie avec natural=tree_stump.",
@@ -468,8 +468,8 @@ window.DENDROSM_I18N = {
       name_botanical: "name:botanical=* est déprécié sur la wiki d'OSM : le nom scientifique va dans species=* (espèce) ou genus=* (genre).",
       leaf_type: "Valeurs documentées : broadleaved, needleleaved, leafless, palm.",
       leaf_cycle: "Valeurs documentées : deciduous, semi_deciduous, evergreen, semi_evergreen.",
-      leaf_type_mismatch: "Comparaison avec la liste des espèces de la wiki OSM ou, si l'espèce n'y est pas, avec la liste des genres. Pour les palmiers (Arecaceae), palm et broadleaved sont valables tous les deux ; palm est admis aussi pour les plantes à l'aspect de palmier (Yucca, Cordyline, Dracaena, Cycas, Musa…), pas pour les autres feuillus. Pour Tamarix, needleleaved et broadleaved sont valables, pour Cycas aussi palm. Avec leaf_type=palm, le genre est pris aussi dans taxon.",
-      leaf_cycle_mismatch: "Comparaison avec la liste des espèces de la wiki OSM ou, si l'espèce n'y est pas, avec la liste des genres. Les valeurs semi_ valent comme les pleines.",
+      leaf_type_mismatch: "Comparaison avec la liste des espèces du Wiki OSM ou, si l'espèce n'y est pas, avec la liste des genres. Pour les palmiers (Arecaceae), palm et broadleaved sont valables tous les deux ; palm est admis aussi pour les plantes à l'aspect de palmier (Yucca, Cordyline, Dracaena, Cycas, Musa…), pas pour les autres feuillus. Pour Tamarix, needleleaved et broadleaved sont valables, pour Cycas aussi palm. Avec leaf_type=palm, le genre est pris aussi dans taxon.",
+      leaf_cycle_mismatch: "Comparaison avec la liste des espèces du Wiki OSM ou, si l'espèce n'y est pas, avec la liste des genres. Les valeurs semi_ valent comme les pleines.",
       link_format: "wikidata attend un QID (Q…), wikimedia_commons un titre de Commons et pas l'adresse de la page (File:… avec l'extension du fichier, comme .jpg, ou Category:…), panoramax un UUID, image une seule adresse http(s) ou un seul fichier de Commons (File:…).",
       website_wikipedia: "website=* ou url=* avec l'adresse d'un article de Wikipédia : pour les articles il y a le tag wikipedia=*, qui désigne l'article de l'arbre individuel.",
       broken_link: "Sont signalés : pages 404 ou 410, sites qui n'existent plus et fichiers absents de Commons. Ne sont pas signalés 403, 429, erreurs de serveur et dépassements de délai, qui sont souvent des blocages à l'encontre des programmes automatiques.",
@@ -481,14 +481,14 @@ window.DENDROSM_I18N = {
       masaf_unknown: "Le code ref:masaf n'est pas dans la liste des arbres monumentaux d'Italie, ni parmi les arbres inscrits ni parmi ceux retirés. Le zéro initial du premier numéro ne compte pas (01/G114/CN/01 vaut comme 001/G114/CN/01). Source : Masaf - Direction générale de l'économie de montagne et des forêts - Difor4 - \"jeu de données AMI - Recensement des arbres monumentaux d'Italie vs. 11_2024\" (CC BY 4.0).",
       masaf_shared: "La liste MASAF donne le code comme un arbre isolé, mais dans la région le même ref:masaf figure sur plusieurs arbres (les souches ne comptent pas). La comparaison se fait entre les arbres de la même région.",
       masaf_group_single: "La liste MASAF donne le code comme un groupe, un alignement, une avenue ou un ensemble homogène, mais dans la région le ref:masaf n'est que sur cet arbre, et sur aucune relation. Pour la wiki (IT:Key:ref:masaf, « Gli insiemi omogenei »), le groupe se cartographie avec une relation type=site avec ref:masaf, natural=tree_group et denotation=natural_monument, qui a pour membres les arbres. Uniquement dans les régions italiennes.",
-      start_date_invalid: "Formes de la wiki OSM (Key:start_date) : 1850, 1850-05, 1850-05-01, ~1850, 1850s, early/mid/late 1850s, C19, early/mid/late C19, before 1850, after 1850 et les intervalles 1850..1900. Valables aussi pour planted_date. check_date et survey:date (date du dernier relevé), y compris celle d'une seule mesure (check_date:height, check_date:circumference, check_date:diameter, check_date:diameter_crown), et source:date (date de la source) s'écrivent AAAA-MM-JJ (2024-09-02), ou AAAA-MM et AAAA. Sont aussi signalées les dates qui n'existent pas (2020-02-30) et celles postérieures à la date de mise à jour des données.",
+      start_date_invalid: "Formes du Wiki OSM (Key:start_date) : 1850, 1850-05, 1850-05-01, ~1850, 1850s, early/mid/late 1850s, C19, early/mid/late C19, before 1850, after 1850 et les intervalles 1850..1900. Valables aussi pour planted_date. check_date et survey:date (date du dernier relevé), y compris celle d'une seule mesure (check_date:height, check_date:circumference, check_date:diameter, check_date:diameter_crown), et source:date (date de la source) s'écrivent AAAA-MM-JJ (2024-09-02), ou AAAA-MM et AAAA. Sont aussi signalées les dates qui n'existent pas (2020-02-30) et celles postérieures à la date de mise à jour des données.",
       date_mismatch: "L'arbre a start_date et planted_date de valeurs différentes (espaces en trop exclus). Pour l'âge dans la fiche et pour « Le plus vieux », le site utilise start_date. Non signalé si l'une des deux dates n'est pas valide (« start_date ou planted_date non valide ou dans le futur »).",
       wikipedia_is_taxon: p => `wikipedia=* relie l'article de l'arbre individuel ; l'article ${p.wp_genus ? "du genre se relie avec genus:wikipedia=*" : "de l'espèce se relie avec species:wikipedia=*"}. L'élément Wikidata relié à l'article est un taxon (il a un nom scientifique, P225).`,
       denotation_value: "Comparaison avec les usages sur Taginfo : sont signalées les valeurs utilisées au plus 10 fois, celles au format non valide, celles avec des espaces autour du « ; » qui sépare plusieurs valeurs et les valeurs courantes avec du texte collé.",
       undocumented_tag: "tree=* et type=* ne sont pas documentés pour les arbres dans la wiki OSM.",
       key_typo: "La clé ne fait pas partie de celles utilisées pour les arbres, mais n'en diffère que par des majuscules, une lettre (deux dans les clés d'au moins 12 lettres) ou deux lettres voisines inversées. Sont aussi signalés les synonymes de planted_date : year_planted, date:planted, date_planted, planted:date et planted (sauf planted=yes et planted=no), et les clés différentes des registres d'arbres monumentaux : ref:mipaaf (ref:masaf), ref:drusop et ref:drusop:tree (ref:usop). Les clés dans OSM sont en minuscules. La valeur n'est pas utilisée pour dessiner l'arbre.",
       fixme: "fixme=* (ou FIXME=*) décrit quelque chose à vérifier ou corriger dans les données de l'arbre (wiki OSM, Key:fixme). Une fois résolu, le tag est à retirer.",
-      wikidata_mismatch: "Comparaison avec le QID que la liste des espèces de la wiki OSM associe à species=*.",
+      wikidata_mismatch: "Comparaison avec le QID que la liste des espèces du Wiki OSM associe à species=*.",
       wikidata_not_taxon: "Un taxon sur Wikidata a un nom scientifique (P225) : cet élément n'en a pas.",
       wikidata_redirect: "Sur Wikidata l'élément a été fusionné avec un autre et son QID renvoie vers celui-ci (redirect). Vaut pour wikidata=* et pour toutes les clés *:wikidata (species:wikidata, genus:wikidata, taxon:cultivar:wikidata…). « Corriger avec JOSM » écrit le QID de destination.",
       wikidata_deleted: "L'élément avec ce QID a été supprimé de Wikidata. Vaut pour wikidata=* et pour toutes les clés *:wikidata.",
@@ -593,7 +593,7 @@ window.DENDROSM_I18N = {
       masaf_group_single: (code, kind) => `ref:masaf=${code} a le type « ${kind} » dans la liste MASAF, mais n'est que sur cet arbre`,
       start_date_invalid: (k, v, future) => future ? `${k}=${v} est dans le futur`
         : /^(check_date(:.+)?|survey:date|source:date)$/.test(k) ? `${k}=${v} n'est pas sous la forme AAAA-MM-JJ (ou AAAA-MM, AAAA) ou n'est pas une date qui existe`
-        : `${k}=${v} n'est pas sous l'une des formes de la wiki`,
+        : `${k}=${v} n'est pas sous l'une des formes du Wiki`,
       date_mismatch: (sd, pd) => `start_date=${sd} et planted_date=${pd} sont différents`,
       wikipedia_is_taxon: (v, q, g) => `wikipedia=${v} est l'article d'un taxon (${q}) : wikipedia désigne l'arbre individuel, l'article ${g ? "du genre va dans genus:wikipedia" : "de l'espèce va dans species:wikipedia"}`,
       masafRemovedWhy: { death: "pour cause de mort naturelle", felled: "pour cause d'abattage", requirements: "pour perte des critères",
@@ -616,7 +616,7 @@ window.DENDROSM_I18N = {
       // TODO check "issue/name_botanical": the English text changed and is now: (v, k, n, has, b, lk, mis) => mis ? `name:botanical=${v}${mis[0] ? ` (${mis[0]})` : ""} is deprecated and points to a different species or genus than ${mis[1]}` : `name:botanical=${v} is deprecated: ${!k ? "use species=* or genus=*" : has ? `${has} is already present, name:botanical can be removed` : b ? `use species=${n} (not in the wiki list: check the name, synonyms, hybrid sign ×)` : lk ? `it is the common name of ${n}: use species=${n} and ${lk}=${v}` : `use ${k}=${n}`}`
       name_botanical: (v, k, n, has, b) => `name:botanical=${v} est déprécié : ${!k ? "utiliser species=* ou genus=*"
         : has ? `il y a déjà ${has}, name:botanical peut être retiré`
-        : b ? `utiliser species=${n} (absent de la liste de la wiki : le nom est à vérifier, synonymes, signe d'hybride ×)`
+        : b ? `utiliser species=${n} (absent de la liste du Wiki : le nom est à vérifier, synonymes, signe d'hybride ×)`
         : `utiliser ${k}=${n}`}`,
       species: "species d'un seul mot", species_as_genus: (sp, g) => `species=${sp} est un genre : utiliser genus=${g} sans species`,
       species_binom: (g, sp, b) => `genus=${g} et species=${sp} donnent ensemble ${b} : utiliser species=${b}`,
