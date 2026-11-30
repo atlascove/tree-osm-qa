@@ -707,6 +707,7 @@ const I18N = {
       topTitle: "Regioni con più osservazioni da collegare",
       countsDate: d => `Conteggi del ${d}: un'osservazione collegata dopo questa data è ancora contata.`,
       requestUpdate: "Chiedi un aggiornamento",
+      clusterHint: "I cerchi arancioni con il numero raggruppano le osservazioni da collegare (dai conteggi): un clic avvicina la mappa.",
       tip: (name, n) => `${name} · ${n === 1 ? "1 osservazione" : `${fmtN(n)} osservazioni`} da collegare`,
       regionOpt: (name, n) => `${name} (${fmtN(n)})`,
       zoomIn: z => `Avvicina la mappa (zoom ${z}) per vedere le osservazioni.`,
@@ -1466,6 +1467,7 @@ const I18N = {
       topTitle: "Regions with the most observations to link",
       countsDate: d => `Counts of ${d}: an observation linked after this date is still counted.`,
       requestUpdate: "Request an update",
+      clusterHint: "The orange circles with a number group the observations to link (from the counts): a click zooms in.",
       tip: (name, n) => `${name} · ${n === 1 ? "1 observation" : `${fmtN(n)} observations`} to link`,
       regionOpt: (name, n) => `${name} (${fmtN(n)})`,
       zoomIn: z => `Zoom in (zoom ${z}) to see the observations.`,
@@ -2429,9 +2431,11 @@ async function getGz(u) {   // file .geojson.gz: se il server non lo ha già dec
 }
 const indexP = getJSON(BASE + (WORLD ? "data/world/index.json" : "data/index.json"));
 // osservazioni di iNaturalist da collegare, contate per regione (data/inat_todo.json, scripts/fetch_inat_todo.py,
-// lanciato a mano): { updated, regions: { slug: n } } della specie di INAT_SP, o null se il file manca
+// lanciato a mano): { updated, regions: { slug: n }, points: { slug: [[lon, lat]] } } della specie di INAT_SP
+// (points: la posizione di ogni osservazione da collegare), o null se il file manca
 const inatTodoP = !INAT_SP ? Promise.resolve(null) : getJSON("data/inat_todo.json")
-  .then(d => d.species && d.species[INAT_PAGE] ? { updated: d.updated, regions: d.species[INAT_PAGE].regions || {} } : null, () => null);
+  .then(d => d.species && d.species[INAT_PAGE] ? { updated: d.updated, regions: d.species[INAT_PAGE].regions || {},
+    points: d.species[INAT_PAGE].points || {} } : null, () => null);
 indexP.catch(() => {});
 const regionsP = WORLD ? Promise.resolve([]) : getJSON("scripts/regions.json");   // nome e gruppo (es. "Italia") di ogni regione
 regionsP.catch(() => {});
@@ -4873,6 +4877,41 @@ map.on("load", async () => {
     map.addLayer({ id: "inat-veil", type: "fill", source: "inat-veil", minzoom: ALL_Z, layout: { visibility: "none" },
       paint: { "fill-color": "#ffffff", "fill-opacity": 0.6 } });
     for (const s of ["inat-links", "inat-trees", "inat-obs"]) map.addSource(s, { type: "geojson", data: EMPTY });
+    // Punti dei conteggi (data/inat_todo.json, «points»): sotto INAT_Z, con una regione aperta, le osservazioni da
+    // collegare raggruppate in cerchi con il numero (cluster di MapLibre), che si dividono avvicinandosi; un clic su un
+    // cerchio avvicina la mappa fin dove si divide, un clic su un punto singolo lo porta a zoom INAT_PT_Z. Hanno la data
+    // dei conteggi: da INAT_Z le osservazioni arrivano dal vivo. I numeri usano i caratteri di OpenFreeMap (come lo
+    // sfondo grigio, POSITRON_URL)
+    const INAT_PT_Z = 17;
+    map.setGlyphs("https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf");
+    map.addSource("inat-pts", { type: "geojson", data: EMPTY, cluster: true, clusterRadius: 40, clusterMaxZoom: INAT_Z - 1 });
+    const CL = ["has", "point_count"];
+    map.addLayer({ id: "inat-cl", type: "circle", source: "inat-pts", maxzoom: INAT_Z, filter: CL, paint: {
+      "circle-color": "#ef6c00", "circle-opacity": 0.85, "circle-stroke-color": "#ffffff", "circle-stroke-width": 2,
+      "circle-radius": ["step", ["get", "point_count"], 12, 10, 15, 50, 19, 200, 24] } });
+    map.addLayer({ id: "inat-cl-n", type: "symbol", source: "inat-pts", maxzoom: INAT_Z, filter: CL,
+      layout: { "text-field": ["get", "point_count_abbreviated"], "text-font": ["Noto Sans Bold"], "text-size": 12,
+        "text-allow-overlap": true }, paint: { "text-color": "#ffffff" } });
+    map.addLayer({ id: "inat-pt", type: "circle", source: "inat-pts", maxzoom: INAT_Z, filter: ["!", CL], paint: {
+      "circle-color": "#ef6c00", "circle-radius": 6, "circle-stroke-color": "#ffffff", "circle-stroke-width": 1.5 } });
+    let ptsOf;
+    const refreshPts = () => {
+      if (ptsOf === current) return;
+      ptsOf = current;
+      const list = (current && inatTodo && inatTodo.points[current]) || [];
+      map.getSource("inat-pts").setData(fc(list.map(c => pt(c, {}))));
+    };
+    map.on("click", "inat-cl", async e => {
+      closeCard();
+      const f = e.features[0];
+      const z = await map.getSource("inat-pts").getClusterExpansionZoom(f.properties.cluster_id);
+      map.easeTo({ center: f.geometry.coordinates, zoom: Math.min(z, INAT_PT_Z) });
+    });
+    map.on("click", "inat-pt", e => { closeCard(); map.easeTo({ center: e.features[0].geometry.coordinates, zoom: INAT_PT_Z }); });
+    for (const l of ["inat-cl", "inat-pt"]) {
+      map.on("mouseenter", l, () => map.getCanvas().style.cursor = "pointer");
+      map.on("mouseleave", l, () => map.getCanvas().style.cursor = "");
+    }
     map.addLayer({ id: "inat-links", type: "line", source: "inat-links",
       paint: { "line-color": "#ef6c00", "line-width": 1.5, "line-dasharray": [2, 2] } });
     map.addLayer({ id: "inat-trees", type: "circle", source: "inat-trees", paint: { "circle-radius": radius("cr", 4),
@@ -4880,6 +4919,7 @@ map.on("load", async () => {
       "circle-pitch-alignment": "map" } });
     map.addLayer({ id: "inat-obs", type: "circle", source: "inat-obs", paint: { "circle-radius": 7,
       "circle-color": ["case", ["get", "near"], "#ef6c00", "#c62828"], "circle-stroke-color": "#ffffff", "circle-stroke-width": 1.5 } });
+    for (const l of ["inat-pt", "inat-cl", "inat-cl-n"]) map.moveLayer(l);   // i cerchi sopra gli alberi della specie
     const box = document.getElementById("inat-box"), el = document.getElementById("inat");
     let obs = [], spTrees = [], treesOf = null, state = "", total = 0, lastKey = "", seq = 0, timer, popup = null;
     // alberi della specie della regione caricata: si ricalcolano quando cambiano i dati (ALL)
@@ -4901,6 +4941,7 @@ map.on("load", async () => {
     const load = async () => {
       const changed = refreshTrees(), z = map.getZoom();
       map.setLayoutProperty("inat-veil", "visibility", current ? "visible" : "none");
+      refreshPts();
       const open = current && boundaries ? boundaries.features.find(f => f.properties.key === current) : null;
       if (!current || z < INAT_Z) {
         obs = []; lastKey = ""; seq++;
@@ -4975,7 +5016,9 @@ map.on("load", async () => {
       const item = o => `<li><a href="#" data-obs="${o.id}">${o.id}</a> <span class="note">${esc(o.cand.length
         ? L.inat.cand(o.cand.length, Math.round(o.cand[0].d)) : L.inat.noCandShort)}</span></li>`;
       const near = obs.filter(o => o.cand.length), far = obs.filter(o => !o.cand.length);
-      const msg = state ? (state === "zoomIn" ? L.inat.zoomIn(INAT_Z) : L.inat[state]) : !obs.length ? L.inat.none : "";
+      const ptsHere = !!(current && inatTodo && (inatTodo.points[current] || []).length);
+      const msg = state ? (state === "zoomIn" ? L.inat.zoomIn(INAT_Z) + (ptsHere ? " " + L.inat.clusterHint : "") : L.inat[state])
+        : !obs.length ? L.inat.none : "";
       // senza regione: le regioni con più osservazioni da collegare (data/inat_todo.json), un clic la apre
       const top = state === "noRegion" && inatTodo ? Object.entries(inatTodo.regions).filter(([s, n]) => idx[s] && n > 0)
         .sort((a, b) => b[1] - a[1]).slice(0, INAT_TOP) : [];

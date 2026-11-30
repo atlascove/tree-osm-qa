@@ -6,7 +6,11 @@ riquadro della regione senza il campo «OpenStreetMap (OSM)», con la posizione 
 20 m (gli stessi filtri della mappa), e conta quante cadono dentro il suo confine (data/regions_boundaries.geojson);
 il totale nel mondo è una richiesta a parte. Scrive data/inat_todo.json:
 
-    {"updated": "AAAA-MM-GG", "species": {"<scheda>": {"taxon": 64350, "total": <nel mondo>, "regions": {"<slug>": n}}}}
+    {"updated": "AAAA-MM-GG", "species": {"<scheda>": {"taxon": 64350, "total": <nel mondo>, "regions": {"<slug>": n},
+                                                       "points": {"<slug>": [[lon, lat], …]}}}}
+
+"points": la posizione di ogni osservazione da collegare della regione; la mappa le raggruppa in cerchi con il numero
+sotto lo zoom delle osservazioni dal vivo.
 
 Si lancia a mano, quando serve (Action «Update iNaturalist counts», o in locale):
 
@@ -70,11 +74,21 @@ def regions():
 FILTERS = {"without_field": FIELD, "geoprivacy": "open", "taxon_geoprivacy": "open", "acc_below": ACC + 1}
 
 
+RETRY_WAIT = (15, 60, 180)   # s di attesa prima di ogni nuovo tentativo, se iNaturalist non risponde o chiude la connessione
+
+
 def get(params):
-    r = requests.get(API, headers=HEADERS, timeout=120, params={"fields": "(id:!t,location:!t)", **FILTERS, **params})
-    time.sleep(PAUSE)
-    r.raise_for_status()
-    return r.json()
+    for wait in (*RETRY_WAIT, None):
+        try:
+            r = requests.get(API, headers=HEADERS, timeout=120, params={"fields": "(id:!t,location:!t)", **FILTERS, **params})
+            time.sleep(PAUSE)
+            r.raise_for_status()
+            return r.json()
+        except requests.RequestException as e:
+            if wait is None:
+                raise
+            print(f"\n  iNaturalist non risponde ({str(e)[:80]}): nuovo tentativo tra {wait} s", flush=True)
+            time.sleep(wait)
 
 
 def observations(taxon, box):
@@ -99,21 +113,35 @@ def main():
     out = {"updated": datetime.date.today().isoformat(), "species": {}}
     for page, taxon in INAT_SPECIES.items():
         print(f"{page} (taxon {taxon})")
-        counts = {}
+        counts, points = {}, {}
         try:
             total = get({"taxon_id": taxon, "per_page": 0}).get("total_results", 0)
             for k, (slug, box, g) in enumerate(regs, 1):
-                c = sum(1 for x, y in observations(taxon, box) if in_geometry(x, y, g))
-                if c:
-                    counts[slug] = c
+                inside = [(x, y) for x, y in observations(taxon, box) if in_geometry(x, y, g)]
+                if inside:
+                    counts[slug] = len(inside)
+                    # 5 decimali: circa un metro, basta per i cerchi della mappa
+                    points[slug] = sorted([round(x, 5), round(y, 5)] for x, y in inside)
                 print(f"\r  {k}/{len(regs)} regioni, {sum(counts.values())} osservazioni", end="", flush=True)
         except requests.RequestException as e:
             sys.exit(f"\niNaturalist non risponde ({e}): data/inat_todo.json non cambia")
         print()
         out["species"][page] = {"taxon": taxon, "total": total,
-                                "regions": dict(sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])))}
+                                "regions": dict(sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))),
+                                "points": dict(sorted(points.items()))}
         print(f"  {sum(counts.values())} nelle regioni ({len(counts)} regioni), {total} nel mondo")
-    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    # una riga per specie e per regione: con un punto per riga il file sarebbe lunghissimo
+    lines = ["{", f' "updated": "{out["updated"]}",', ' "species": {']
+    for i, (page, s) in enumerate(out["species"].items()):
+        head = {k: v for k, v in s.items() if k != "points"}
+        lines.append(f' "{page}": {json.dumps(head, ensure_ascii=False)[:-1]}, "points": {{')
+        pts = list(s["points"].items())
+        lines += [f'  "{slug}": {json.dumps(p, separators=(",", ":"))}' + ("," if j < len(pts) - 1 else "")
+                  for j, (slug, p) in enumerate(pts)]
+        lines.append(" }}" + ("," if i < len(out["species"]) - 1 else ""))
+    lines += [" }", "}"]
+    OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    json.loads(OUT.read_text(encoding="utf-8"))   # il file scritto a mano dev'essere JSON valido
     print(f"scritto {OUT.relative_to(HERE.parent)}")
 
 
