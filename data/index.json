@@ -235,13 +235,13 @@
    "updated": "2026-11-27T00:37:10Z"
   },
   "cechia": {
-   "count": 142322,
-   "errors": 905,
+   "count": 142993,
+   "errors": 914,
    "name": "Cechia",
-   "osm_base": "2026-11-26T23:32:19Z",
-   "sha1": "5d50c3bd2247c184b585949aed42bb6a9619161e",
-   "tried": "2026-11-26",
-   "updated": "2026-11-26T23:34:56Z"
+   "osm_base": "2026-11-30T19:03:21Z",
+   "sha1": "815542e4c50e00ec8f6d57ac3cc7e755739fff07",
+   "tried": "2026-11-30",
+   "updated": "2026-11-30T19:08:00Z"
   },
   "centro-valle-della-loira": {
    "count": 190742,
@@ -262,13 +262,13 @@
    "updated": "2026-11-27T00:37:16Z"
   },
   "cile": {
-   "count": 232061,
-   "errors": 4711,
+   "count": 232145,
+   "errors": 4365,
    "name": "Cile",
-   "osm_base": "2026-11-29T21:45:51Z",
-   "sha1": "c1f08150ecdc1863916daa1eaaf5fce6d9a5482a",
-   "tried": "2026-11-29",
-   "updated": "2026-11-29T21:49:11Z"
+   "osm_base": "2026-11-30T19:14:31Z",
+   "sha1": "dc8ff3220acc0ea540ce5a57cf5e1c384b52330a",
+   "tried": "2026-11-30",
+   "updated": "2026-11-30T19:17:37Z"
   },
   "comunita-di-madrid": {
    "count": 149040,
@@ -445,10 +445,10 @@
    "count": 4821,
    "errors": 2,
    "name": "Islanda",
-   "osm_base": "2026-11-26T23:41:34Z",
-   "sha1": "9525c8b00e01f929af72361fe83b22bc56328d81",
-   "tried": "2026-11-26",
-   "updated": "2026-11-26T19:03:01Z"
+   "osm_base": "2026-11-30T19:07:29Z",
+   "sha1": "23588906a374334bf4f694bb7e2df8729a794100",
+   "tried": "2026-11-30",
+   "updated": "2026-11-30T19:08:15Z"
   },
   "isole-baleari": {
    "count": 9363,
@@ -1066,9 +1066,9 @@
    "count": 203,
    "errors": 1,
    "name": "Terre australi e antartiche francesi",
-   "osm_base": "2026-11-26T23:41:34Z",
+   "osm_base": "2026-11-30T19:06:29Z",
    "sha1": "28bbe416f344c6df3d97d9f1db984a120712e7a8",
-   "tried": "2026-11-26",
+   "tried": "2026-11-30",
    "updated": "2026-11-23T20:15:56Z"
   },
   "ticino": {
