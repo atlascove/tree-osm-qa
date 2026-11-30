@@ -5,8 +5,8 @@ on:
   workflow_dispatch:
     inputs:
       species:
-        description: "Species pages (e.g. magnolia-grandiflora), separated by spaces or commas; empty = all"
-        required: false
+        description: "Species pages (e.g. magnolia-grandiflora), separated by spaces or commas; a few at a time (hundreds of requests per species)"
+        required: true
         default: ""
       regions:
         description: "Regions or groups (e.g. piemonte, italia), separated by spaces or commas; empty = all"
@@ -35,5 +35,5 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add data/inat_todo.json
+          git add data/inat
           git diff --cached --quiet || (git commit -m "Update iNaturalist counts" && git pull --rebase && git push)

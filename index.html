@@ -456,8 +456,33 @@ if (WORLD) document.body.classList.add("world");
 // ---- Osservazioni di iNaturalist da collegare: ?inat=<nome della scheda della specie> (link dalla scheda in species/)
 // apre il tool QA con sopra le osservazioni di quella specie senza il campo «OpenStreetMap (OSM)» (vedi renderInat).
 // Solo le specie di INAT_TAXA: name = species, genus, taxon = numero del taxon su iNaturalist.
-const INAT_TAXA = { "ginkgo-biloba": { name: "Ginkgo biloba", genus: "Ginkgo", taxon: 64350 },
-  "magnolia-grandiflora": { name: "Magnolia grandiflora", genus: "Magnolia", taxon: 83074 } };
+// È l'unico elenco: scripts/fetch_inat_todo.py lo legge da qui (JSON valido, tra «= {» e la riga «};»), e le schede
+// hanno la sezione «Su iNaturalist» se c'è data/inat/<scheda>.json. Per ora: le specie presenti a Vercelli.
+const INAT_TAXA = {
+  "ginkgo-biloba": { "name": "Ginkgo biloba", "genus": "Ginkgo", "taxon": 64350 },
+  "magnolia-grandiflora": { "name": "Magnolia grandiflora", "genus": "Magnolia", "taxon": 83074 },
+  "aesculus-hippocastanum": { "name": "Aesculus hippocastanum", "genus": "Aesculus", "taxon": 84298 },
+  "liquidambar-styraciflua": { "name": "Liquidambar styraciflua", "genus": "Liquidambar", "taxon": 49658 },
+  "crataegus-laevigata": { "name": "Crataegus laevigata", "genus": "Crataegus", "taxon": 54428 },
+  "acer-pseudoplatanus": { "name": "Acer pseudoplatanus", "genus": "Acer", "taxon": 119791 },
+  "koelreuteria-paniculata": { "name": "Koelreuteria paniculata", "genus": "Koelreuteria", "taxon": 58320 },
+  "platanus-x-hispanica": { "name": "Platanus × hispanica", "genus": "Platanus", "taxon": 552449 },
+  "betula-pendula": { "name": "Betula pendula", "genus": "Betula", "taxon": 83992 },
+  "cercis-siliquastrum": { "name": "Cercis siliquastrum", "genus": "Cercis", "taxon": 153440 },
+  "celtis-australis": { "name": "Celtis australis", "genus": "Celtis", "taxon": 76202 },
+  "liriodendron-tulipifera": { "name": "Liriodendron tulipifera", "genus": "Liriodendron", "taxon": 53582 },
+  "catalpa-bignonioides": { "name": "Catalpa bignonioides", "genus": "Catalpa", "taxon": 50859 },
+  "quercus-rubra": { "name": "Quercus rubra", "genus": "Quercus", "taxon": 49005 },
+  "acer-platanoides": { "name": "Acer platanoides", "genus": "Acer", "taxon": 54763 },
+  "juglans-regia": { "name": "Juglans regia", "genus": "Juglans", "taxon": 63935 },
+  "salix-babylonica": { "name": "Salix babylonica", "genus": "Salix", "taxon": 58316 },
+  "fraxinus-excelsior": { "name": "Fraxinus excelsior", "genus": "Fraxinus", "taxon": 125440 },
+  "prunus-avium": { "name": "Prunus avium", "genus": "Prunus", "taxon": 61964 },
+  "cedrus-atlantica": { "name": "Cedrus atlantica", "genus": "Cedrus", "taxon": 136234 },
+  "cupressus-sempervirens": { "name": "Cupressus sempervirens", "genus": "Cupressus", "taxon": 64261 },
+  "acer-negundo": { "name": "Acer negundo", "genus": "Acer", "taxon": 47726 },
+  "populus-nigra": { "name": "Populus nigra", "genus": "Populus", "taxon": 47565 }
+};
 const INAT_PAGE = new URLSearchParams(location.search).get("inat");
 const INAT_SP = (!WORLD && INAT_TAXA[INAT_PAGE]) || null;
 const INAT_FIELD = "OpenStreetMap (OSM)";
@@ -2454,12 +2479,11 @@ async function getGz(u) {   // file .geojson.gz: se il server non lo ha già dec
   return addCrown(addScale(JSON.parse(new TextDecoder().decode(buf))));
 }
 const indexP = getJSON(BASE + (WORLD ? "data/world/index.json" : "data/index.json"));
-// osservazioni di iNaturalist da collegare, contate per regione (data/inat_todo.json, scripts/fetch_inat_todo.py,
-// lanciato a mano): { updated, regions: { slug: n }, points: { slug: [[lon, lat]] } } della specie di INAT_SP
+// osservazioni di iNaturalist da collegare, contate per regione (data/inat/<scheda>.json, scripts/fetch_inat_todo.py,
+// lanciato a mano): { updated, regions: { slug: n }, points: { slug: [[lon, lat]] }, dates } della specie di INAT_SP
 // (points: la posizione di ogni osservazione da collegare), o null se il file manca
-const inatTodoP = !INAT_SP ? Promise.resolve(null) : getJSON("data/inat_todo.json")
-  .then(d => d.species && d.species[INAT_PAGE] ? { updated: d.species[INAT_PAGE].updated || d.updated,regions: d.species[INAT_PAGE].regions || {},
-    points: d.species[INAT_PAGE].points || {} } : null, () => null);
+const inatTodoP = !INAT_SP ? Promise.resolve(null) : getJSON(`data/inat/${encodeURIComponent(INAT_PAGE)}.json`)
+  .then(d => ({ updated: d.updated, regions: d.regions || {}, points: d.points || {}, dates: d.dates || {} }), () => null);
 indexP.catch(() => {});
 const regionsP = WORLD ? Promise.resolve([]) : getJSON("scripts/regions.json");   // nome e gruppo (es. "Italia") di ogni regione
 regionsP.catch(() => {});
@@ -4963,6 +4987,7 @@ map.on("load", async () => {
     for (const l of ["inat-pt", "inat-cl", "inat-cl-n"]) map.moveLayer(l);   // i cerchi sopra gli alberi della specie
     const box = document.getElementById("inat-box"), el = document.getElementById("inat");
     let obs = [], spTrees = [], refOf = new Map(), treesOf = null, state = "", total = 0, lastKey = "", seq = 0, timer, popup = null;
+    const inatCache = [];   // viste già scaricate: { region, box [o, s, e, n], full, obs }
     // alberi della specie della regione caricata: si ricalcolano quando cambiano i dati (ALL)
     const refreshTrees = () => {
       if (treesOf === ALL) return false;
@@ -5000,6 +5025,14 @@ map.on("load", async () => {
       if (key === lastKey) { if (changed) classify(); return; }
       lastKey = key;
       const my = ++seq;
+      // Meno richieste a iNaturalist: (1) se i conteggi della regione non hanno nessuna osservazione nella vista, niente
+      // richiesta (quelle arrivate dopo i conteggi si vedono al prossimo aggiornamento); (2) una vista già chiesta dentro
+      // una più grande già scaricata si ritaglia da quella, senza richiesta.
+      const counted = inatTodo && inatTodo.dates[current], inView = c => b.contains(c);
+      if (counted && !(inatTodo.points[current] || []).some(inView)) { obs = []; total = 0; state = ""; classify(); return; }
+      const vb = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()];
+      const hit = inatCache.find(x => x.region === current && x.full && x.box[0] <= vb[0] && x.box[1] <= vb[1] && x.box[2] >= vb[2] && x.box[3] >= vb[3]);
+      if (hit) { obs = hit.obs.filter(o => inView(o.c)).map(o => ({ ...o })); total = obs.length; state = ""; classify(); return; }
       state = "loading"; renderInat();
       const q = new URLSearchParams({ taxon_id: sp.taxon, without_field: INAT_FIELD, geoprivacy: "open", taxon_geoprivacy: "open",
         acc_below: INAT_ACC + 1, swlat: b.getSouth(), swlng: b.getWest(), nelat: b.getNorth(), nelng: b.getEast(),
@@ -5015,10 +5048,14 @@ map.on("load", async () => {
         return { id: o.id, c: [lon, lat], acc: o.positional_accuracy, date: o.observed_on || "", user: o.user?.login || "",
           photo: o.photos?.[0]?.url || "" };
       }).filter(o => !open || inGeometry(o.c, open.geometry));   // fuori dalla regione non ci sono alberi da confrontare
+      // in memoria per i ritagli (full: la risposta le contiene tutte, non solo le prime INAT_MAX); al massimo 20 viste
+      inatCache.unshift({ region: current, box: vb, full: total <= INAT_MAX, obs: obs.map(o => ({ ...o })) });
+      inatCache.length = Math.min(inatCache.length, 20);
       state = "";
       classify();
     };
-    const schedule = () => { clearTimeout(timer); timer = setTimeout(load, 500); };
+    // un secondo dopo che la mappa si ferma: spostandosi a piccoli passi si fa una richiesta sola
+    const schedule = () => { clearTimeout(timer); timer = setTimeout(load, 1000); };
     map.on("moveend", schedule);
     map.on("idle", () => { if (treesOf !== ALL) schedule(); });   // regione caricata, cambiata o tolta
     const obsLink = id => `https://www.inaturalist.org/observations/${id}`;

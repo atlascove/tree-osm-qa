@@ -50,6 +50,10 @@
   .kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
   .kpi b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
   .kpi span{font-size:13px;color:var(--muted)}
+  .kpi b small{font-size:14px;font-weight:400;color:var(--muted)}
+  /* «Su iNaturalist»: il link alla mappa delle osservazioni da collegare */
+  .inat-btn{display:inline-block;margin-top:10px;padding:6px 12px;border-radius:6px;background:var(--green);color:#fff;text-decoration:none;font-size:14px}
+  .inat-btn:hover{filter:brightness(1.1)}
   .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
   .rec h3{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
@@ -226,6 +230,10 @@ const I18N = {
     typStCrown: "Senza la mediana di chioma/circonferenza, la chioma è quella tipica del modello.",
     typSch: "Disegno schematico: il tronco in scala, senza la chioma.",
     typRefs: house => house ? "Per la scala: una persona alta 1,75 m e una casa di due piani alta 7 m." : "Per la scala: una persona alta 1,75 m.",
+    inatTitle: "Su iNaturalist",
+    inatLead: (sp, field) => `Osservazioni di <i>${sp}</i> su iNaturalist in tutto il mondo, con la posizione pubblica e un'accuratezza nota fino a 20 m. Sono collegate a un albero quando il campo «${field}» contiene il link del nodo.`,
+    inatAll: "osservazioni con posizione precisa", inatLinked: "collegate a un albero OSM", inatTodo: "da collegare",
+    inatMap: "Apri la mappa delle osservazioni da collegare", inatWhen: d => `Conteggi del ${d}.`,
     mapTitle: "Dove è mappata", mapLead: "La specie nelle regioni di DendrOSM. Le regioni grigie sono coperte dal sito ma senza alberi di questa specie; fuori dalle regioni colorate il sito non ha dati, tranne i monumentali.",
     mShare: "Quota", mCount: "Numero", mDens: "Per km²", gReg: "Regioni", gNat: "Nazioni",
     heat: "Densità degli alberi", monL: "Monumentali",
@@ -296,6 +304,10 @@ const I18N = {
     typStCrown: "Without the median crown/circumference, the crown is the typical one of the model.",
     typSch: "Schematic drawing: the trunk to scale, without the crown.",
     typRefs: house => house ? "For scale: a person 1.75 m tall and a two-storey house 7 m tall." : "For scale: a person 1.75 m tall.",
+    inatTitle: "On iNaturalist",
+    inatLead: (sp, field) => `Observations of <i>${sp}</i> on iNaturalist worldwide, with a public location and a known accuracy of up to 20 m. They are linked to a tree when the field “${field}” contains the link of the node.`,
+    inatAll: "observations with a precise location", inatLinked: "linked to an OSM tree", inatTodo: "to link",
+    inatMap: "Open the map of the observations to link", inatWhen: d => `Counted on ${d}.`,
     mapTitle: "Where it is mapped", mapLead: "The species in the DendrOSM regions. Grey regions are covered by the site but have no trees of this species; outside the coloured regions the site has no data, except for monumental trees.",
     mShare: "Share", mCount: "Count", mDens: "Per km²", gReg: "Regions", gNat: "Countries",
     heat: "Tree density", monL: "Monumental trees",
@@ -843,6 +855,30 @@ function sexes() {
 }
 
 // ---------- pagina ----------
+// ---------- su iNaturalist (solo le schede con data/inat/<scheda>.json) ----------
+// Quante osservazioni della specie su iNaturalist hanno la posizione pubblica e un'accuratezza nota fino a 20 m (le stesse
+// della mappa index.html?inat=<scheda>) e quante di queste hanno il campo «OpenStreetMap (OSM)». I numeri vengono dai
+// conteggi (data/inat/<scheda>.json, scripts/fetch_inat_todo.py), non dall'API dal vivo, per non pesare su iNaturalist;
+// senza il file la sezione non c'è. Una lettura per pagina: al cambio di lingua si riusano i numeri. Poi il link alla mappa.
+const INAT_FIELD = "OpenStreetMap (OSM)";
+let inatP = null;
+function inatSection() { return `<div id="inat-sec"></div>`; }
+function fillInat() {
+  inatP = inatP || fetch(`../data/inat/${encodeURIComponent(D.slug)}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
+  inatP.then(d => {
+    const box = document.getElementById("inat-sec");
+    if (!box || !d || d.all == null || d.linked == null) return;
+    const kpi = (l, html) => `<div class="kpi"><b>${html}</b><span>${l}</span></div>`;
+    const all = d.all, linked = d.linked, pct = all ? 100 * linked / all : 0;
+    const p = pct > 0 && pct < 0.1 ? `<${fmt(0.1, 1)}%` : fmt(pct, pct < 10 ? 1 : 0) + "%";
+    const when = new Date(d.updated + "T00:00:00").toLocaleDateString(LOC, { day: "numeric", month: "long", year: "numeric" });
+    box.outerHTML = `<section id="inat-sec"><h2>${T.inatTitle}</h2><p class="lead">${T.inatLead(esc(D.name), esc(INAT_FIELD))}</p>
+      <div class="kpis" style="margin-top:0">${kpi(T.inatAll, fmt(all))}${kpi(T.inatLinked, `${fmt(linked)} <small>(${esc(p)})</small>`)}${kpi(T.inatTodo, fmt(all - linked))}</div>
+      <p class="lead">${esc(T.inatWhen(when))}</p>
+      <a class="inat-btn" href="../index.html?inat=${encodeURIComponent(D.slug)}">${T.inatMap}</a></section>`;
+  });
+}
+
 function render() {
   T = I18N[LANG]; LOC = LANG === "it" ? "it-IT" : "en-GB";
   document.documentElement.lang = LANG;
@@ -851,9 +887,9 @@ function render() {
   if (FROM) { const b = document.querySelector("header.top .brand"); b.href = treeLink(FROM); b.title = T.back; }
   const view = map ? { c: map.getCenter(), z: map.getZoom() } : null;
   if (map) { map.remove(); map = null; BOUNDS = null; }
-  document.getElementById("main").innerHTML = hero() + looks() + sexes() + records() + sizes() + elevation() + mapSection();
+  document.getElementById("main").innerHTML = hero() + looks() + sexes() + records() + sizes() + elevation() + mapSection() + inatSection();
   document.getElementById("foot").innerHTML = T.foot(new Date(D.updated).toLocaleDateString(LOC, { day: "numeric", month: "long", year: "numeric" }));
-  initMap(); bindMap(); bindLooks(); bindEvents(); fillCredit(); typUpgrade();
+  initMap(); bindMap(); bindLooks(); bindEvents(); fillCredit(); typUpgrade(); fillInat();
   if (view) map.once("load", () => map.jumpTo({ center: view.c, zoom: view.z }));
 }
 document.getElementById("lang").addEventListener("click", () => {

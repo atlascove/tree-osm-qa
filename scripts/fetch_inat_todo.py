@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
 """Osservazioni di iNaturalist da collegare, contate per regione (mappa index.html?inat=<specie>).
 
-Per ogni specie di INAT_SPECIES e per ogni regione con dati scarica dall'API di iNaturalist le osservazioni nel
-riquadro della regione senza il campo «OpenStreetMap (OSM)», con la posizione pubblica e un'accuratezza nota fino a
-20 m (gli stessi filtri della mappa), e conta quante cadono dentro il suo confine (data/regions_boundaries.geojson);
-il totale nel mondo è una richiesta a parte. Scrive data/inat_todo.json:
+Per ogni specie di INAT_TAXA (in index.html, l'unico elenco) e per ogni regione con dati scarica dall'API di iNaturalist
+le osservazioni nel riquadro della regione senza il campo «OpenStreetMap (OSM)», con la posizione pubblica e
+un'accuratezza nota fino a 20 m (gli stessi filtri della mappa), e conta quante cadono dentro il suo confine
+(data/regions_boundaries.geojson); i totali nel mondo sono tre richieste a parte. Scrive un file per specie,
+data/inat/<scheda>.json (la mappa e la scheda leggono solo quello della loro specie):
 
-    {"updated": "AAAA-MM-GG", "species": {"<scheda>": {"taxon": 64350, "total": <nel mondo>, "updated": "AAAA-MM-GG",
-                                                       "regions": {"<slug>": n}, "dates": {"<slug>": "AAAA-MM-GG"},
-                                                       "points": {"<slug>": [[lon, lat], …]}}}}
+    {"taxon": 64350, "all": <nel mondo, con accuratezza ≤ 20 m>, "linked": <di queste, con il campo>,
+     "total": <da collegare nel mondo>, "updated": "AAAA-MM-GG",
+     "regions": {"<slug>": n}, "dates": {"<slug>": "AAAA-MM-GG"}, "points": {"<slug>": [[lon, lat], …]}}
 
-"points": la posizione di ogni osservazione da collegare della regione; la mappa le raggruppa in cerchi con il numero
-sotto lo zoom delle osservazioni dal vivo. "dates": il giorno in cui è stata contata ogni regione (anche quelle con 0);
-"updated" della specie è il più vecchio, ed è quello che mostra la mappa; "updated" in cima è il più vecchio di tutte.
+"all" e "linked" sono i numeri della sezione «Su iNaturalist» delle schede (così le schede non chiedono niente
+all'API). "points": la posizione di ogni osservazione da collegare della regione; la mappa le raggruppa in cerchi con
+il numero sotto lo zoom delle osservazioni dal vivo, e da quello zoom non chiede niente dove non ce ne sono. "dates":
+il giorno in cui è stata contata ogni regione (anche quelle con 0); "updated" è il più vecchio, quello che mostra la mappa.
 
 Si lancia a mano, quando serve (Action «Update iNaturalist counts», o in locale). Si possono scegliere le specie e le
 regioni (slug o gruppi di scripts/regions.json, es. "italia"; default tutte): le altre restano come erano nel file.
@@ -21,7 +23,8 @@ regioni (slug o gruppi di scripts/regions.json, es. "italia"; default tutte): le
     python.exe -I scripts\\fetch_inat_todo.py --species magnolia-grandiflora piemonte
     python.exe -I scripts\\fetch_inat_todo.py --species ginkgo-biloba,magnolia-grandiflora --regions italia austria
 
-Le specie sono le stesse di INAT_TAXA in index.html e di INAT_PAGES in scripts/species_template.html.
+Ogni richiesta aspetta PAUSE s dopo la precedente: per una specie comune su tutte le regioni sono centinaia di richieste,
+quindi conviene lanciarlo per poche specie alla volta.
 """
 import datetime
 import json
@@ -34,12 +37,21 @@ import requests
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "data"
-OUT = DATA / "inat_todo.json"
+OUT = DATA / "inat"          # un file per specie: <scheda>.json
+OLD = DATA / "inat_todo.json"   # formato vecchio (tutte le specie in un file): si legge solo per non perdere i conteggi
 BOUNDARIES = DATA / "regions_boundaries.geojson"
 INDEX = DATA / "index.json"
 HEADERS = {"User-Agent": "tree-osm-qa/1.0 (https://github.com/ivanbranco/tree-osm-qa)"}
 API = "https://api.inaturalist.org/v2/observations"
-INAT_SPECIES = {"ginkgo-biloba": 64350, "magnolia-grandiflora": 83074}   # scheda della specie -> numero del taxon su iNaturalist
+
+
+def inat_species():
+    """{scheda: numero del taxon} da INAT_TAXA in index.html (JSON tra «const INAT_TAXA = {» e la riga «};»)."""
+    m = re.search(r"^const INAT_TAXA = (\{.*?^\});", (HERE.parent / "index.html").read_text(encoding="utf-8"), re.S | re.M)
+    return {k: v["taxon"] for k, v in json.loads(m.group(1)).items()}
+
+
+INAT_SPECIES = inat_species()   # scheda della specie -> numero del taxon su iNaturalist
 FIELD = "OpenStreetMap (OSM)"
 ACC = 20            # m: accuratezza massima, come INAT_ACC in index.html
 PER_PAGE = 200      # il massimo dell'API
@@ -83,10 +95,12 @@ FILTERS = {"without_field": FIELD, "geoprivacy": "open", "taxon_geoprivacy": "op
 RETRY_WAIT = (15, 60, 180)   # s di attesa prima di ogni nuovo tentativo, se iNaturalist non risponde o chiude la connessione
 
 
-def get(params):
+def get(params, base=True):
+    """Una richiesta all'API; base: con i filtri della mappa (FILTERS)."""
     for wait in (*RETRY_WAIT, None):
         try:
-            r = requests.get(API, headers=HEADERS, timeout=120, params={"fields": "(id:!t,location:!t)", **FILTERS, **params})
+            r = requests.get(API, headers=HEADERS, timeout=120,
+                             params={"fields": "(id:!t,location:!t)", **(FILTERS if base else {}), **params})
             time.sleep(PAUSE)
             r.raise_for_status()
             return r.json()
@@ -142,27 +156,57 @@ def args(argv):
     return species or list(INAT_SPECIES), names
 
 
+def previous(page):
+    """Conteggi già fatti della specie: data/inat/<scheda>.json, o quelli del file vecchio data/inat_todo.json."""
+    f = OUT / f"{page}.json"
+    if f.exists():
+        return json.loads(f.read_text(encoding="utf-8"))
+    if OLD.exists():
+        old = json.loads(OLD.read_text(encoding="utf-8"))
+        prev = dict(old.get("species", {}).get(page) or {})
+        if prev and not prev.get("dates"):
+            prev["dates"] = {s: prev.get("updated") or old.get("updated", "") for s in {*prev.get("regions", {}), *prev.get("points", {})}}
+        return prev
+    return {}
+
+
+def write(page, s):
+    # una riga per regione: con un punto per riga il file sarebbe lunghissimo
+    head = {k: v for k, v in s.items() if k != "points"}
+    pts = list(s.get("points", {}).items())
+    lines = [json.dumps(head, ensure_ascii=False)[:-1] + ', "points": {']
+    lines += [f' "{slug}": {json.dumps(p, separators=(",", ":"))}' + ("," if j < len(pts) - 1 else "")
+              for j, (slug, p) in enumerate(pts)]
+    lines.append("}}")
+    OUT.mkdir(exist_ok=True)
+    f = OUT / f"{page}.json"
+    f.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    json.loads(f.read_text(encoding="utf-8"))   # il file scritto a mano dev'essere JSON valido
+    print(f"scritto {f.relative_to(HERE.parent)}")
+
+
 def main(argv):
     species, names = args(argv)
     regs = pick_regions(regions(), names)
     today = datetime.date.today().isoformat()
-    old = json.loads(OUT.read_text(encoding="utf-8")).get("species", {}) if OUT.exists() else {}
-    old_date = json.loads(OUT.read_text(encoding="utf-8")).get("updated", "") if OUT.exists() else ""
-    out = {"species": {}}
     for page, taxon in INAT_SPECIES.items():
-        prev = old.get(page) or {}
+        prev = previous(page)
         if prev.get("taxon") != taxon:
             prev = {}
         if page not in species:
-            if prev:
-                out["species"][page] = prev
+            if prev and not (OUT / f"{page}.json").exists():
+                write(page, prev)   # dal file vecchio a quello nuovo, senza richieste
             continue
         print(f"{page} (taxon {taxon}), {len(regs)} regioni")
         # si parte da quello che c'era: le regioni non scelte restano come sono
         counts, points = dict(prev.get("regions", {})), dict(prev.get("points", {}))
-        dates = dict(prev.get("dates") or {s: prev.get("updated") or old_date for s in {*counts, *points}})
+        dates = dict(prev.get("dates") or {})
         try:
             total = get({"taxon_id": taxon, "per_page": 0}).get("total_results", 0)
+            # numeri delle schede: tutte quelle con accuratezza ≤ 20 m, e di queste quelle con il campo (senza without_field)
+            some = {k: v for k, v in FILTERS.items() if k != "without_field"}
+            n_all = get({"taxon_id": taxon, "per_page": 0, **some}, base=False).get("total_results", 0)
+            n_linked = get({"taxon_id": taxon, "per_page": 0, **some, f"field:{FIELD}": ""}, base=False).get("total_results", 0)
             for k, (slug, box, g) in enumerate(regs, 1):
                 inside = [(x, y) for x, y in observations(taxon, box) if in_geometry(x, y, g)]
                 counts.pop(slug, None)
@@ -175,28 +219,15 @@ def main(argv):
                 print(f"\r  {k}/{len(regs)} regioni, {sum(counts.get(s, 0) for s, _, _ in regs[:k])} osservazioni",
                       end="", flush=True)
         except requests.RequestException as e:
-            sys.exit(f"\niNaturalist non risponde ({e}): data/inat_todo.json non cambia")
+            sys.exit(f"\niNaturalist non risponde ({e}): data/inat/{page}.json non cambia")
         print()
         # "updated": il conteggio più vecchio tra le regioni contate (quello che mostra la mappa)
-        out["species"][page] = {"taxon": taxon, "total": total, "updated": min(dates.values()) if dates else today,
-                                "regions": dict(sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))),
-                                "dates": dict(sorted(dates.items())),
-                                "points": dict(sorted(points.items()))}
+        write(page, {"taxon": taxon, "all": n_all, "linked": n_linked, "total": total,
+                     "updated": min(dates.values()) if dates else today,
+                     "regions": dict(sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))),
+                     "dates": dict(sorted(dates.items())),
+                     "points": dict(sorted(points.items()))})
         print(f"  {sum(counts.values())} nelle regioni ({len(counts)} regioni), {total} nel mondo")
-    out["updated"] = min((s.get("updated") or old_date for s in out["species"].values()), default=today)
-    # una riga per specie e per regione: con un punto per riga il file sarebbe lunghissimo
-    lines = ["{", f' "updated": "{out["updated"]}",', ' "species": {']
-    for i, (page, s) in enumerate(out["species"].items()):
-        head = {k: v for k, v in s.items() if k != "points"}
-        lines.append(f' "{page}": {json.dumps(head, ensure_ascii=False)[:-1]}, "points": {{')
-        pts = list(s["points"].items())
-        lines += [f'  "{slug}": {json.dumps(p, separators=(",", ":"))}' + ("," if j < len(pts) - 1 else "")
-                  for j, (slug, p) in enumerate(pts)]
-        lines.append(" }}" + ("," if i < len(out["species"]) - 1 else ""))
-    lines += [" }", "}"]
-    OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    json.loads(OUT.read_text(encoding="utf-8"))   # il file scritto a mano dev'essere JSON valido
-    print(f"scritto {OUT.relative_to(HERE.parent)}")
 
 
 if __name__ == "__main__":

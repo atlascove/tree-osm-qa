@@ -231,7 +231,7 @@ const I18N = {
     inatTitle: "Su iNaturalist",
     inatLead: (sp, field) => `Osservazioni di <i>${sp}</i> su iNaturalist in tutto il mondo, con la posizione pubblica e un'accuratezza nota fino a 20 m. Sono collegate a un albero quando il campo «${field}» contiene il link del nodo.`,
     inatAll: "osservazioni con posizione precisa", inatLinked: "collegate a un albero OSM", inatTodo: "da collegare",
-    inatMap: "Apri la mappa delle osservazioni da collegare", inatErr: "iNaturalist non risponde: i numeri non sono disponibili.",
+    inatMap: "Apri la mappa delle osservazioni da collegare", inatWhen: d => `Conteggi del ${d}.`,
     mapTitle: "Dove è mappata", mapLead: "La specie nelle regioni di DendrOSM. Le regioni grigie sono coperte dal sito ma senza alberi di questa specie; fuori dalle regioni colorate il sito non ha dati, tranne i monumentali.",
     mShare: "Quota", mCount: "Numero", mDens: "Per km²", gReg: "Regioni", gNat: "Nazioni",
     heat: "Densità degli alberi", monL: "Monumentali",
@@ -305,7 +305,7 @@ const I18N = {
     inatTitle: "On iNaturalist",
     inatLead: (sp, field) => `Observations of <i>${sp}</i> on iNaturalist worldwide, with a public location and a known accuracy of up to 20 m. They are linked to a tree when the field “${field}” contains the link of the node.`,
     inatAll: "observations with a precise location", inatLinked: "linked to an OSM tree", inatTodo: "to link",
-    inatMap: "Open the map of the observations to link", inatErr: "iNaturalist does not respond: the numbers are not available.",
+    inatMap: "Open the map of the observations to link", inatWhen: d => `Counted on ${d}.`,
     mapTitle: "Where it is mapped", mapLead: "The species in the DendrOSM regions. Grey regions are covered by the site but have no trees of this species; outside the coloured regions the site has no data, except for monumental trees.",
     mShare: "Share", mCount: "Count", mDens: "Per km²", gReg: "Regions", gNat: "Countries",
     heat: "Tree density", monL: "Monumental trees",
@@ -337,9 +337,6 @@ const sig = v => v == null ? "–" : v >= 10 ? fmt(v) : v === 0 ? "0" : Number(v
 const regName =slug => slug && D.regions[slug] ? (LANG === "it" ? D.regions[slug].name : D.regions[slug].name_en) : null;
 const treeLink = t => t.r ? `../index.html#region=${t.r}&node=${t.id}` : `../monumental-trees/index.html#node=${t.id}`;
 const WIKI = "https://wiki.openstreetmap.org/wiki/Tag:natural%3Dtree/Tree_species_records";
-// schede con la sezione «Su iNaturalist» e la mappa delle osservazioni da collegare: le stesse chiavi di INAT_TAXA in
-// index.html, con il numero del taxon su iNaturalist
-const INAT_PAGES = { "ginkgo-biloba": 64350, "magnolia-grandiflora": 83074 };
 
 // ---------- intestazione e numeri ----------
 function hero() {
@@ -856,34 +853,28 @@ function sexes() {
 }
 
 // ---------- pagina ----------
-// ---------- su iNaturalist (solo le schede di INAT_PAGES) ----------
+// ---------- su iNaturalist (solo le schede con data/inat/<scheda>.json) ----------
 // Quante osservazioni della specie su iNaturalist hanno la posizione pubblica e un'accuratezza nota fino a 20 m (le stesse
-// della mappa index.html?inat=<scheda>) e quante di queste hanno il campo «OpenStreetMap (OSM)»: due richieste all'API
-// (per_page=0, solo il totale), una volta per pagina; al cambio di lingua si riusano i numeri. Poi il link alla mappa.
+// della mappa index.html?inat=<scheda>) e quante di queste hanno il campo «OpenStreetMap (OSM)». I numeri vengono dai
+// conteggi (data/inat/<scheda>.json, scripts/fetch_inat_todo.py), non dall'API dal vivo, per non pesare su iNaturalist;
+// senza il file la sezione non c'è. Una lettura per pagina: al cambio di lingua si riusano i numeri. Poi il link alla mappa.
 const INAT_FIELD = "OpenStreetMap (OSM)";
 let inatP = null;
-function inatSection() {
-  if (!INAT_PAGES[D.slug]) return "";
-  const kpi = (id, l) => `<div class="kpi"><b id="${id}">…</b><span>${l}</span></div>`;
-  return `<section><h2>${T.inatTitle}</h2><p class="lead">${T.inatLead(esc(D.name), esc(INAT_FIELD))}</p>
-    <div class="kpis" style="margin-top:0">${kpi("inat-all", T.inatAll)}${kpi("inat-linked", T.inatLinked)}${kpi("inat-todo", T.inatTodo)}</div>
-    <p id="inat-err" class="lead" hidden>${T.inatErr}</p>
-    <a class="inat-btn" href="../index.html?inat=${encodeURIComponent(D.slug)}">${T.inatMap}</a></section>`;
-}
+function inatSection() { return `<div id="inat-sec"></div>`; }
 function fillInat() {
-  const taxon = INAT_PAGES[D.slug];
-  if (!taxon) return;
-  const api = `https://api.inaturalist.org/v2/observations?per_page=0&taxon_id=${taxon}&geoprivacy=open&taxon_geoprivacy=open&acc_below=21`;
-  const total = q => fetch(api + q).then(r => r.ok ? r.json() : Promise.reject()).then(j => j.total_results);
-  inatP = inatP || Promise.all([total(""), total(`&field:${encodeURIComponent(INAT_FIELD)}=`)]);
-  inatP.then(([all, linked]) => {
-    const set = (id, html) => { const e = document.getElementById(id); if (e) e.innerHTML = html; };
-    const pct = all ? 100 * linked / all : 0;
+  inatP = inatP || fetch(`../data/inat/${encodeURIComponent(D.slug)}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
+  inatP.then(d => {
+    const box = document.getElementById("inat-sec");
+    if (!box || !d || d.all == null || d.linked == null) return;
+    const kpi = (l, html) => `<div class="kpi"><b>${html}</b><span>${l}</span></div>`;
+    const all = d.all, linked = d.linked, pct = all ? 100 * linked / all : 0;
     const p = pct > 0 && pct < 0.1 ? `<${fmt(0.1, 1)}%` : fmt(pct, pct < 10 ? 1 : 0) + "%";
-    set("inat-all", fmt(all));
-    set("inat-linked", `${fmt(linked)} <small>(${esc(p)})</small>`);
-    set("inat-todo", fmt(all - linked));
-  }, () => { inatP = null; const e = document.getElementById("inat-err"); if (e) e.hidden = false; });
+    const when = new Date(d.updated + "T00:00:00").toLocaleDateString(LOC, { day: "numeric", month: "long", year: "numeric" });
+    box.outerHTML = `<section id="inat-sec"><h2>${T.inatTitle}</h2><p class="lead">${T.inatLead(esc(D.name), esc(INAT_FIELD))}</p>
+      <div class="kpis" style="margin-top:0">${kpi(T.inatAll, fmt(all))}${kpi(T.inatLinked, `${fmt(linked)} <small>(${esc(p)})</small>`)}${kpi(T.inatTodo, fmt(all - linked))}</div>
+      <p class="lead">${esc(T.inatWhen(when))}</p>
+      <a class="inat-btn" href="../index.html?inat=${encodeURIComponent(D.slug)}">${T.inatMap}</a></section>`;
+  });
 }
 
 function render() {
