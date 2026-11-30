@@ -1111,10 +1111,10 @@
    "count": 173324,
    "errors": 7347,
    "name": "Vienna",
-   "osm_base": "2026-11-29T02:58:30Z",
-   "sha1": "c67d21fdf2604dab0c73e32b3ae936938cd71152",
-   "tried": "2026-11-29",
-   "updated": "2026-11-29T03:00:19Z"
+   "osm_base": "2026-11-30T01:10:27Z",
+   "sha1": "a2376cfbdbbf813d1a95af5729f00f3e74f56883",
+   "tried": "2026-11-30",
+   "updated": "2026-11-30T01:13:08Z"
   },
   "vorarlberg": {
    "count": 12309,
