@@ -11,6 +11,8 @@ from urllib.parse import quote, unquote, urlparse
 
 import requests
 
+from update_fotoshi_candidates import save_osm_references
+
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "data"
 OUT_DIR = DATA / "regions"
@@ -5710,6 +5712,7 @@ def update_region(region, regions_index):
     add_elevation(region, fc, path)   # quota degli alberi (spunta "Download elevations" dell'Action)
     raw = json.dumps(fc, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
     digest = hashlib.sha1(raw).hexdigest()
+    save_osm_references(slug, els)
     errors = sum(1 for f in fc["features"] if f["properties"]["issues"] != "|")  # alberi con almeno un errore
     min_path = OUT_DIR / f"{slug}.min.geojson.gz"
     # primati della regione, anche quando i dati non cambiano; «Più isolato» resta quello già nel file (si calcola in

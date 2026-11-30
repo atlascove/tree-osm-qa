@@ -209,6 +209,13 @@ jobs:
           OVERPASS_CH_KEY: ${{ (inputs.overpass == 'overpass.ch' || inputs.elevation) && secrets.OVERPASS_CH_KEY || '' }}
           ELEVATION: ${{ inputs.elevation && '1' || '0' }}
         run: python scripts/fetch_trees.py "${REGIONS:-$REGION}"
+      - name: Refresh Fotoshi tree candidates
+        if: ${{ success() && vars.FOTOSHI_DENDROSM_URL != '' }}
+        continue-on-error: true
+        run: python scripts/update_fotoshi_candidates.py
+        env:
+          FOTOSHI_DENDROSM_URL: ${{ vars.FOTOSHI_DENDROSM_URL }}
+          FOTOSHI_DENDROSM_TOKEN: ${{ secrets.FOTOSHI_DENDROSM_TOKEN }}
       # disegni dettagliati: alberi rimasti senza la variante della loro classe (si preparano in locale, npm run bake);
       # solo una riga nel riepilogo, e se fallisce l'aggiornamento non si ferma
       - name: Detailed drawings

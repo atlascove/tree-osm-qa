@@ -1,5 +1,6 @@
 """Mirror the private Fotoshi candidate snapshot into the public regional layer."""
 import gzip
+import hashlib
 import json
 import math
 import os
@@ -11,6 +12,41 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BYTES = 5 * 1024 * 1024
+PHOTO_KEYS = ("fotoshi:photo", "image:fotoshi", "fotoshi")
+REFERENCE_DIR = ROOT / "data/fotoshi-references"
+
+
+def photo_hash(oid):
+    return hashlib.sha256(oid.encode()).hexdigest()
+
+
+def save_osm_references(slug, nodes):
+    """Record exact references from the OSM data accepted by a regional update."""
+    refs = {"fids": set(), "photo_hashes": set()}
+    for node in nodes:
+        tags = node.get("tags", {})
+        if tags.get("natural") != "tree":
+            continue
+        refs["fids"].update(value.strip() for value in tags.get("fotoshi:feature", "").split(";") if value.strip())
+        for key in PHOTO_KEYS:
+            refs["photo_hashes"].update(photo_hash(value.strip()) for value in tags.get(key, "").split(";") if value.strip())
+    REFERENCE_DIR.mkdir(exist_ok=True)
+    target = REFERENCE_DIR / f"{slug}.json"
+    data = json.dumps({key: sorted(values) for key, values in refs.items()}, separators=(",", ":")) + "\n"
+    if target.exists() and target.read_text() == data:
+        return
+    temp = target.with_suffix(".tmp")
+    temp.write_text(data)
+    temp.replace(target)
+
+
+def load_osm_references(slug):
+    path = REFERENCE_DIR / f"{slug}.json"
+    if not path.exists():
+        return set(), set()
+    refs = json.loads(path.read_text())
+    return set(refs["fids"]), set(refs["photo_hashes"])
+
 
 
 def validate_feature(feature):
@@ -41,16 +77,25 @@ def prepare(snapshot, slugs):
     if set(regions) != slugs:
         raise ValueError("Snapshot must explicitly include every indexed region")
     outputs = {}
+    photo_refs = snapshot["photo_ref_hashes"]
     for slug, features in regions.items():
         if not re.fullmatch(r"[a-z0-9-]+", slug) or not isinstance(features, list):
             raise ValueError("Invalid region entry")
         seen = set()
+        remaining = []
+        fids, photo_hashes = load_osm_references(slug)
         for feature in features:
             validate_feature(feature)
             if feature["id"] in seen:
                 raise ValueError("Duplicate candidate ID")
-            seen.add(feature["id"])
-        regional = {"type": "FeatureCollection", "features": sorted(features, key=lambda f: f["id"])}
+            fid = feature["id"]
+            seen.add(fid)
+            hashes = photo_refs[fid]
+            if not isinstance(hashes, list) or not all(isinstance(value, str) and re.fullmatch(r"[a-f0-9]{64}", value) for value in hashes):
+                raise ValueError("Invalid photo reference hashes")
+            if fid not in fids and not photo_hashes.intersection(hashes):
+                remaining.append(feature)
+        regional = {"type": "FeatureCollection", "features": sorted(remaining, key=lambda f: f["id"])}
         outputs[slug] = gzip.compress((json.dumps(regional, separators=(",", ":")) + "\n").encode(), mtime=0)
     return outputs
 
