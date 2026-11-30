@@ -4930,7 +4930,9 @@ map.on("load", async () => {
       closeCard();
       const f = e.features[0];
       const z = await map.getSource("inat-pts").getClusterExpansionZoom(f.properties.cluster_id);
-      map.easeTo({ center: f.geometry.coordinates, zoom: Math.min(z, INAT_PT_Z) });
+      // almeno 2 livelli: lo zoom in cui il cerchio si divide può essere appena sopra quello attuale, e nelle regioni
+      // grandi (Île-de-France) il passo minimo sembrava un clic senza effetto
+      map.easeTo({ center: f.geometry.coordinates, zoom: Math.min(Math.max(z, map.getZoom() + 2), INAT_PT_Z) });
     });
     map.on("click", "inat-pt", e => { closeCard(); map.easeTo({ center: e.features[0].geometry.coordinates, zoom: INAT_PT_Z }); });
     for (const l of ["inat-cl", "inat-pt"]) {
