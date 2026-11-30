@@ -1,0 +1,17 @@
+name: Update the iNaturalist counts
+description: Request an update of the counts of the iNaturalist observations to link, for the map of a species.
+title: "iNaturalist counts: "
+labels: ["request region/update"]
+body:
+  - type: input
+    id: species
+    attributes:
+      label: Species
+      placeholder: e.g. Ginkgo biloba
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything else useful (optional).

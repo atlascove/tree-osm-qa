@@ -64,7 +64,7 @@
   /* osservazioni di iNaturalist da collegare (?inat=<specie>) */
   #inat{margin-top:8px;font-size:13px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
   #inat h4{margin:10px 0 2px;font-size:12px;font-weight:600;color:#444;text-transform:uppercase;letter-spacing:.03em}
-  #inat ul{margin:0;padding-left:16px}
+  #inat ul,#inat ol{margin:0;padding-left:18px}
   #inat p{margin:8px 0}
   .inat-leg{margin:6px 0;line-height:1.6}
   .inat-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
@@ -228,6 +228,10 @@
   #panel select{width:100%;margin-bottom:6px}
   #panel select:disabled{opacity:.45;cursor:not-allowed}   /* menu senza alberi da filtrare (nessuna regione) */
   #issue-row,#taxon-row{display:flex;gap:4px;margin-bottom:6px}
+  #issue-row[hidden],#taxon-row[hidden]{display:none}   /* osservazioni di iNaturalist (INAT_SP): niente menu di errori e specie */
+  #inat .old{color:#b35c00}   /* conteggi vecchi di almeno INAT_OLD_DAYS giorni, come #updated .old */
+  #inat .req-upd{display:inline-flex;align-items:center;gap:3px;vertical-align:-2px}
+  #inat .req-upd svg{flex:none}
   #panel #issue-row select,#panel #taxon-row select{margin-bottom:0;min-width:0;flex:1}
   #dl,#sp-pages{flex:none;display:flex;align-items:center;padding:0 6px;cursor:pointer;color:#333}
   #dl[hidden]{display:none}
@@ -452,7 +456,8 @@ if (WORLD) document.body.classList.add("world");
 // apre il tool QA con sopra le osservazioni di quella specie senza il campo «OpenStreetMap (OSM)» (vedi renderInat).
 // Solo le specie di INAT_TAXA: name = species, genus, taxon = numero del taxon su iNaturalist.
 const INAT_TAXA = { "ginkgo-biloba": { name: "Ginkgo biloba", genus: "Ginkgo", taxon: 64350 } };
-const INAT_SP = (!WORLD && INAT_TAXA[new URLSearchParams(location.search).get("inat")]) || null;
+const INAT_PAGE = new URLSearchParams(location.search).get("inat");
+const INAT_SP = (!WORLD && INAT_TAXA[INAT_PAGE]) || null;
 const INAT_FIELD = "OpenStreetMap (OSM)";
 // LANG_DONE: % di frasi tradotte di ogni lingua della comunità, la riga la riscrive scripts/i18n_missing.py (non a mano).
 // LANGS_READY: le lingue con il link in alto, scelte dalla lingua del browser o dalla scelta salvata: italiano, inglese e
@@ -698,7 +703,12 @@ const I18N = {
     inat: {
       title: sp => `Osservazioni iNaturalist da collegare: ${sp}`,
       intro: (sp, field, acc) => `Osservazioni di <i>${sp}</i> su iNaturalist senza il campo «${field}», con la posizione pubblica e un'accuratezza nota fino a ${acc} m. Un'osservazione non compare più quando il campo contiene il link del nodo.`,
-      noRegion: "Scegli una regione: le osservazioni si vedono solo nelle regioni coperte.",
+      noRegion: "Scegli una regione: le osservazioni si vedono solo nelle regioni coperte. In verde quelle con osservazioni da collegare.",
+      topTitle: "Regioni con più osservazioni da collegare",
+      countsDate: d => `Conteggi del ${d}: un'osservazione collegata dopo questa data è ancora contata.`,
+      requestUpdate: "Chiedi un aggiornamento",
+      tip: (name, n) => `${name} · ${n === 1 ? "1 osservazione" : `${fmtN(n)} osservazioni`} da collegare`,
+      regionOpt: (name, n) => `${name} (${fmtN(n)})`,
       zoomIn: z => `Avvicina la mappa (zoom ${z}) per vedere le osservazioni.`,
       loading: "Caricamento da iNaturalist…",
       error: "iNaturalist non risponde.",
@@ -1452,7 +1462,12 @@ const I18N = {
     inat: {
       title: sp => `iNaturalist observations to link: ${sp}`,
       intro: (sp, field, acc) => `Observations of <i>${sp}</i> on iNaturalist without the field “${field}”, with a public location and a known accuracy of up to ${acc} m. An observation no longer appears when the field contains the link of the node.`,
-      noRegion: "Choose a region: the observations are shown only in the covered regions.",
+      noRegion: "Choose a region: the observations are shown only in the covered regions. In green those with observations to link.",
+      topTitle: "Regions with the most observations to link",
+      countsDate: d => `Counts of ${d}: an observation linked after this date is still counted.`,
+      requestUpdate: "Request an update",
+      tip: (name, n) => `${name} · ${n === 1 ? "1 observation" : `${fmtN(n)} observations`} to link`,
+      regionOpt: (name, n) => `${name} (${fmtN(n)})`,
       zoomIn: z => `Zoom in (zoom ${z}) to see the observations.`,
       loading: "Loading from iNaturalist…",
       error: "iNaturalist does not respond.",
@@ -2075,8 +2090,14 @@ if (WORLD) {
   document.getElementById("subtitle").textContent = L.worldTitle[MODE];
   document.title = `DendrOSM – ${L.worldTitle[MODE]}`;   // come il tool: "DendrOSM – …"
 }
-// osservazioni di iNaturalist: la loro scheda al posto di Completezza, aperta; il titolo della mappa nel sottotitolo
+// osservazioni di iNaturalist: la loro scheda al posto di Completezza, aperta; il titolo della mappa nel sottotitolo.
+// Gli errori non si disegnano (HAS_ISSUE): niente menu degli errori né voce «Con problemi» nella legenda
+// Restano solo la scheda delle osservazioni: niente legenda, classifica, andamenti (renderChart) e record; niente
+// menu dei genus e delle specie (filtrerebbe solo gli alberi sotto il velo)
 if (INAT_SP) {
+  document.getElementById("issue-row").hidden = true;
+  document.getElementById("taxon-row").hidden = true;
+  for (const id of ["legend-box", "rank-box", "chart-box", "rec-box"]) document.getElementById(id).hidden = true;
   document.getElementById("comp-box").hidden = true;
   document.getElementById("inat-box").hidden = false;
   document.getElementById("inat-box").open = true;
@@ -2116,7 +2137,8 @@ const leafOf = p => p.lt || p.leaf_type;   // lt = leaf_type stimato dalle liste
 const ltSuggest = p => p.leaf_type ? null : p.lt === "palm" ? p.lts : p.lt;
 // Alberi di Natale (xmas:feature=tree, #7): dall'8 dicembre al 6 gennaio, nella data di chi guarda, chioma
 // aghifoglia con lucine colorate e stella. #xmas=1 nell'indirizzo li mostra anche fuori periodo (per provarli).
-const XMAS = (() => { const d = new Date(), m = d.getMonth() + 1, g = d.getDate();
+// Nella mappa delle osservazioni di iNaturalist (INAT_SP) niente decorazioni: distraggono
+const XMAS = !INAT_SP && (() => { const d = new Date(), m = d.getMonth() + 1, g = d.getDate();
   return hashParams().get("xmas") === "1" || (m === 12 && g >= 8) || (m === 1 && g <= 6); })();
 const isXmas = p => XMAS && !!p.xmas;
 { const li = document.getElementById("leg-xmas"); if (li) li.hidden = !XMAS; }
@@ -2128,7 +2150,7 @@ const isXmas = p => XMAS && !!p.xmas;
 const MART_ISO = new Set(["BG", "MK"]), MART_GENERA = new Set(["Prunus", "Malus", "Pyrus", "Cydonia", "Cornus"]);
 const MART_DAY = (() => { const d = new Date(), m = d.getMonth() + 1, g = d.getDate();
   return hashParams().get("martenitsa") === "1" ? 99 : m === 3 ? g : m === 4 && g <= 15 ? 31 : 0; })();   // 0 = fuori periodo
-const MART = !WORLD && MART_DAY > 0;
+const MART = !WORLD && !INAT_SP && MART_DAY > 0;
 const martHere = () => MART && MART_ISO.has(currentIso.slice(0, 2).toUpperCase());
 const isMart = p => {
   if (!p.cr || p.stump || p.xmas || !martHere()) return false;
@@ -2406,6 +2428,10 @@ async function getGz(u) {   // file .geojson.gz: se il server non lo ha già dec
   return addCrown(addScale(JSON.parse(new TextDecoder().decode(buf))));
 }
 const indexP = getJSON(BASE + (WORLD ? "data/world/index.json" : "data/index.json"));
+// osservazioni di iNaturalist da collegare, contate per regione (data/inat_todo.json, scripts/fetch_inat_todo.py,
+// lanciato a mano): { updated, regions: { slug: n } } della specie di INAT_SP, o null se il file manca
+const inatTodoP = !INAT_SP ? Promise.resolve(null) : getJSON("data/inat_todo.json")
+  .then(d => d.species && d.species[INAT_PAGE] ? { updated: d.updated, regions: d.species[INAT_PAGE].regions || {} } : null, () => null);
 indexP.catch(() => {});
 const regionsP = WORLD ? Promise.resolve([]) : getJSON("scripts/regions.json");   // nome e gruppo (es. "Italia") di ogni regione
 regionsP.catch(() => {});
@@ -2585,6 +2611,7 @@ map.on("load", async () => {
   catch (e) { document.getElementById("count").textContent = L.loadError; revealMap(); return; }
   const meta = await regionsP.catch(() => []);
   const boundaries = await boundsP;
+  const inatTodo = await inatTodoP;   // conteggi per regione delle osservazioni di iNaturalist (solo con INAT_SP)
   const metaBy = Object.fromEntries(meta.map(m => [m.slug, m]));
   // nome e gruppo di una regione nella lingua scelta (name_en, group_en in regions.json), altrimenti in italiano
   const regionName = slug => { const m = metaBy[slug] || {}; return pickLang(m, "name") || (idx[slug] || {}).name || slug; };
@@ -2605,7 +2632,8 @@ map.on("load", async () => {
     ...(v === "natural_monument" ? [["has", "imp"], ["has", "mg"],
       ["in", ";tree;", ["concat", ";", ["coalesce", ["get", "monument"], ""], ";"]]] : [])];
   // errore: precedenza massima (non nelle mappe mondiali, che non mostrano la parte QA)
-  const HAS_ISSUE = WORLD ? false : ["!=", ["get", "issues"], "|"];
+  // (né in quella delle osservazioni di iNaturalist, INAT_SP: lì gli errori distraggono)
+  const HAS_ISSUE = WORLD || INAT_SP ? false : ["!=", ["get", "issues"], "|"];
   const STROKE_COLOR = ["case",
     HAS_ISSUE, "#d00020",
     hasDen("natural_monument"), "#e6a800",                      // monumentale: oro
@@ -2625,6 +2653,7 @@ map.on("load", async () => {
   // su tutta la superficie; sotto SHAPE_Z è un cerchio smorzato color sabbia.
   let seasonsOn = true;
   try { seasonsOn = localStorage.getItem("seasons") !== "off"; } catch (e) {}
+  if (INAT_SP) seasonsOn = false;   // osservazioni di iNaturalist: niente stagioni (la scelta salvata non cambia)
   const BARE = ["==", ["get", "ph"], "b"];
   const BARE_STROKE = "#7d6650", BARE_FILL = "#cdbb9f";
   // chiome tinte (colore della specie o tono autunnale): un po' più coprenti
@@ -3225,6 +3254,7 @@ map.on("load", async () => {
     const s = localStorage.getItem("fruitMode");
     fruitMode = FRUIT_MODES.includes(s) ? s : localStorage.getItem("hideFruit") === "1" ? "off" : "season";
   } catch (e) {}
+  if (INAT_SP) fruitMode = "off";   // osservazioni di iNaturalist: niente fiori e frutti (la scelta salvata non cambia)
   const applyFruit = () => {
     const label = fruitLi.querySelector('[data-i18n="legFruit"]');
     const op = fruitMode === "season" ? ["case", ["to-boolean", ["get", "fs"]], 1, 0] : 1;   // fuori stagione: invisibili
@@ -3325,8 +3355,9 @@ map.on("load", async () => {
     map.addLayer({ id: "uncovered-fill", type: "fill", source: "regions", maxzoom: ALL_Z, filter: ["all", ["get", "show"], UNC],
       paint: { "fill-color": "#999999",
         "fill-opacity": ["case", ["boolean", ["feature-state", "hover"], false], 0.6, 0.35] } }, "crown");
+    // osservazioni di iNaturalist (INAT_SP): niente classifica, verde le regioni con osservazioni da collegare (t = 1)
     map.addLayer({ id: "regions-fill", type: "fill", source: "regions", maxzoom: ALL_Z, filter: ["all", ["get", "show"], ["!", UNC]], paint: {
-      "fill-color": ["case", ["<", ["get", "t"], 0], "#999999",
+      "fill-color": ["case", ["<", ["get", "t"], 0], "#999999", INAT_SP ? "#2e7d32" :
         ["interpolate", ["linear"], ["get", "t"], 0, "#2e9e45", 0.5, "#f0a020", 1, "#d00020"]],
       "fill-opacity": ["case", ["boolean", ["feature-state", "hover"], false], 0.6, 0.35] } }, "crown");
     map.addLayer({ id: "regions-line", type: "line", source: "regions", filter: ["get", "vis"], paint: {
@@ -3335,9 +3366,10 @@ map.on("load", async () => {
   // alberi ed errori di una regione o, per una nazione, della somma delle sue regioni (errors null se mancano i conteggi)
   const unitStats = p => {
     const slugs = p.country ? Object.keys(idx).filter(s => groupOf(s) === p.group) : idx[p.key] ? [p.key] : [];
-    let count = 0, errors = null;
-    for (const s of slugs) { count += idx[s].count; if (idx[s].errors != null) errors = (errors || 0) + idx[s].errors; }
-    return { has: slugs.length > 0, count, errors };
+    let count = 0, errors = null, inat = inatTodo ? 0 : null;   // inat: osservazioni di iNaturalist da collegare
+    for (const s of slugs) { count += idx[s].count; if (idx[s].errors != null) errors = (errors || 0) + idx[s].errors;
+      if (inatTodo) inat += inatTodo.regions[s] || 0; }
+    return { has: slugs.length > 0, count, errors, inat };
   };
   // t tra 0 e 1: posizione in classifica (quota di errori crescente); -1 se non ci sono dati
   const rankColors = list => {
@@ -3347,19 +3379,21 @@ map.on("load", async () => {
     rated.forEach((p, i) => { p.t = rated.length > 1 ? i / (rated.length - 1) : 0.5; });
   };
   const refreshBoundaries = () => {
-    document.getElementById("scale").hidden = !boundaries || !!current;
+    document.getElementById("scale").hidden = !!INAT_SP || !boundaries || !!current;   // iNaturalist: regioni senza classifica
     onContextChange();
     if (!boundaries) return;
     const nationLevel = [], regionLevel = [];
     for (const f of boundaries.features) {
       const p = f.properties;
-      Object.assign(p, (({ has, count, errors }) => ({ has_data: has, count, errors }))(unitStats(p)));
+      Object.assign(p, (({ has, count, errors, inat }) => ({ has_data: has, count, errors, inat }))(unitStats(p)));
       const inOpen = !p.country && p.group && hasCountry.has(p.group);   // regione di una nazione divisa
       p.vis = p.country ? p.group !== openGroup : inOpen ? p.group === openGroup : true;
       p.show = p.vis && p.key !== current;           // la regione caricata non si colora e non si clicca
       if (p.vis) (inOpen ? regionLevel : nationLevel).push(p);
     }
     rankColors(nationLevel); rankColors(regionLevel);
+    // osservazioni di iNaturalist: con dati e osservazioni da collegare (o senza i conteggi) t = 1, altrimenti grigio
+    if (INAT_SP) for (const p of [...nationLevel, ...regionLevel]) p.t = p.has_data && (p.inat == null || p.inat > 0) ? 1 : -1;
     map.getSource("regions").setData(boundaries);
   };
   const fitAll = () => { if (allBounds) map.fitBounds(allBounds, { padding: 30, duration: 0 }); };
@@ -3398,7 +3432,7 @@ map.on("load", async () => {
   map.addImage("x-red", xImage("#d00020"));
   const STUMP = ["has", "stump"];
   map.addLayer({ id: "stumps", type: "symbol", source: "trees", minzoom: ALL_Z, filter: STUMP,
-    layout: { "icon-image": ["case", ["!=", ["get", "issues"], "|"], "x-red", "x-brown"],
+    layout: { "icon-image": INAT_SP ? "x-brown" : ["case", ["!=", ["get", "issues"], "|"], "x-red", "x-brown"],
       "icon-size": radius("sr", 5, 26), "icon-allow-overlap": true, "icon-ignore-placement": true,
       "icon-pitch-alignment": "map", "icon-rotation-alignment": "map" },
     paint: { "icon-opacity": ["case", ["to-boolean", ["get", "sr_est"]], 0.6, 1] } });
@@ -3415,8 +3449,8 @@ map.on("load", async () => {
   map.addLayer({ id: "crown-issues-wait", type: "circle", source: "trees-min", minzoom: ALL_Z, filter: ISSUE_MID,
     layout: { visibility: "none" }, paint: circlePaint() });
   const setWait = on => map.setLayoutProperty("crown-issues-wait", "visibility", on && !WORLD ? "visible" : "none");
-  // mappe mondiali: niente livelli degli errori
-  if (WORLD) for (const id of ["crown-issues", "crown-issues-mid"]) map.setLayoutProperty(id, "visibility", "none");
+  // mappe mondiali e osservazioni di iNaturalist: niente livelli degli errori
+  if (WORLD || INAT_SP) for (const id of ["crown-issues", "crown-issues-mid"]) map.setLayoutProperty(id, "visibility", "none");
 
   const apply = () => {
     const f = ["all"];
@@ -4359,7 +4393,9 @@ map.on("load", async () => {
   const byName = (a, b) => a.name.localeCompare(b.name, LOC);
   const mkOpt = e => {
     const o = document.createElement("option");
-    o.value = e.slug; o.textContent = L.regionOpt(e.name, idx[e.slug].count);
+    // osservazioni di iNaturalist: accanto al nome quelle da collegare, se ci sono i conteggi
+    o.value = e.slug; o.textContent = INAT_SP && inatTodo ? L.inat.regionOpt(e.name, inatTodo.regions[e.slug] || 0)
+      : L.regionOpt(e.name, idx[e.slug].count);
     return o;
   };
   // menu: le voci senza gruppo (es. Bulgaria) e i gruppi (es. Italia, non selezionabile) con le loro regioni
@@ -4685,7 +4721,7 @@ map.on("load", async () => {
       }
       return { d, c, e, p: c ? 100 * e / c : 0 };
     });
-    chartBox.hidden = pts.length < 2;
+    chartBox.hidden = !!INAT_SP || pts.length < 2;   // osservazioni di iNaturalist: niente andamenti
     if (chartBox.hidden) return;
     const trees = chartMode === "t";
     chartName.textContent = !chartBox.open ? L.trends : trees ? L.chartTrees : L.chart;
@@ -4779,7 +4815,8 @@ map.on("load", async () => {
       const p = e.features[0].properties;
       hover(p.key);
       const nm = p.country ? groupName(p.group) : unitName(p);
-      tip.textContent = p.has_data ? L.tipTrees(nm, p.count) + (p.errors != null ? L.tipErr(fmtPct(p.errors, p.count)) : "")
+      tip.textContent = p.has_data && INAT_SP && p.inat != null ? L.inat.tip(nm, p.inat)
+        : p.has_data ? L.tipTrees(nm, p.count) + (p.errors != null ? L.tipErr(fmtPct(p.errors, p.count)) : "")
         : p.key.startsWith("u:") ? nm : L.tipNoData(nm);   // zona non coperta: solo il nome
       tip.style.left = (e.point.x + 12) + "px"; tip.style.top = (e.point.y + 12) + "px"; tip.style.display = "block";
       map.getCanvas().style.cursor = "pointer";   // anche senza dati: il clic apre l'invito a chiedere la regione
@@ -4817,7 +4854,9 @@ map.on("load", async () => {
   // Richieste: da zoom INAT_Z una ricerca all'API v2 per vista (riquadro visibile, al massimo INAT_MAX, solo i campi che
   // servono), mezzo secondo dopo che la mappa si ferma; iNaturalist chiede di restare sotto le 60 richieste al minuto.
   if (INAT_SP) {
-    const sp = INAT_SP, INAT_Z = 13, INAT_ACC = 20, INAT_MIN_R = 15, INAT_MAX = 200;
+    const sp = INAT_SP, INAT_Z = 13, INAT_ACC = 20, INAT_MIN_R = 15, INAT_MAX = 200, INAT_TOP = 15;
+    // richiesta di nuovi conteggi (Action «Update iNaturalist counts»): issue già compilata con specie e data attuale
+    const INAT_REQ = "https://github.com/ivanbranco/tree-osm-qa/issues/new?template=inat-counts.yml";
     const isSp = p => !p.stump && ((p.sp_key || p.species) === sp.name || (!p.species && (p.genus === sp.genus || p.taxon === sp.name)));
     const distM = (a, b) => {   // metri, approssimazione equirettangolare (bastano per distanze di qualche decina di metri)
       const k = Math.PI / 180, x = (b[0] - a[0]) * k * Math.cos((a[1] + b[1]) / 2 * k), y = (b[1] - a[1]) * k;
@@ -4922,17 +4961,35 @@ map.on("load", async () => {
     map.on("mouseleave", "inat-obs", () => map.getCanvas().style.cursor = "");
     // scheda del pannello: spiegazione, legenda, stato o i due elenchi (con alberi vicini / senza)
     const dot = c => `<span class="inat-dot" style="background:${c}"></span>`;
+    // conteggi fatti almeno INAT_OLD_DAYS giorni fa: «⚠ N giorni fa» in arancione, come i dati vecchi di una regione
+    // (oldNote; giorni di calendario nell'ora locale)
+    const INAT_OLD_DAYS = 30;
+    const countsAge = () => {
+      const u = new Date(inatTodo.updated + "T00:00:00"), now = new Date();
+      const days = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())
+        - Date.UTC(u.getFullYear(), u.getMonth(), u.getDate())) / 86400000);
+      return days >= INAT_OLD_DAYS ? ` <span class="old">⚠ ${esc(L.oldData(days))}</span>` : "";
+    };
     function renderInat() {
       if (!box.open) return;
       const item = o => `<li><a href="#" data-obs="${o.id}">${o.id}</a> <span class="note">${esc(o.cand.length
         ? L.inat.cand(o.cand.length, Math.round(o.cand[0].d)) : L.inat.noCandShort)}</span></li>`;
       const near = obs.filter(o => o.cand.length), far = obs.filter(o => !o.cand.length);
       const msg = state ? (state === "zoomIn" ? L.inat.zoomIn(INAT_Z) : L.inat[state]) : !obs.length ? L.inat.none : "";
+      // senza regione: le regioni con più osservazioni da collegare (data/inat_todo.json), un clic la apre
+      const top = state === "noRegion" && inatTodo ? Object.entries(inatTodo.regions).filter(([s, n]) => idx[s] && n > 0)
+        .sort((a, b) => b[1] - a[1]).slice(0, INAT_TOP) : [];
+      const topHtml = top.length ? `<h4>${esc(L.inat.topTitle)}</h4><ol>${top.map(([s, n]) =>
+        `<li><a href="#" data-region="${esc(s)}">${esc(regionName(s))}</a> <span class="note">${fmtN(n)}</span></li>`).join("")}</ol>
+        <div class="note">${esc(L.inat.countsDate(new Date(inatTodo.updated + "T00:00:00").toLocaleDateString(LOC)))}${countsAge()}
+        <a class="req-upd" href="${esc(INAT_REQ + `&species=${encodeURIComponent(sp.name)}&title=${encodeURIComponent("iNaturalist counts: " + sp.name)}`
+          + `&notes=${encodeURIComponent("Current counts: " + inatTodo.updated)}`)}" target="_blank" rel="noopener">${UPDATE_ICON}${esc(L.inat.requestUpdate)}</a></div>` : "";
       el.innerHTML = `<div class="note">${L.inat.intro(esc(sp.name), esc(INAT_FIELD), INAT_ACC)}</div>
         <div class="inat-leg">${dot("#2e7d32")}${esc(L.inat.legTree(sp.name))}<br>${dot("#ef6c00")}${esc(L.inat.legNear)}<br>${dot("#c62828")}${esc(L.inat.legFar)}</div>`
-        + (msg ? `<p>${esc(msg)}</p>` : (total > INAT_MAX ? `<p class="note">${esc(L.inat.tooMany(fmtN(total), INAT_MAX))}</p>` : "")
+        + (msg ? `<p>${esc(msg)}</p>${topHtml}` : (total > INAT_MAX ? `<p class="note">${esc(L.inat.tooMany(fmtN(total), INAT_MAX))}</p>` : "")
           + `<h4>${esc(L.inat.near)} (${fmtN(near.length)})</h4><ul>${near.map(item).join("")}</ul>`
           + `<h4>${esc(L.inat.far)} (${fmtN(far.length)})</h4><ul>${far.map(item).join("")}</ul>`);
+      el.querySelectorAll("[data-region]").forEach(a => a.onclick = ev => { ev.preventDefault(); selectRegion(a.dataset.region); });
       el.querySelectorAll("[data-obs]").forEach(a => a.onclick = ev => {
         ev.preventDefault();
         const o = obs.find(x => String(x.id) === a.dataset.obs);
