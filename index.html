@@ -228,12 +228,12 @@
   #panel label{display:block;margin:2px 0}
   #panel select{width:100%;margin-bottom:6px}
   #panel select:disabled{opacity:.45;cursor:not-allowed}   /* menu senza alberi da filtrare (nessuna regione) */
-  #issue-row,#taxon-row{display:flex;gap:4px;margin-bottom:6px}
-  #issue-row[hidden],#taxon-row[hidden]{display:none}   /* osservazioni di iNaturalist (INAT_SP): niente menu di errori e specie */
+  #issue-row,#taxon-row,#inat-row{display:flex;gap:4px;margin-bottom:6px}
+  #issue-row[hidden],#taxon-row[hidden],#inat-row[hidden]{display:none}   /* osservazioni di iNaturalist (INAT_SP): niente menu di errori e specie */
   #inat .old{color:#b35c00}   /* conteggi vecchi di almeno INAT_OLD_DAYS giorni, come #updated .old */
   #inat .req-upd{display:inline-flex;align-items:center;gap:3px;vertical-align:-2px}
   #inat .req-upd svg{flex:none}
-  #panel #issue-row select,#panel #taxon-row select{margin-bottom:0;min-width:0;flex:1}
+  #panel #issue-row select,#panel #taxon-row select,#panel #inat-row select{margin-bottom:0;min-width:0;flex:1}
   #dl,#sp-pages{flex:none;display:flex;align-items:center;padding:0 6px;cursor:pointer;color:#333}
   #dl[hidden]{display:none}
   #count{color:#555;margin-top:6px;font-size:12px}
@@ -353,6 +353,8 @@
   <button id="overview" type="button" hidden data-i18n="allRegions">← Tutte le regioni</button>
   <!-- il tasto apre le schede delle specie (species/): l'elenco, o la scheda della specie scelta nel menu se ne ha una -->
   <div id="taxon-row"><select id="taxon" autocomplete="off"><option value="" data-i18n="allTaxa">Tutti i genus e le specie</option></select><button id="sp-pages" type="button"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 2.5C7 2.5 3 6 3 10.5c0 1 .2 1.9.5 2.5 6-.2 10-4 10-10.5ZM2 14.5l6-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <!-- osservazioni di iNaturalist (INAT_SP): la specie della mappa al posto del menu dei genus e delle specie -->
+  <div id="inat-row" hidden><select id="inat-sp" autocomplete="off"></select></div>
   <div id="issue-row"><select id="issue" autocomplete="off"><option value="" data-i18n="allIssues">Tutti gli errori</option></select><button id="dl" type="button" hidden><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9M4 6.5l4 4 4-4M2 14h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   <div id="count"></div>
   <button id="hl-chip" type="button" hidden></button>
@@ -488,6 +490,10 @@ const INAT_PAGE = new URLSearchParams(location.search).get("inat");
 const INAT_SP = WORLD ? null : INAT_PAGE === "all" ? { all: true, name: "", taxa: Object.values(INAT_TAXA) }
   : INAT_TAXA[INAT_PAGE] ? { ...INAT_TAXA[INAT_PAGE], taxa: [INAT_TAXA[INAT_PAGE]] } : null;
 const INAT_FIELD = "OpenStreetMap (OSM)";
+// un'altra specie (o "all") della mappa delle osservazioni: la stessa pagina con ?inat=<scheda>, con regione e vista (#)
+const inatGo = slug => { location.href = location.pathname + "?inat=" + encodeURIComponent(slug) + location.hash; };
+// l'ultima specie aperta nella mappa delle osservazioni (tasto E da «all»), se è ancora in INAT_TAXA
+const inatLast = () => { try { const s = localStorage.getItem("inatLast"); return INAT_TAXA[s] ? s : null; } catch (e) { return null; } };
 // LANG_DONE: % di frasi tradotte di ogni lingua della comunità, la riga la riscrive scripts/i18n_missing.py (non a mano).
 // LANGS_READY: le lingue con il link in alto, scelte dalla lingua del browser o dalla scelta salvata: italiano, inglese e
 // quelle con almeno LANG_MIN % di frasi tradotte, tranne LANGS_HIDDEN (es. in attesa di rilettura). Le altre si
@@ -564,6 +570,7 @@ const I18N = {
     keyD: "La scheda di un albero con errori preso a caso",
     keyJ: "Con una regione aperta, da zoom 17: passa a JOSM le correzioni degli alberi in vista (fino a 25)",
     keyE: "Modalità esperto: cerchia gli alberi in vista con un consiglio e senza errori; J funziona da zoom 10 con fino a 100 alberi",
+    keyEInat: "Passa dalla specie scelta a tutte le specie, e ritorno",
     keyEnter: "Su una riga della legenda o dei record, su ♂ / ♀ e sulle foto: la apre o la evidenzia",
     keyEsc: "Chiude un riquadro o una finestra",
     keyMove: "Sposta la mappa e cambia lo zoom",
@@ -1343,6 +1350,7 @@ const I18N = {
     keyD: "The card of a random tree with errors",
     keyJ: "With a region open, from zoom 17: passes to JOSM the fixes of the trees in view (up to 25)",
     keyE: "Expert mode: rings the trees in view with a hint and no errors; J works from zoom 10 with up to 100 trees",
+    keyEInat: "Switches from the chosen species to all species, and back",
     keyEnter: "On a row of the legend or of the records, on ♂ / ♀ and on the photos: opens or highlights it",
     keyEsc: "Closes a pop-up or a window",
     keyMove: "Moves the map and zooms in and out",
@@ -2157,6 +2165,16 @@ if (INAT_SP) {
   document.getElementById("inat-box").hidden = false;
   document.getElementById("inat-box").open = true;
   if (INAT_SP.all) INAT_SP.name = L.inat.allName;
+  else try { localStorage.setItem("inatLast", INAT_PAGE); } catch (e) {}
+  // menu delle specie di iNaturalist (al posto di quello dei genus e delle specie): «Tutte le specie» e le specie di
+  // INAT_TAXA in ordine alfabetico; la scelta riapre la pagina con ?inat=<scheda>, tenendo regione e vista (#)
+  const sel = document.getElementById("inat-sp");
+  const allOpt = new Option(L.inat.allName.replace(/^./, c => c.toUpperCase()), "all");
+  sel.replaceChildren(allOpt, ...Object.entries(INAT_TAXA).sort((a, b) => a[1].name.localeCompare(b[1].name))
+    .map(([slug, t]) => new Option(t.name, slug)));
+  sel.value = INAT_SP.all ? "all" : INAT_PAGE;
+  sel.onchange = () => inatGo(sel.value);
+  document.getElementById("inat-row").hidden = false;
   document.getElementById("subtitle").textContent = L.inat.title(INAT_SP.name);
   document.title = `DendrOSM – ${L.inat.title(INAT_SP.name)}`;
 }
@@ -2630,7 +2648,7 @@ diceBtn.type = "button"; diceBtn.className = "gray-bg dice"; diceBtn.title = L.d
 diceBtn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/>`
   + [[8.3, 8.3], [15.7, 8.3], [12, 12], [8.3, 15.7], [15.7, 15.7]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6"/>`).join("") + `</svg>`;
 diceBtn.onclick = () => rollDice();
-if (!WORLD) {
+if (!WORLD && !INAT_SP) {   // niente dado neanche sulla mappa delle osservazioni di iNaturalist: non riguarda gli errori
   addEventListener("keydown", e => {
     if (e.key.toLowerCase() !== "d" || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.target.closest?.("input, select, textarea, [contenteditable], dialog") || document.querySelector("dialog[open]")) return;
@@ -2638,15 +2656,16 @@ if (!WORLD) {
   });
 }
 // Pulsante ? (anche tasto ?): la finestra con le scorciatoie da tastiera, sotto lo sfondo e sopra il dado. Sugli schermi
-// touch senza mouse è nascosto (CSS .keys-ctrl). Sulla mappa dei monumentali mancano D, J ed E, che lì non funzionano
+// touch senza mouse è nascosto (CSS .keys-ctrl). Sulla mappa dei monumentali mancano D, J ed E, che lì non funzionano;
+// su quella delle osservazioni di iNaturalist manca D, ed E ha il suo significato (specie ↔ tutte le specie)
 const keysBtn = document.createElement("button");
 keysBtn.type = "button"; keysBtn.className = "gray-bg"; keysBtn.title = L.keysBtn; keysBtn.setAttribute("aria-label", L.keysBtn);
 keysBtn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><text x="12" y="17.5" text-anchor="middle" `
   + `style="font:bold 16px system-ui,sans-serif;stroke:none;fill:#333">?</text></svg>`;
 function openKeys() {
   const dlg = document.getElementById("keys"), k = (...a) => a.map(x => `<kbd>${esc(x)}</kbd>`).join(" ");
-  const rows = [[k("Z"), L.keyZ], [k("C"), L.keyC], [k("B"), L.keyB], !WORLD && [k("D"), L.keyD], !WORLD && [k("J"), L.keyJ],
-    !WORLD && [k("E"), L.keyE], [k("Enter") + " " + k("Space"), L.keyEnter], [k("Esc"), L.keyEsc], [k("←", "↑", "→", "↓", "+", "−"), L.keyMove]];
+  const rows = [[k("Z"), L.keyZ], [k("C"), L.keyC], [k("B"), L.keyB], !WORLD && !INAT_SP && [k("D"), L.keyD], !WORLD && [k("J"), L.keyJ],
+    !WORLD && [k("E"), INAT_SP ? L.keyEInat : L.keyE], [k("Enter") + " " + k("Space"), L.keyEnter], [k("Esc"), L.keyEsc], [k("←", "↑", "→", "↓", "+", "−"), L.keyMove]];
   document.getElementById("keys-title").textContent = L.keysTitle;
   document.getElementById("keys-body").innerHTML = rows.filter(Boolean).map(([a, b]) => `<tr><td>${a}</td><td>${esc(b)}</td></tr>`).join("")
     + `<tr><td colspan="2" style="color:#666;font-size:12px;padding-top:8px">${esc(L.keyNote)}</td></tr>`;
@@ -2660,7 +2679,7 @@ keysBtn.onclick = openKeys;
 map.addControl({ onAdd() { const d = document.createElement("div"); d.className = "maplibregl-ctrl maplibregl-ctrl-group keys-ctrl"; d.append(keysBtn); return d; },
   onRemove() {} }, "top-right");
 // il dado si aggiunge dopo il ?, così sta sotto
-if (!WORLD) map.addControl({ onAdd() { const d = document.createElement("div"); d.className = "maplibregl-ctrl maplibregl-ctrl-group"; d.append(diceBtn); return d; },
+if (!WORLD && !INAT_SP) map.addControl({ onAdd() { const d = document.createElement("div"); d.className = "maplibregl-ctrl maplibregl-ctrl-group"; d.append(diceBtn); return d; },
   onRemove() {} }, "top-right");
 addEventListener("keydown", e => {
   if (e.key !== "?" || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -4360,6 +4379,9 @@ map.on("load", async () => {
   addEventListener("keydown", e => {
     if (e.key.toLowerCase() !== "e" || e.ctrlKey || e.metaKey || e.altKey || WORLD) return;
     if (e.target.closest?.("input, select, textarea, [contenteditable], dialog") || document.querySelector("dialog[open]")) return;
+    // osservazioni di iNaturalist: niente modalità esperto; E passa dalla specie a tutte le specie e torna all'ultima
+    // specie aperta (inatLast, ricordata nel browser; se non c'è, da «all» E non fa niente)
+    if (INAT_SP) { const to = INAT_SP.all ? inatLast() : "all"; if (to) inatGo(to); return; }
     hintsOn = !hintsOn; document.body.classList.toggle("expert", hintsOn); updateHintMarks();
   });
   // anche i tronchi (singoli e multipli) aprono la scheda: da zoom 16 sono disegnati sopra la chioma
